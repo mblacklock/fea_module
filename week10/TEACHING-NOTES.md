@@ -61,7 +61,7 @@ Expected tool observations:
 | x⁶ (optional) | 2/7 | 0 | 2/27 | 6/25 |
 | Odd power | 0 | 0 | 0 | 0 |
 
-P-point exactness through degree 2P−1 is a guarantee for **all** polynomials through that degree, not an exclusion of special higher-degree cases. Odd powers vanish by symmetry and do not disprove the guarantee. The power-function exploration is a new activity, not attributed to the original PowerPoint. Use the independent “Connect the two investigations” reveal to revisit the earlier distortion prediction. Then distinguish the 1D rule from tensor-product CPS4 (four points) / CPS4R (one point). Preserve balanced hourglassing versus shear-locking discussion; no element is universally more accurate.
+P-point exactness through degree 2P−1 is a guarantee for **all** polynomials through that degree, not an exclusion of special higher-degree cases. Odd powers vanish by symmetry and do not disprove the guarantee. The power-function exploration is a new activity, not attributed to the original PowerPoint. Use the independent “Connect the two investigations” reveal to revisit the earlier distortion prediction. Then distinguish the 1D rule from tensor-product CPS4 (four points) / CPS4R (one point). Discuss the trade-off between integration work and accuracy, then separate that choice from mesh size and element shape.
 
 ### Main ABAQUS investigation: preparation and facilitation
 
@@ -277,9 +277,7 @@ Let students calculate before working through the comparison in OneNote. The six
 
 ### Element discussion: technical boundaries
 
-CPS4 uses four sampling points; CPS4R uses one. Both retain the four-node displacement interpolation. Reduced integration saves quadrature work, not nodal degrees of freedom or a guaranteed fourfold total runtime. Its hourglass modes require control and adequate meshing. Full integration avoids those modes but CPS4 can lock in bending. These points were checked against the [official ABAQUS continuum-element guidance](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEELMRefMap/simaelm-c-solidcont.htm).
-
-Keep volumetric locking separate from this elastic plane-stress example: do not claim that this E=200 GPa, nu=0.30 plate necessarily suffers it, or that reduced integration universally cures locking. The concise student page focuses on the directly relevant shear-locking/hourglass trade-off. Distortion can degrade both interpolation/derivative transformation and quadrature accuracy; “full” is not a universal exactness guarantee.
+CPS4 uses four sampling points and CPS4R uses one. Both retain the four-node displacement interpolation. Fewer points reduce integration work and can reduce integration accuracy. The overall result also depends on the size and shape of the mesh. Large elements can miss steep stress gradients, and distortion can complicate the stiffness integral. Use the plate study to compare these effects.
 
 ### Facilitating the plate study
 

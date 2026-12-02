@@ -1,7 +1,7 @@
 <!--
 author: Matthew Blacklock
 email: matthew.blacklock@northumbria.ac.uk
-version: 0.0.1
+version: 1.0.0
 mode: Presentation
 import: https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md
         https://raw.githubusercontent.com/MINT-the-GAP/lia-annotation/main/README.md
@@ -10,7 +10,7 @@ comment: KB5034 Week 10 - plane stress element formulation and ABAQUS modelling;
 
 @SolutionsHidden: <div class="week10-post-class" style="display: none;" hidden>
 @SolutionsVisible: <div class="week10-post-class">
-@Week10Solution: @SolutionsVisible
+@Week10Solution: @SolutionsHidden
 
 -->
 
@@ -581,21 +581,21 @@ The Gauss rule evaluates the stiffness integrand at selected points and multipli
 **2. What is the trade-off when using CPS4R instead of CPS4?**
 
 <!-- data-solution-button="3" -->
-[(X)] There is less quadrature work, but the centre point can miss some deformation modes.
-[( )] There is less quadrature work because the element has fewer nodal displacement unknowns.
-[( )] The element retains four integration points and saves work by using smaller weights.
+[(X)] Fewer integration points can speed up the calculation, but the stiffness integral may be less accurate.
+[( )] Fewer integration points can speed up the calculation and increase integration accuracy.
+[( )] Both rules take the same amount of integration work because the elements have the same number of nodes.
 ****************************************
-CPS4R uses the same four-node displacement interpolation as CPS4. Its single point can miss hourglass modes, so ABAQUS supplies hourglass control and mesh quality still matters.
+CPS4R evaluates the stiffness integrand at one point per element. CPS4 uses four. Fewer evaluations reduce the integration work, but one point can miss how the integrand varies across the element.
 ****************************************
 
-**3. Why can a mesh of fully integrated CPS4 elements still give an inaccurate result?**
+**3. How do mesh size and element shape affect accuracy, even with full integration?**
 
 <!-- data-solution-button="3" -->
-[( )] Choosing CPS4 makes ABAQUS switch to one point in regions with a large stress gradient.
-[( )] Changing the integration rule also changes the interpolation from bilinear to quadratic.
-[(X)] The shape functions and mesh still limit the displacement field the model can represent.
+[( )] Only element size matters. Full integration compensates for distorted shapes.
+[( )] Only element shape matters. Well-shaped elements capture stress gradients at any size.
+[(X)] Large elements can miss steep stress gradients, and distorted elements can reduce the accuracy of the result.
 ****************************************
-Full integration changes how the stiffness integral is sampled. A coarse mesh can still miss stress gradients, and CPS4 can be too stiff in bending because of shear locking.
+Use smaller elements where stress changes rapidly and check that they have suitable shapes. Full integration evaluates the stiffness for the mesh you give it. The size and shape of those elements still affect the result.
 ****************************************
 
 **4. How does element distortion affect Gauss integration?**
