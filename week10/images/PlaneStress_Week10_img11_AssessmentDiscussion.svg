@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="315" viewBox="0 0 870 315" role="img" aria-labelledby="title description">
+  <title id="title">Thin plates with three holes under two loading conditions</title>
+  <desc id="description">Two otherwise identical plates have three holes and a pin support at the middle of the bottom edge, with rollers at both bottom corners. Case a has uniform vertical tension along the top edge. Case b has a uniform oblique compressive load directed down and to the left along the top edge.</desc>
+  <defs>
+    <marker id="load-arrow" markerWidth="7" markerHeight="7" viewBox="0 0 8 8" refX="7.5" refY="4" orient="auto">
+      <path d="M0 0L8 4 0 8Z" fill="#b33c36"/>
+    </marker>
+    <marker id="axis-arrow" markerWidth="6" markerHeight="6" viewBox="0 0 8 8" refX="7.5" refY="4" orient="auto">
+      <path d="M0 0L8 4 0 8Z" fill="#29434f"/>
+    </marker>
+    <g id="roller">
+      <path d="M0 0L-13 23H13Z" fill="white"/>
+      <circle cx="-7" cy="28" r="4" fill="white"/>
+      <circle cx="7" cy="28" r="4" fill="white"/>
+    </g>
+    <g id="pin">
+      <path d="M0 0L-13 23H13Z" fill="white"/>
+      <path d="M-20 23H20M-14 23l-6 7m15-7-6 7m15-7-6 7m15-7-6 7" fill="none"/>
+    </g>
+    <g id="plate" stroke="#29434f" stroke-width="2">
+      <rect width="300" height="146" fill="#dfedf1"/>
+      <g fill="white">
+        <circle cx="60" cy="73" r="24"/>
+        <circle cx="150" cy="73" r="24"/>
+        <circle cx="240" cy="73" r="24"/>
+      </g>
+      <use href="#roller" y="146"/>
+      <use href="#pin" x="150" y="146"/>
+      <use href="#roller" x="300" y="146"/>
+    </g>
+    <path id="tension" d="M0 0v-41" marker-end="url(#load-arrow)"/>
+    <path id="compression" d="M18-41L0 0" marker-end="url(#load-arrow)"/>
+  </defs>
+  <rect width="870" height="315" fill="white"/>
+  <use href="#plate" x="99" y="93"/>
+  <use href="#plate" x="486" y="93"/>
+  <g fill="none" stroke="#b33c36" stroke-width="3">
+    <g transform="translate(99 93)">
+      <use href="#tension" x="24"/><use href="#tension" x="66"/><use href="#tension" x="108"/>
+      <use href="#tension" x="150"/>
+      <use href="#tension" x="192"/><use href="#tension" x="234"/><use href="#tension" x="276"/>
+    </g>
+    <g transform="translate(486 93)">
+      <use href="#compression" x="24"/><use href="#compression" x="66"/><use href="#compression" x="108"/>
+      <use href="#compression" x="150"/>
+      <use href="#compression" x="192"/><use href="#compression" x="234"/><use href="#compression" x="276"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#29434f" stroke-width="1.7" marker-end="url(#axis-arrow)">
+    <path d="M21 216H65"/><path d="M21 216V172"/>
+  </g>
+  <g fill="#29434f" font-family="Georgia, serif" font-size="19" font-style="italic">
+    <text x="71" y="222">x</text><text x="17" y="164">y</text>
+  </g>
+  <g fill="#29434f" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
+    <text x="249" y="301">(a) Vertical tensile load</text>
+    <text x="636" y="301">(b) Oblique compressive load</text>
+  </g>
+</svg>

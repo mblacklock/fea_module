@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="275" viewBox="0 0 880 275" role="img" aria-labelledby="title description">
+  <title id="title">Rectangular and distorted four-node elements</title>
+  <desc id="description">A rectangle and a distorted quadrilateral side by side, each with four corner nodes and mapped xi and eta directions from the centre.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="7.5" refY="4" orient="auto">
+      <path d="M0 0L8 4 0 8Z" fill="#29434f"/>
+    </marker>
+  </defs>
+  <rect width="880" height="275" fill="white"/>
+  <g fill="#dfedf1" stroke="#29434f" stroke-width="3">
+    <rect x="104" y="65" width="198" height="162"/>
+    <path d="M480 65H760L724 199 541 227Z"/>
+  </g>
+  <g fill="#246bd2" stroke="#29434f" stroke-width="2">
+    <circle cx="104" cy="65" r="6"/><circle cx="302" cy="65" r="6"/>
+    <circle cx="302" cy="227" r="6"/><circle cx="104" cy="227" r="6"/>
+    <circle cx="480" cy="65" r="6"/><circle cx="760" cy="65" r="6"/>
+    <circle cx="724" cy="199" r="6"/><circle cx="541" cy="227" r="6"/>
+  </g>
+  <g fill="none" stroke="#29434f" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M203 146H336"/><path d="M203 146V28"/>
+    <path d="M626.25 139L769 130.4"/><path d="M626.25 139L616.9 28"/>
+  </g>
+  <g fill="#29434f" font-family="Georgia, serif" font-size="23" font-style="italic">
+    <text x="347" y="152">ξ</text><text x="186" y="23">η</text>
+    <text x="780" y="135">ξ</text><text x="599" y="23">η</text>
+  </g>
+  <g fill="#29434f" font-family="Arial, sans-serif" font-size="21" text-anchor="middle">
+    <text x="203" y="261">Rectangular element</text>
+    <text x="626" y="261">Distorted element</text>
+  </g>
+</svg>

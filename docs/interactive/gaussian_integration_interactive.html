@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Gaussian integration</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f4f7f8;color:#29434f;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:8px 18px 18px}p{margin:6px 0;line-height:1.45}.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end}label{display:grid;gap:4px;font-weight:600}select,input,button{font:inherit;color:inherit;background:white;border:1px solid #9eb2bb;border-radius:5px;padding:7px}input{width:75px}button{cursor:pointer}button:hover{background:#e5f2f2}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #008b85;outline-offset:2px}.panel{background:white;border:1px solid #d4dfe3;border-radius:10px;padding:12px;margin-top:12px}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}svg{display:block;width:100%;user-select:none;-webkit-user-select:none}svg text{font:14px system-ui,sans-serif;fill:#29434f}.formula{font:24px Georgia,serif;text-align:center}.values{display:grid;gap:10px}.value{display:flex;justify-content:space-between;gap:12px;padding:8px;background:#f2f6f7;border-radius:5px}.value strong{font-size:22px;font-variant-numeric:tabular-nums}.small{font-size:13px;color:#536b76}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{padding:7px;text-align:center;border-bottom:1px solid #d4dfe3}th{font-weight:600}#pointTable{font-size:14px}.exact{color:#008b85}@media(max-width:650px){.layout{grid-template-columns:1fr}main{padding:8px}.formula{font-size:20px}}
+.contribution-toggle { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.contribution-toggle input { width: auto; margin: 0; accent-color: #008b85; }
+.error-missed { background: #a3dce7; }
+.error-extra { background: #f4c497; }
+.error-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.error-breakdown > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; border-radius: 5px; padding: 6px 8px; color: #29434f; }
+.error-breakdown strong, .error-sum { font-variant-numeric: tabular-nums; }
+svg .error-label { font-weight: 700; paint-order: stroke; stroke: white; stroke-width: 2px; stroke-linejoin: round; }
+</style></head><body><main>
+<p>Predict which rule will be exact, then change the function or number of points. All integrals are over [−1, 1].</p>
+<div class="controls">
+<label for="function">Function<select id="function"><option value="linear">6x + 2</option><option value="quadratic">3x² + 2x + 5</option><option value="power">Power function xⁿ</option></select></label>
+<label id="degreeControl" hidden for="degree">Power n<input id="degree" type="number" min="0" max="8" step="1" value="4"></label>
+<label for="points">Integration points<select id="points"><option value="1">1 point</option><option value="2">2 points</option><option value="3">3 points</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<section class="panel"><p id="formula" class="formula"></p>
+<div class="layout"><div>
+<svg id="plot" viewBox="0 0 620 360" aria-label="Function curve and Gaussian integration sampling points"></svg>
+<p class="small">Teal curve: F(x). Purple dots: values sampled by the selected Gaussian rule.</p>
+<p class="small">Rectangle width = weight. Height = sampled value. Add areas above zero and subtract areas below zero to get the Gaussian estimate.</p>
+<label class="contribution-toggle"><input id="showError" type="checkbox" aria-controls="plot errorAreas"> Show error areas</label>
+<div id="errorAreas" class="small" hidden>
+  <p>Blue is curve-only area. Orange is rectangle-only area. Labels show individual regions where space allows. The boxes total each colour above and below the axis.</p>
+  <div class="error-breakdown">
+    <div class="error-missed">Blue above <strong id="curveAbove"></strong></div>
+    <div class="error-extra">Orange above <strong id="rectangleAbove"></strong></div>
+    <div class="error-missed">Blue below <strong id="curveBelow"></strong></div>
+    <div class="error-extra">Orange below <strong id="rectangleBelow"></strong></div>
+  </div>
+  <p>Exact integral − Gaussian estimate</p>
+  <p class="error-sum"><strong id="errorSum"></strong></p>
+</div>
+</div>
+<div><div class="values" aria-live="polite"><div class="value">Exact integral<strong id="exact"></strong></div><div class="value">Gaussian estimate<strong id="estimate"></strong></div><div class="value">Absolute error<strong id="error"></strong></div></div>
+<p class="small">Estimate = Σ wᵢ F(xᵢ)</p><table id="pointTable"><thead><tr><th scope="col">xᵢ</th><th scope="col">wᵢ</th><th scope="col">F(xᵢ)</th></tr></thead><tbody id="samples"></tbody></table></div></div>
+</section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),format=v=>(Math.abs(v)<1e-12?0:Number(v.toPrecision(8))).toString();
+function rule(p){if(p===1)return {x:[0],w:[2]};if(p===2){const q=1/Math.sqrt(3);return {x:[-q,q],w:[1,1]}}const q=Math.sqrt(3/5);return {x:[-q,0,q],w:[5/9,8/9,5/9]}}
+function polynomial(kind,n){if(kind==='linear')return [2,6];if(kind==='quadratic')return [5,2,3];return Array.from({length:n+1},(_,i)=>i===n?1:0)}
+function evaluate(c,x){return c.reduce((sum,a,i)=>sum+a*Math.pow(x,i),0)}
+function integral(c){return c.reduce((sum,a,i)=>sum+(i%2?0:2*a/(i+1)),0)}
+function integrate(c,p){const r=rule(p);return r.x.reduce((sum,x,i)=>sum+r.w[i]*evaluate(c,x),0)}
+function errorAreas(coefficients, samples, weights, turningPoint) {
+  const totals = {curveAbove: 0, rectangleAbove: 0, curveBelow: 0, rectangleBelow: 0};
+  const regions = [];
+  const curve = x => evaluate(coefficients, x);
+  const primitive = x => coefficients.reduce((sum, coefficient, i) =>
+    sum + coefficient * x ** (i + 1) / (i + 1), 0);
+  let left = -1;
+
+  samples.forEach((height, index) => {
+    const right = left + weights[index];
+    const regionsByType = {};
+    function addArea(type, a, b, area) {
+      totals[type] += area;
+      const previous = regionsByType[type];
+      if (previous && previous.right === a) {
+        previous.right = b;
+        previous.area += area;
+      } else {
+        const region = {type, left: a, right: b, height, area};
+        regions.push(region);
+        regionsByType[type] = region;
+      }
+    }
+    // Find crossings with the axis and the rectangle on each monotone piece.
+    const limits = [left, right];
+    if (left < turningPoint && turningPoint < right) limits.splice(1, 0, turningPoint);
+    for (let i = 1; i < limits.length; i++) {
+      const start = limits[i - 1];
+      const end = limits[i];
+      const cuts = [start, end];
+      for (const level of [0, height]) {
+        const startValue = curve(start) - level;
+        if (startValue * (curve(end) - level) >= 0) continue;
+        let low = start;
+        let high = end;
+        for (let step = 0; step < 45; step++) {
+          const mid = (low + high) / 2;
+          if ((curve(mid) - level) * startValue > 0) low = mid;
+          else high = mid;
+        }
+        cuts.push((low + high) / 2);
+      }
+      cuts.sort((a, b) => a - b);
+      for (let j = 1; j < cuts.length; j++) {
+        const a = cuts[j - 1];
+        const b = cuts[j];
+        const width = b - a;
+        const middle = curve((a + b) / 2);
+        const curveArea = primitive(b) - primitive(a);
+        const rectangleArea = height * width;
+        if (middle > Math.max(0, height)) addArea('curveAbove', a, b, curveArea - Math.max(0, rectangleArea));
+        if (height > Math.max(0, middle)) addArea('rectangleAbove', a, b, rectangleArea - Math.max(0, curveArea));
+        if (middle < Math.min(0, height)) addArea('curveBelow', a, b, Math.min(0, rectangleArea) - curveArea);
+        if (height < Math.min(0, middle)) addArea('rectangleBelow', a, b, Math.min(0, curveArea) - rectangleArea);
+      }
+    }
+    left = right;
+  });
+  return {totals, regions};
+}
+
+const areaSigns = {curveAbove: '+', rectangleAbove: '−', curveBelow: '−', rectangleBelow: '+'};
+const areaDecimal = value => Math.abs(value).toFixed(2);
+
+function showErrorSum(totals, signedError) {
+  const expression = Object.entries(areaSigns).map(([id, sign], index) => {
+    const magnitude = areaDecimal(totals[id]);
+    $(id).textContent = magnitude === '0.00' ? magnitude : sign + magnitude;
+    return index === 0 ? magnitude : ` ${sign} ${magnitude}`;
+  }).join('');
+  const net = areaDecimal(signedError);
+  $('errorSum').textContent = `${expression} ≈ ${signedError < 0 && net !== '0.00' ? '−' : ''}${net}`;
+}
+
+function errorLabels(regions, curve, toX, toY) {
+  return regions.map(({type, left, right, height, area}) => {
+    const value = areaDecimal(area);
+    const padding = 0.10;
+    if (value === '0.00' || right - left < 2 * padding) return '';
+
+    let position;
+    const positive = type.endsWith('Above');
+    for (let step = 0; step <= 12; step++) {
+      const x = left + padding + (right - left - 2 * padding) * step / 12;
+      const bounds = [x - padding, x, x + padding].map(point => {
+        const curveHeight = curve(point);
+        const first = positive ? Math.max(0, height) : Math.min(0, height);
+        const second = positive ? Math.max(0, curveHeight) : Math.min(0, curveHeight);
+        return [toY(Math.max(first, second)), toY(Math.min(first, second))];
+      });
+      const top = Math.max(...bounds.map(([upper]) => upper));
+      const bottom = Math.min(...bounds.map(([, lower]) => lower));
+      const room = bottom - top;
+      if (room >= 20 && (!position || room > position.room)) {
+        position = {x: toX(x), y: (top + bottom) / 2, room};
+      }
+    }
+    if (!position) return '';
+    return `<text class="error-label" x="${position.x}" y="${position.y}" text-anchor="middle" dominant-baseline="central">${areaSigns[type]}${value}</text>`;
+  }).join('');
+}
+
+function contributionRectangles(samples, weights, toX, toY, curve) {
+  let edge = -1;
+  const zero = toY(0);
+  return samples.map((height, index) => {
+    const left = edge;
+    const start = toX(left);
+    edge += weights[index];
+    const width = toX(edge) - start;
+    const endY = toY(height);
+    const barTop = Math.min(zero, endY);
+    const barBottom = Math.max(zero, endY);
+    const fill = curve ? '#e5ebee' : (height < 0 ? '#f4c497' : '#a3dce7');
+    const bar = `<rect class="sample-bar" x="${start}" y="${barTop}" width="${width}" height="${barBottom - barTop}" fill="${fill}" fill-opacity="0.55" stroke="#758691"/>`;
+    if (!curve) return bar;
+
+    const points = Array.from({length: 121}, (_, i) => {
+      const x = left + weights[index] * i / 120;
+      return `${toX(x)},${toY(curve(x))}`;
+    }).join(' ');
+    const gap = `${points} ${toX(edge)},${endY} ${start},${endY}`;
+    // Inside the rectangle's vertical extent the gap is rectangle-only.
+    // Outside that extent it belongs to the curve's signed area.
+    return `${bar}<defs>
+      <clipPath id="missed-${index}">
+        <rect x="${start}" y="0" width="${width}" height="${barTop}"/>
+        <rect x="${start}" y="${barBottom}" width="${width}" height="${360 - barBottom}"/>
+      </clipPath>
+      <clipPath id="extra-${index}"><rect x="${start}" y="${barTop}" width="${width}" height="${barBottom - barTop}"/></clipPath>
+    </defs>
+    <polygon points="${gap}" fill="#a3dce7" clip-path="url(#missed-${index})"/>
+    <polygon points="${gap}" fill="#f4c497" clip-path="url(#extra-${index})"/>`;
+  }).join('');
+}
+
+function render(){const kind=$('function').value,n=Math.max(0,Math.min(8,Math.round(Number($('degree').value)||0))),p=Number($('points').value),c=polynomial(kind,n),r=rule(p),exact=integral(c),estimate=integrate(c,p),error=Math.abs(estimate-exact);
+ $('degreeControl').hidden=kind!=='power';$('formula').innerHTML=kind==='linear'?'F(x) = 6x + 2':kind==='quadratic'?'F(x) = 3x² + 2x + 5':n===0?'F(x) = 1':n===1?'F(x) = x':`F(x) = x<sup>${n}</sup>`;
+ $('exact').textContent=format(exact);$('estimate').textContent=format(estimate);$('error').textContent=format(error);
+ $('samples').innerHTML=r.x.map((x,i)=>`<tr><td>${format(x)}</td><td>${format(r.w[i])}</td><td>${format(evaluate(c,x))}</td></tr>`).join('');
+ const values=Array.from({length:241},(_,i)=>evaluate(c,-1+i/120)),lo=Math.min(0,...values),hi=Math.max(0,...values),span=Math.max(hi-lo,1),bottom=lo-.12*span,top=hi+.12*span;
+ const px=x=>65+(x+1)*245,py=y=>300-(y-bottom)/(top-bottom)*265,zero=py(0);
+ const curvePoints = values.map((y,i)=>`${px(-1+i/120)},${py(y)}`).join(' ');
+ const showError = $('showError').checked;
+ $('errorAreas').hidden = !showError;
+ const sampledHeights = r.x.map(x => evaluate(c, x));
+ const curve = x => evaluate(c, x);
+ let labels = '';
+ if (showError) {
+   const turningPoint = kind === 'quadratic' ? -1 / 3 : 0;
+   const {totals, regions} = errorAreas(c, sampledHeights, r.w, turningPoint);
+   showErrorSum(totals, exact - estimate);
+   labels = errorLabels(regions, curve, px, py);
+ }
+ let out = contributionRectangles(sampledHeights, r.w, px, py, showError ? curve : null);
+ out += `<path d="M45 ${zero}H580M310 20V315" fill="none" stroke="#9aabb3"/><text x="585" y="${zero+5}">x</text><text x="318" y="22">F(x)</text><text x="60" y="${zero+22}">−1</text><text x="550" y="${zero+22}">+1</text>`;
+ out+=`<polyline points="${curvePoints}" fill="none" stroke="#008b85" stroke-width="3"/>`;
+ r.x.forEach(x=>{const y=evaluate(c,x);out+=`<line x1="${px(x)}" y1="${zero}" x2="${px(x)}" y2="${py(y)}" stroke="#8b1e8f" stroke-dasharray="4 4"/><circle cx="${px(x)}" cy="${py(y)}" r="6" fill="#8b1e8f" stroke="white" stroke-width="1.5"/>`});$('plot').innerHTML=out + labels;
+}
+for(const id of ['function','points','showError'])$(id).addEventListener('change',render);
+$('degree').addEventListener('input',render);
+$('reset').onclick=()=>{
+  $('function').value='linear';
+  $('points').value='1';
+  $('degree').value=4;
+  $('showError').checked=false;
+  render();
+};
+render();
+</script></body></html>

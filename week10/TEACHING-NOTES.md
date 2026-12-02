@@ -1,6 +1,113 @@
-# Week 10 — Pre-class authoring and source checks
+# Week 10 — Teaching notes and source checks
 
-## Current tracked state and handoff — 27 November 2026
+## Current draft and handoff — 2 December 2026
+
+The complete in-class first draft is now in tracked `week10.md` on `develop`, following the approved pre-class section. The module leader reported the pre-class release on 29 November. Its complete body, all seven recordings, four canonical tutorial links and checklist are preserved; version remains **0.0.1**. The ignored old snapshot was used only to recover in-class work, not to overwrite later pre-class changes. This record supersedes the earlier pre-class-only state and proposal-only plate activity below. No commit, push or publication is part of this task.
+
+### Proposed pages and 150-minute plan
+
+| Lesson page | In-class page | Purpose |
+|:--|:--|:--|
+| 13 | 1. Formulation and modelling decisions | Lectorial overview and feedback on the quiz and previous ABAQUS problem. |
+| 14 | 2. Retrieval: From shape functions to stiffness | Five multiple-choice questions with explanatory feedback. |
+| 15 | 3. The Jacobian of a rectangular element | Problem prompts for the original 6 × 4 geometry, with a post-class worked solution. |
+| 16 | 4. The Jacobian determinant of a parallelogram | Short student problem using the ratio of physical to reference area. |
+| 17 | 5. Investigating element distortion | Compare geometries with the Jacobian tool, then reveal the stiffness integral discussion on click 1. |
+| 18 | 6. Compare Gaussian integration rules | Original linear and quadratic examples; exact, one- and two-point calculations with six checks. |
+| 19 | 7. Investigating Gaussian integration | New tool: predict, compare rules, vary polynomial degree, explain observations. |
+| 20 | 8. Gaussian integration and finite elements | CPS4 / CPS4R point layouts, limitations and balanced element selection. |
+| 21 | 9. ABAQUS: investigating meshing strategies | Original plate specification for students to build a quarter model. |
+| 22 | 10. Coarse, global and local meshes | Core runs compare mesh strategies and CPS4 with CPS4R. Element distortion is an extension. |
+| 23 | 11. Record, compare and recommend | Consistent stress extraction, blank results framework and engineering recommendation. |
+| 24 | 12. Compare mesh strategies | Three numbered click reveals with original meshes, contours and convergence illustration. |
+| 25 | 13. Assessment preparation and consolidation | Current assessment preparation and the A/B/C plate diagram. |
+| 26 | 14. In-class completion check | Connect LO3.3 formulation to LO3.4 model decisions. |
+| 27 | 15. After class | Current eLP instructions, post-class references and optional Section 2 practice. |
+| 28 | 16. A perforated plate under two loads | Optional practice on assumptions, supports and symmetry. |
+| 29 | 17. A pinned steel tension link | Optional practice on pin load transfer, mesh refinement and design comparison. |
+
+| Time | Activity and priority |
+|:--|:--|
+| 0–10 | Retrieval and feedback: approximately five minutes each. Respond to current questions, no historical cohort statistics. |
+| 10–35 | Jacobian: 7-minute live rectangle, 3-minute parallelogram problem, 5-minute tool demonstration and 10-minute student investigation. |
+| 35–60 | Gauss: about 12 minutes calculations, five minutes live comparison, eight minutes tool investigation. |
+| 60–70 | Break. |
+| 70–85 | Element formulation discussion and mesh implications. |
+| 85–140 | Main ABAQUS investigation and original-results discussion. |
+| 140–150 | Assessment guidance and consolidation. |
+
+Prioritise actual ABAQUS investigation if earlier activities overrun. The mathematical reference calculations are post-class resources, not additional mandatory in-class exercises.
+
+### Jacobian intentions and expected observations
+
+Present the page 15 problem in OneNote. Obtain x=3(1+xi), y=2(1+eta), J=diag(3,2) and det J=6. The reference area is 4 and the physical area is 24, confirming the area scale. Show where the determinant enters the stiffness integral and how inverse J gives the physical derivatives. On page 16, give students three minutes to find the parallelogram determinant from the area ratio (3 × 2)/4 = 1.5. Both worked solutions are available after the post-class release.
+
+Demonstrate dimensional changes, a one-node distortion and briefly an invalid mapping. Students then compare elements with a constant Jacobian to elements whose Jacobian varies across the reference square. Exact coordinate examples and symbolic expressions are retained in the earlier technical reference below: rectangle (0,0),(6,0),(6,4),(0,4); parallelogram (0,0),(6,0),(8,4),(2,4); general quadrilateral (0,0),(6,0),(4,3),(0,4). Their determinants are respectively 6, 6 and 4.25−0.75xi−eta. A parallelogram may be strongly skewed while its determinant remains constant: do not equate skew angle with increasing coordinate dependence. For trapezoids dependence may involve only one parameter.
+
+**Lecturer technical distinction:** B depends on inverse J. For general bilinear quadrilaterals the stiffness integrand B-transpose D B det J is generally rational, not merely a higher-degree polynomial. The determinant has only a constant term and terms proportional to xi and eta. The xi eta product cancels. For rectangles and parallelograms with constant material properties and thickness, 2 × 2 quadrature integrates the stiffness terms exactly. The question 4 dropdown links the degree-3 guarantee in each direction to the rectangle and explains how distortion can introduce division by det J. Use the reveal after students discuss the diagram.
+
+### Gaussian calculations and tool investigation
+
+The source's two contrasting functions are retained; duplicated source calculations are consolidated onto one page. Exact / one-point / two-point answers are **4 / 4 / 4** for 6x+2 and **12 / 10 / 12** for 3x²+2x+5. One-point quadratic underestimation is 2/12=16.7%. Native checks accept absolute error ≤0.001 and reject empty/non-numeric entries. Let students attempt before live working. Full substitutions remain in hidden post-class solutions.
+
+No existing Gaussian tool was found. The module leader explicitly authorised creating `docs/interactive/gaussian_integration_interactive.html` for this draft. It uses no external dependencies, keeps its standalone document title without a duplicate visible heading, and provides function, polynomial power (0–8), one/two/three-point rule and Reset controls. It plots the function and sampled values, lists points/weights and gives exact integral, estimate and absolute error. These are mathematical integration results, not FE simulation results.
+
+Expected tool observations:
+
+| Function | Exact | 1 point | 2 points | 3 points |
+|:--|:--|:--|:--|:--|
+| x² | 2/3 | 0 | 2/3 | 2/3 |
+| x⁴ | 2/5 | 0 | 2/9 | 2/5 |
+| x⁶ (optional) | 2/7 | 0 | 2/27 | 6/25 |
+| Odd power | 0 | 0 | 0 | 0 |
+
+P-point exactness through degree 2P−1 is a guarantee for **all** polynomials through that degree, not an exclusion of special higher-degree cases. Odd powers vanish by symmetry and do not disprove the guarantee. The power-function exploration is a new activity, not attributed to the original PowerPoint. Use the independent “Connect the two investigations” reveal to revisit the earlier distortion prediction. Then distinguish the 1D rule from tensor-product CPS4 (four points) / CPS4R (one point). Preserve balanced hourglassing versus shear-locking discussion; no element is universally more accurate.
+
+### Main ABAQUS investigation: preparation and facilitation
+
+This is now an actual model-and-run activity rather than the older proposal-only exercise. Suggested 55-minute allocation: 15 minutes to build and check the model, 7 minutes for the baseline, 7 minutes for global refinement, 10 minutes for partitioning and local refinement, 6 minutes to compare CPS4 with CPS4R on the same mesh, 4 minutes for recommendations and 6 minutes for class comparison. Faster pairs can investigate distortion. If time is tight, use one run for each mesh strategy and repeat one mesh with the other element type. Share extra refinement evidence between pairs. No new submission is required.
+
+Students choose seed sizes, partitions and mesh transitions. Keep the element type fixed across the mesh refinement runs, then repeat one existing mesh with only the element type changed. Inspect curvature, stress gradients and element shapes. Record the whole-quarter **maximum integration-point S, Mises**, element count, type and observations in notes or `files/Week10_Mesh_Results.csv`. Compare stress against count, distinguishing strategies. This CSV is a blank framework with no fabricated data. A stable peak over successive suitable meshes supports a recommendation; neither one apparent plateau nor positive det J alone guarantees an adequate model. Do not prescribe a universal tolerance.
+
+After students complete their investigation, advance through the three numbered reveals. The coarse contour reports 128.1 MPa at ~250 elements and local contour 149.8 MPa at ~450; both use S, Mises **Avg:75%**. They are not directly equivalent to the chosen integration-point extraction. The ~12,500-element mesh has no separate stress value, and the convergence figure supplies no numerical element-count data or tolerance. Do not invent a dataset or present 150 MPa as a universal numerical target. Do not require students with a Learning Edition node limit to reproduce the original large mesh.
+
+**Model setup:** Students build their own quarter model from the plate specification. Use these values to check their setup:
+- Upper-right 50 × 50 mm quarter with radius-3 mm circular cutout at the origin; area 2500−9pi/4=2492.9314165 mm².
+- E=200000 MPa, nu=0.30; homogeneous section thickness 0.1 mm. Source density is irrelevant to this static analysis and omitted.
+- Static general step, small deformation; −50 MPa pressure on the top edge gives outward tensile traction.
+- Vertical symmetry edge u1=0, u2 unset; horizontal symmetry edge u2=0, u1 unset. Hole and right edge traction-free.
+- Request stress output at integration points for the mesh comparison.
+
+The earlier prepared CAE and generation script are retained in the ignored local draft folder for lecturer reference. The student activity uses the pre-class modelling techniques on the larger 100 × 100 mm plate.
+
+### Assessment alignment and source adaptations
+
+Reviewed the 2026–27 coursework brief and original ABAQUS problem PDF alongside the teaching slides. The assessed plate uses individual A/B/C values; no assessed answer key, numerical solution or source assessment screenshot is copied into this draft. Students should follow eLP dimensions, load and requested rounding, retain .inp/.msg files and check current deadlines. **Lecturer review:** the assessment PDF asks for maximum stress without identifying component/output position/averaging. Confirm that intended reporting convention; this formative activity explicitly uses integration-point von Mises stress. Do not assume the original slide's averaged contour defines assessment extraction.
+
+Deliberate departures from the PowerPoint: omit old cohort percentages and historical administration; consolidate duplicate integral slides and duplicate plate illustration; retain detailed Jacobian algebra as post-class reference; add explicitly authorised tools/investigations and a results framework; give the changed-loading plate its own optional problem page, with the original geometry and loading redrawn as an SVG. Original mesh/results images and point layouts are retained. The session gives students time to build the model and compare meshing strategies using the pre-class tutorial skills. LO3.3/3.4 are unchanged.
+
+### Section 2 practice
+
+The pin-loaded link is an original scenario using elements already covered in Week 10. It follows the past-paper modelling format: justify the idealisation, explain loads and restraints, sketch the mesh and propose an efficient design comparison. Both questions are optional after-class practice. If 5–8 minutes remain after the main ABAQUS activity and assessment guidance, use the pinned link. Give students two minutes to sketch their model, then discuss how the force enters through the pin and where to refine the mesh. Students can complete the written response and the perforated plate later.
+
+For discussion, a simple axial model can estimate global extension. A 2D plane-stress model resolves the in-plane stress around the holes and width transitions when the link is thin and the pull is centred through the thickness. Consider a distributed bearing load on the engaged part of the loaded hole and a support representation that allows realistic local deformation at the anchored hole. With symmetric geometry, loading and restraint about the long centreline, a half model has zero displacement normal to that line and still needs axial restraint at the anchored end. Refine at the curved hole boundaries and width transitions, then check convergence of the pin-to-pin extension and a consistently extracted local stress. Compare widths using the same loads, pin diameter, thickness, output definitions and mesh quality.
+
+### Visibility and publication
+
+Initial draft uses `@Week10Solution: @SolutionsHidden`. After class change that single definition to `@Week10Solution: @SolutionsVisible`. It controls full rectangle/parallelogram/Gauss calculations and the model-decision reference. Retrieval questions give explanatory feedback when checked during class. The integration connection, element discussion and original-mesh comparisons have independent reveals that start collapsed.
+
+Both interactive tools use the established GitHub Pages iframe URLs. Local preview substitutes localhost only in ignored copies. New HTML must pass through normal Pages publication before the new public iframe can be relied on; this task does not deploy it. No shared configuration or previous weeks are changed. The following older development records are retained as history and technical detail; their past visibility/timings/validation do not override this current draft.
+
+### Validation of this draft — 2 December 2026
+
+- Compared the complete released pre-class body against the pre-edit snapshot: unchanged. Version remains 0.0.1, all tutorials and other weeks unchanged. Only local solution definitions and the appended in-class sequence alter the lesson.
+- Visited all 15 new pages in the local LiaScript Presentation reader. All referenced images loaded and no mathematical rendering errors were detected. All six numerical checkers accepted the intended answers. Opened the rectangle result, element discussion, Gaussian connection and three original-results reveals independently of hidden solutions. A separate ignored SolutionsVisible preview exposed the detailed rectangle, Gauss and modelling references correctly; the actual source remains SolutionsHidden.
+- Exercised the embedded Gaussian tool: linear reset, quadratic one/two points (10/12), x⁴ two/three points (2/9 and 2/5), odd power cancellation and Reset. Inspected the embedded curve, sample points and readouts visually. Independently checked the tool's one/two/three-point functions against analytic polynomial integrals, all guaranteed degrees and the higher-power examples above.
+- Parsed the existing SVGs; checked all lesson image/download links, CSV column consistency, macro wrappers and whitespace errors. The Jacobian tool is reused unchanged with its earlier mathematical validation recorded below; no new drag-interface behaviour is claimed.
+- Independently reopened a scratch copy of the earlier prepared CAE and checked area, material, thickness, unmeshed state, load and symmetry states against the source specification. Opening/closing CAE can update database bytes, so verification compares model contents, not scratch-file binary equality. No analysis was run and no new stress results are supplied.
+- Remaining delivery checks: representative mesh/solve dry-run; assessment stress-reporting convention; normal GitHub Pages deployment of the new tool. Student-account video permissions and public hosting were not retested. No commit, push, merge or release performed.
+
+## Historical pre-class-only handoff — 27 November 2026
 
 The current `week10.md` is pre-class only; the in-class development and validation sections below describe a developed version subsequently removed for the pre-class release. The snapshot at `tmp/week10-release-backup/week10.md` is ignored and exists on this PC at this review. Git will not transfer it. Before resuming on another PC, explicitly arrange access to the snapshot or the relevant source version; these notes preserve rationale, not the complete removed lesson. Restore only the required in-class content/definitions after comparing current files, preserving subsequent pre-class edits.
 
@@ -109,7 +216,7 @@ The original `Sessions/KB5034_Week_10_2D Stresses & Plane Stress Elements.pptx` 
 
 Use the original convention J=[[x,xi,y,xi],[x,eta,y,eta]]. For the rectangle, x=3(1+xi), y=2(1+eta), giving J=diag(3,2) and det J=6. This scales reference area 4 to physical area 24. Each J entry has coordinate-length units and its determinant has squared coordinate units.
 
-For the source parallelogram, x=2+1.5xi+0.5eta and y=1+eta. J=[[1.5,0],[0.5,1]], det J=1.5. Its physical area is 6, again four times the determinant. This is an important counterexample to the suggestion that every non-rectangular element must have a variable Jacobian. Both mappings are affine.
+For the source parallelogram, x=2+1.5xi+0.5eta and y=1+eta. J=[[1.5,0],[0.5,1]], det J=1.5. Its physical area is 6, again four times the determinant. This is an important counterexample to the suggestion that every non-rectangular element must have a variable Jacobian. Both elements have a constant Jacobian across the reference square.
 
 For a general bilinear quadrilateral the mapping includes a xi eta term; moving a single corner out of the parallelogram generally makes J and its determinant vary. The area ratio alone supplies the reference-domain average determinant, not its local values. The inverse-Jacobian derivative transformation uses the stated row convention, so no transpose is silently introduced. Small/zero/negative determinants must be distinguished: poor conditioning, collapse and reversed/invalid mapping respectively. A positive determinant alone does not establish good element quality.
 
@@ -133,7 +240,7 @@ Example configurations, in node order 1–4:
 | General quadrilateral | (0,0), (6,0), (4,3), (0,4) | J=[[2.5−0.5eta, −0.25−0.25eta],[−0.5−0.5xi, 1.75−0.25xi]], det J=4.25−0.75xi−eta. |
 | Trapezoid | (0,0), (6,0), (4,4), (0,4) | J=[[2.5−0.5eta,0],[−0.5−0.5xi,2]], det J=5−eta; dependence may involve only one parameter. |
 
-**Expected conclusion:** rectangles/parallelograms have affine mappings and constant J and determinant. A general valid non-parallelogram bilinear quadrilateral introduces coordinate dependence. The stiffness integrand is more complicated, so a fixed quadrature rule may be less accurate. This motivates the immediately following exact/one-point/two-point Gaussian exercise and the subsequent CPS4/CPS4R and mesh discussions. Do not state that every amount of distortion necessarily worsens every result.
+**Expected conclusion:** rectangles and parallelograms have a constant Jacobian and determinant. A general valid non-parallelogram bilinear quadrilateral introduces coordinate dependence. The stiffness integrand is more complicated, so a fixed quadrature rule may be less accurate. This motivates the immediately following exact/one-point/two-point Gaussian exercise and the subsequent CPS4/CPS4R and mesh discussions. Do not state that every amount of distortion necessarily worsens every result.
 
 ### Technical explanation for the lecturer
 
@@ -143,7 +250,7 @@ With x=a0+a1xi+a2eta+a3xi eta and y=b0+b1xi+b2eta+b3xi eta, the lesson's row con
 
 The xi eta terms cancel exactly. The tool constructs these coefficients directly from nodal coordinates; it does not fit a polynomial to sample points. Expressions omit zero terms and unit coefficients of variables. Drag coordinates snap to 0.1; displayed decimal coefficients are rounded to ten significant figures to suppress floating-point noise.
 
-**Important distinction, kept out of the concise student explanation:** B uses physical derivatives obtained through J inverse. For a distorted element, J inverse=adj(J)/det J; consequently B-transpose D B det J generally contains a polynomial numerator divided by det J. It can therefore be a rational function, not simply a higher-order polynomial. A polynomial Gauss exactness rule alone cannot guarantee exact integration of that general mapped integrand. det J itself remains affine, not a higher-degree polynomial. For affine geometry with constant material matrix/thickness, a 2 × 2 rule does exactly integrate the bilinear-element stiffness terms; that conclusion does not extend automatically to a general distorted element.
+**Important distinction, kept out of the concise student explanation:** B uses physical derivatives obtained through J inverse. For a distorted element, J inverse=adj(J)/det J; consequently B-transpose D B det J generally contains a polynomial numerator divided by det J. It can therefore be a rational function, not simply a higher-order polynomial. A polynomial Gauss exactness rule alone cannot guarantee exact integration of that general mapped integrand. The determinant contains only constant and first-degree terms. For a rectangle or parallelogram with constant material properties and thickness, a 2 × 2 rule integrates the bilinear element stiffness terms exactly. Distorted elements require a separate check.
 
 Geometry affects both the derivative transformation and the integration measure. Show the determinant factor in the integral without suggesting that it is the only geometry-dependent quantity. Explain validity briefly if needed: a correctly oriented non-degenerate mapping needs positive det J throughout, but positivity alone is not a complete quality criterion. Keep these checks secondary to the geometry-to-expression-to-quadrature sequence.
 
@@ -151,7 +258,7 @@ Geometry affects both the derivative transformation and the integration measure.
 
 The existing `docs/interactive/jacobian_interactive.html` is revised in place, using the Mohr-tool colours and no external dependencies. The reference square and physical element have corresponding grids. Four physical nodes are draggable; reset restores the original rectangle. Symbolic J, symbolic det J and its constant/varying classification are prominent. CPS4/CPS4R point overlays show all four points at combinations of ±1/√3, or the central point, in both coordinate systems. Selecting an integration rule changes the overlay only; it does not modify the mapping.
 
-The former heatmap, area/extrema dashboard and point probe are removed. Width (x) and height (y) with Set rectangle initialise a rectangular geometry; direct coordinate editing remains in a collapsed dropdown for exact parallelograms and other configurations. The physical element is displayed on the left and the reference element on the right. A small warning appears for zero/negative determinant mappings. Because det J is affine, corner checks establish its sign over the whole reference square; integration-point-only checks would be insufficient.
+The former heatmap, area/extrema dashboard and point probe are removed. Width (x) and height (y) with Set rectangle initialise a rectangular geometry; direct coordinate editing remains in a collapsed dropdown for exact parallelograms and other configurations. The physical element is displayed on the left and the reference element on the right. A small warning appears for zero/negative determinant mappings. The determinant reaches its minimum and maximum at corners of the reference square, so check all four corners to establish its sign throughout the element.
 
 The existing GitHub Pages iframe approach is retained. The new HTML is not claimed to be hosted before the normal publication process; local validation uses an ignored preview copy substituting the local tool URL. No publication is performed.
 

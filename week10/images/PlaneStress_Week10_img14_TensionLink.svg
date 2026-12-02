@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="258" viewBox="0 0 820 258" role="img" aria-labelledby="title description">
+  <title id="title">Flat steel tension link with two pin holes</title>
+  <desc id="description">A flat steel link has one circular pin hole at each end and a narrower central section. The anchored pin reaction points left and the applied pull at the other pin points right along the link centreline.</desc>
+  <defs>
+    <marker id="force-arrow" markerWidth="7" markerHeight="7" viewBox="0 0 8 8" refX="7.5" refY="4" orient="auto">
+      <path d="M0 0L8 4 0 8Z" fill="#b33c36"/>
+    </marker>
+  </defs>
+  <rect width="820" height="258" fill="white"/>
+  <path d="M153 62
+    C218 62 230 96 285 96 H535 C590 96 602 62 667 62
+    A63 63 0 0 1 667 188
+    C602 188 590 154 535 154 H285 C230 154 218 188 153 188
+    A63 63 0 0 1 153 62Z"
+    fill="#dfedf1" stroke="#29434f" stroke-width="2.5"/>
+  <g fill="white" stroke="#29434f" stroke-width="2.3">
+    <circle cx="153" cy="125" r="26"/>
+    <circle cx="667" cy="125" r="26"/>
+  </g>
+  <path d="M95 125H725" stroke="#81959e" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <g stroke="#b33c36" stroke-width="3" marker-end="url(#force-arrow)">
+    <path d="M80 125H25"/><path d="M740 125H795"/>
+  </g>
+  <g fill="none" stroke="#526873" stroke-width="1.4">
+    <path d="M153 151V219"/><path d="M667 151V219"/>
+    <path d="M410 79V96"/>
+  </g>
+  <g fill="#29434f" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
+    <text x="410" y="66">Flat steel link</text>
+    <text x="153" y="241">Anchored pin</text>
+    <text x="667" y="241">Loaded pin</text>
+  </g>
+  <g fill="#b33c36" font-family="Arial, sans-serif" font-size="17">
+    <text x="24" y="106">Reaction</text>
+    <text x="796" y="106" text-anchor="end">Pull</text>
+  </g>
+</svg>
