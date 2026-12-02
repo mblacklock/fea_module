@@ -1,0 +1,7 @@
+Mesh strategy,Element type,Number of elements,"Maximum S Mises at integration points (MPa)",Quality / accuracy observations
+Coarse baseline,,,,
+Global refinement 1,,,,
+Global refinement 2,,,,
+Local refinement 1,,,,
+Local refinement 2,,,,
+Repeat of a mesh above with the other element type,,,,

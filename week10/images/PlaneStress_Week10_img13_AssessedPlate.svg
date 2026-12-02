@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="530" viewBox="0 0 690 530" role="img" aria-labelledby="title description">
+  <title id="title">Assessed steel plate with a central hole under vertical tension</title>
+  <desc id="description">A steel plate with side length [A] mm, thickness 0.1 mm, a centred hole of diameter [B] mm, and outward tensile traction of [C] MPa on the top and bottom edges.</desc>
+  <defs>
+    <marker id="load-arrow" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="7.5" refY="4" orient="auto">
+      <path d="M0 0L8 4 0 8Z" fill="#b33c36"/>
+    </marker>
+    <marker id="dimension-arrow" markerWidth="7" markerHeight="7" viewBox="0 0 8 8" refX="7.5" refY="4" orient="auto-start-reverse">
+      <path d="M0 0L8 4 0 8Z" fill="#29434f"/>
+    </marker>
+    <path id="traction" d="M0 0v-31" marker-end="url(#load-arrow)"/>
+  </defs>
+  <rect width="690" height="530" fill="white"/>
+  <rect x="245" y="80" width="310" height="310" fill="#dfedf1" stroke="#29434f" stroke-width="2.5"/>
+  <circle cx="400" cy="235" r="27" fill="white" stroke="#29434f" stroke-width="2"/>
+
+  <g fill="none" stroke="#b33c36" stroke-width="2.4">
+    <g transform="translate(0 80)">
+      <use href="#traction" x="264"/><use href="#traction" x="303"/><use href="#traction" x="342"/><use href="#traction" x="381"/>
+      <use href="#traction" x="419"/><use href="#traction" x="458"/><use href="#traction" x="497"/><use href="#traction" x="536"/>
+    </g>
+    <g transform="translate(0 390) scale(1 -1)">
+      <use href="#traction" x="264"/><use href="#traction" x="303"/><use href="#traction" x="342"/><use href="#traction" x="381"/>
+      <use href="#traction" x="419"/><use href="#traction" x="458"/><use href="#traction" x="497"/><use href="#traction" x="536"/>
+    </g>
+  </g>
+  <g fill="#b33c36" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
+    <text x="400" y="33">σ = [C] MPa</text>
+    <text x="400" y="446">σ = [C] MPa</text>
+  </g>
+
+  <g fill="none" stroke="#899aa3" stroke-width="1.2">
+    <path d="M558 80H634M558 390H634M429 235H583" stroke-dasharray="3 3"/>
+    <path d="M245 394V512M555 394V512M400 450V482"/>
+  </g>
+  <g fill="none" stroke="#29434f" stroke-width="1.4" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)">
+    <path d="M577 80V235"/>
+    <path d="M627 80V390"/>
+    <path d="M245 475H400"/>
+    <path d="M245 505H555"/>
+  </g>
+  <g fill="none" stroke="#29434f" stroke-width="1.6" marker-end="url(#dimension-arrow)">
+    <path d="M137 311H220L376 247"/>
+    <path d="M66 396V346"/>
+    <path d="M66 396H116"/>
+  </g>
+
+  <rect x="31" y="105" width="172" height="154" rx="7" fill="#f1f6f8" stroke="#adbfc7"/>
+  <g fill="#29434f" font-family="Arial, sans-serif" font-size="17">
+    <text x="45" y="133" font-size="20" font-weight="700">Steel plate</text>
+    <text x="45" y="163">E = 200 GPa</text>
+    <text x="45" y="187">ν = 0.30</text>
+    <text x="45" y="211">ρ = 7800 kg/m³</text>
+    <text x="45" y="235">Thickness: 0.1 mm</text>
+    <text x="32" y="289">Centred hole</text>
+    <text x="32" y="316">Ø [B] mm</text>
+    <text x="591" y="158" text-anchor="middle" transform="rotate(-90 591 158)">0.5[A] mm</text>
+    <text x="645" y="235" text-anchor="middle" transform="rotate(-90 645 235)">[A] mm</text>
+    <rect x="278" y="463" width="89" height="24" fill="white"/>
+    <text x="322.5" y="481" text-anchor="middle">0.5[A] mm</text>
+    <rect x="365" y="493" width="70" height="24" fill="white"/>
+    <text x="400" y="511" text-anchor="middle">[A] mm</text>
+    <text x="125" y="401" font-style="italic">x</text>
+    <text x="66" y="337" text-anchor="middle" font-style="italic">y</text>
+  </g>
+</svg>
