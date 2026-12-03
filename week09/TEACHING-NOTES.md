@@ -413,6 +413,10 @@ Connect the result back to the earlier discussion of shear under tensile loading
 
 Do not imply that Tresca is being applied directly to the adhesive. This problem uses separate allowable normal and shear stress limits.
 
+## Interactive Mohr's circle
+
+The graphical-method page embeds `docs/interactive/mohrs_circle_interactive.html` through the established GitHub Pages URL. The tool complements live construction and student interpretation; it does not replace the sign conventions and numerical reference checks above. Inspect the tracked HTML and lesson iframe together when changing it. Repository inclusion does not establish live hosting or student access.
+
 ## Worked-solution visibility and release
 
 Three unassessed worked solutions are controlled by the local Week 9 solution macro:
@@ -491,7 +495,9 @@ The Week 9 teaching material is based on:
 
 The original PowerPoint remains the primary reference for the failure-criteria teaching sequence.
 
-## Pre-release checks
+## Reusable pre-release checks
+
+Apply these checks to the release being prepared; the unchecked list is not evidence that the tracked lesson remains unpublished. Determine branch inclusion and active solution visibility from Git and the source.
 
 - [ ] Confirm the desired worked-solution visibility.
 - [ ] Confirm all five Panopto recordings are accessible.
@@ -502,9 +508,9 @@ The original PowerPoint remains the primary reference for the failure-criteria t
 - [ ] Check scarf-joint diagram and worked solution.
 - [ ] Confirm Blackboard Q5 rounding instructions and deadline.
 - [ ] Confirm no assessed solution is included.
-- [ ] Merge develop into main when ready.
+- [ ] Follow the repository release workflow only when publication is explicitly instructed.
 
-## Validation status
+## Historical validation evidence
 
 The final source review covered commit b868fdc on develop.
 
@@ -512,7 +518,7 @@ The LiaScript equations, numerical reference solutions, answer-checker values, i
 
 All 26 unique image references have corresponding repository files.
 
-The latest live LiaScript rendering and Panopto playback require a final local check before release.
+That source review did not establish later live rendering or authenticated Panopto playback. The targeted check below adds evidence for its changed pages only.
 
 ### Graphical-construction reorganisation — 26 November 2026
 

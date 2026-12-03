@@ -127,7 +127,9 @@ Rough block shape being tested (exact week boundaries still open, and topic bloc
   - To publish/share a working version: host the folder (e.g. GitHub repo/Gist) and open via `https://liascript.github.io/course/?<raw-file-url>`
 - **Existing Beam Elements content review** (done in detail during this conversation) can serve as the template/test case for restructuring other topics, since it's the topic most thoroughly analysed against all the principles above.
 
-## 9. What's still open / not yet decided
+## 9. Historical open questions and development state
+
+This list records the original planning stage, not current outstanding work. Establish subsequent decisions and implementation from tracked lessons, weekly notes and Git history; retain the rationale below without treating its old progress claims as instructions.
 
 - Torsion's exact placement in the new schedule
 - Exact week boundaries for each topic block under the new non-uniform-length approach

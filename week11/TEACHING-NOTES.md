@@ -1,5 +1,11 @@
 # Week 11 teaching notes
 
+## Development evidence — 3 December 2026
+
+Commit `430e376` introduces the first pre-class draft (lesson version 0.0.1), five SVG illustrations and four canonical Topic 4 tutorials on `develop`. At this review these paths are absent from fetched remote `main`. The tracked lesson ends with the pre-class completion check; the in-class section below is planning, not implemented teaching material. Determine subsequent publication state from Git.
+
+This week deliberately uses illustrated reading and checks instead of the six legacy recordings. This is a week-specific delivery decision, not a requirement to replace recordings elsewhere.
+
 ## Pre-class draft 0.0.1
 
 The six legacy recordings are replaced by concise illustrated reading, conceptual checks and one independent analytical problem. The intended preparation is **20–25 minutes** for theory and analysis, plus **about 90 minutes** for the four tutorials in the original lectorial plan. Allow **about 110–115 minutes** in total, excluding software setup and troubleshooting. The tutorial estimates are planning figures and have yet to be timed with students.

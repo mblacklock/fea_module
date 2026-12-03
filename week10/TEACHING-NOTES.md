@@ -1,14 +1,22 @@
 # Week 10 — Teaching notes and source checks
 
-## Release status — 3 December 2026
+## Release evidence — 3 December 2026
 
-The module leader confirmed the Week 10 release. The locally available `main` and `origin/main` refs show version **1.0.0** with worked solutions hidden. The locally available `develop` and `origin/develop` refs show version **1.0.1** with worked solutions visible.
+The tracked lesson contains the pre-class preparation and complete lectorial sequence, including the Jacobian and Gaussian investigations, practical mesh study and optional modelling practice. Commit `c0604e8` added the in-class material, followed by `42d9ffb` revisions. The fetched remote `main` includes the in-class release and commit `6bfd146` ("Release Week 10 worked solutions"), which applies the lesson change from `42283e0`. At this review, the Week 10 lesson is identical on `origin/main` and `develop`: version 1.0.1 with `@Week10Solution: @SolutionsVisible`. Use Git and the active source definition for subsequent release state.
 
-## In-class draft and handoff — 2 December 2026
+The tracked lesson and history replace the earlier ignored-snapshot handoff. A fresh clone does not need `tmp/week10-release-backup/week10.md` to resume development. Original resources and earlier verification records below remain useful historical evidence.
+
+All three standalone tools (Mohr's circle, Jacobian and Gaussian integration) are tracked on remote `main`; Week 10 embeds the latter two using the established Pages URLs. This repository review does not establish live Pages deployment or student-account recording access.
+
+Outstanding delivery questions from the in-class review remain: rehearse representative mesh/solve runs and confirm the assessment's intended stress component/output position/averaging. The formative activity explicitly uses maximum integration-point S, Mises; do not infer that it defines assessment extraction.
+
+## In-class development record — 2 December 2026
+
+Historical draft record: the release evidence above supersedes its version, visibility and publication statements. Its teaching rationale, technical checks and remaining delivery questions are retained.
 
 The complete in-class first draft was added to `week10.md` on `develop` after the approved pre-class material. The module leader reported the pre-class release on 29 November. The draft preserved the pre-class material, including all seven recordings, four canonical tutorial links and the checklist. The draft version was **0.0.1**.
 
-### Proposed pages and 150-minute plan
+### Developed pages and indicative 150-minute plan
 
 | Lesson page | In-class page | Purpose |
 |:--|:--|:--|
@@ -54,7 +62,7 @@ Demonstrate dimensional changes, a one-node distortion and briefly an invalid ma
 
 The source's two contrasting functions are retained; duplicated source calculations are consolidated onto one page. Exact / one-point / two-point answers are **4 / 4 / 4** for 6x+2 and **12 / 10 / 12** for 3x²+2x+5. One-point quadratic underestimation is 2/12=16.7%. Native checks accept absolute error ≤0.001 and reject empty/non-numeric entries. Let students attempt before live working. Full substitutions remain in hidden post-class solutions.
 
-No existing Gaussian tool was found. The module leader explicitly authorised creating `docs/interactive/gaussian_integration_interactive.html` for this draft. It uses no external dependencies, keeps its standalone document title without a duplicate visible heading, and provides function, polynomial power (0–8), one/two/three-point rule and Reset controls. It plots the function and sampled values, lists points/weights and gives exact integral, estimate and absolute error. These are mathematical integration results, not FE simulation results.
+At the start of the 2 December draft, no Gaussian tool existed. The module leader explicitly authorised creating `docs/interactive/gaussian_integration_interactive.html` for this draft. It uses no external dependencies, keeps its standalone document title without a duplicate visible heading, and provides function, polynomial power (0–8), one/two/three-point rule and Reset controls. It plots the function and sampled values, lists points/weights and gives exact integral, estimate and absolute error. These are mathematical integration results, not FE simulation results.
 
 Expected tool observations:
 
@@ -100,7 +108,7 @@ For discussion, a simple axial model can estimate global extension. A 2D plane-s
 
 Initial draft uses `@Week10Solution: @SolutionsHidden`. After class change that single definition to `@Week10Solution: @SolutionsVisible`. It controls full rectangle/parallelogram/Gauss calculations and the model-decision reference. Retrieval questions give explanatory feedback when checked during class. The integration connection, element discussion and original-mesh comparisons have independent reveals that start collapsed.
 
-Both interactive tools use the established GitHub Pages iframe URLs. Local preview substitutes localhost only in ignored copies. New HTML must pass through normal Pages publication before the new public iframe can be relied on; this task does not deploy it. No shared configuration or previous weeks are changed. The following older development records are retained as history and technical detail; their past visibility/timings/validation do not override this current draft.
+Both interactive tools use the established GitHub Pages iframe URLs. Local preview substitutes localhost only in ignored copies. New HTML must pass through normal Pages publication before the new public iframe can be relied on; this task does not deploy it. No shared configuration or previous weeks are changed. The following older development records are retained as history and technical detail; their past visibility/timings/validation do not override the tracked lesson and release evidence above.
 
 ### Validation of this draft — 2 December 2026
 
@@ -113,11 +121,7 @@ Both interactive tools use the established GitHub Pages iframe URLs. Local previ
 
 ## Historical pre-class-only handoff — 27 November 2026
 
-The current `week10.md` is pre-class only; the in-class development and validation sections below describe a developed version subsequently removed for the pre-class release. The snapshot at `tmp/week10-release-backup/week10.md` is ignored and exists on this PC at this review. Git will not transfer it. Before resuming on another PC, explicitly arrange access to the snapshot or the relevant source version; these notes preserve rationale, not the complete removed lesson. Restore only the required in-class content/definitions after comparing current files, preserving subsequent pre-class edits.
-
-The four plane-stress tutorials are now canonical LiaScript lessons under `abaqus/Topic3/`; the current weekly overview links to them. The original PDFs remain unchanged. The module leader confirmed that symmetry geometry should match the screenshots: 15 × 15 mm quarter, corresponding to a 30 × 30 mm full plate. The converted tutorials state E=200 GPa consistently. See the latest conversion record below; earlier source-discrepancy notes describe the original resources.
-
-See [TEACHING-DESIGN.md](../TEACHING-DESIGN.md) for general design and solution-release principles and [README.md](../README.md) for multi-PC workflow. Historical validation below applies to the version and activity described, not automatically to the current release or public hosting.
+At that stage the lesson was temporarily pre-class only and the removed in-class version was saved in an ignored local snapshot. This handoff is superseded by the subsequently tracked and released in-class implementation; do not restore that snapshot over the current lesson. The four canonical Topic 3 tutorials preserve the original PDFs and implement the confirmed screenshot geometry and corrected material units; see the conversion record below.
 
 ## Final pre-class preparation decision and release approval — 27 November 2026
 
@@ -127,9 +131,11 @@ The input-file tutorial remains required because understanding input-file struct
 
 The earlier suggestion to make the input-file tutorial optional is **superseded** by this final decision.
 
-The module leader has reviewed the current pre-class material and **approved it for release**. This records approval; it does not indicate that publication has occurred. The current weekly file remains pre-class only.
+On 27 November the module leader **approved the pre-class material for release**. That approval record did not itself establish publication; subsequent in-class and solution releases are recorded above.
 
-## Initial pre-class development
+## Historical initial pre-class development
+
+The following source and validation records describe the initial pre-class implementation. Later canonical tutorial conversion and the in-class release supersede their scope and pending-conversion statements.
 
 Created `week10.md` on `develop`. There was no existing Week 10 LiaScript file or Topic 3 tutorial library in this checkout. The lesson follows Weeks 8–9: module title, exact current learning outcomes, before-class guidance, seven recording pages with Panopto embeds/direct links and click-revealed conceptual checks, four tutorial introductions, and an eight-item completion checklist. No in-class sequence, assessment or extra practical exercise is added. Shared templates and previous weeks are unchanged.
 
@@ -167,7 +173,7 @@ Brief playback and opening slides were inspected for Videos 1 and 6; this was no
 - Reduced integration changes quadrature work, not the number of nodal unknowns. Its accuracy is not universally worse than full integration. The Video 7 feedback avoids repeating the recording's blanket “less accuracy” / “fewer equations” wording. Element naming/formulation was cross-checked against the [official 2D solid element library](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEELMRefMap/simaelm-r-2delem.htm); the [official bending benchmark](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEBMKRefMap/simabmk-c-linbending.htm) also demonstrates why accuracy depends on formulation and mesh.
 - The stiffness overview assumes a constant-thickness, small-strain, linearly elastic plane-stress element, consistent with the supplied material. It uses the standard stiffness expression rather than copying the source slide's internal-force expression containing u as though it were k itself.
 - **Input tutorial unit typo:** its opening prose says E = 200 MPa, whereas its diagram and matching CAE tutorial use 200 GPa. The introduction explicitly states 200 GPa = 200000 N/mm²; the original PDF is unchanged.
-- **Symmetry geometry needs author confirmation before release:** the original full-plate figure says 60 × 60 mm, while its CAE instructions specify a 15 mm square and label this 60/4. A quarter model of a 60 × 60 mm plate has 30 × 30 mm in-plane dimensions. The intended geometry/hole positions should be confirmed rather than silently changing the original tutorial. The lesson introduces the symmetry conditions without adding new numerical geometry instructions.
+- **Original symmetry geometry discrepancy (resolved in the 27 November conversion below):** the original full-plate figure says 60 × 60 mm, while its CAE instructions specify a 15 mm square and label this 60/4. A quarter model of a 60 × 60 mm plate has 30 × 30 mm in-plane dimensions. The initial guide left the geometry open rather than silently changing the source. The later confirmed choice is a 15 × 15 mm quarter of a 30 × 30 mm plate, matching the screenshots.
 - The input tutorial prose also alternates load_nodes/cload_nodes and contains a leftover “truss” reference in the section discussion. The guide asks students to check their actual sets/plane-stress section rather than reproducing those slips. Original tutorials remain unchanged as requested.
 
 ## Validation
@@ -178,7 +184,7 @@ Brief playback and opening slides were inspected for Videos 1 and 6; this was no
 - Copied tutorial hashes match the originals. Checked nodal interpolation/partition-of-unity properties, the dimensions of B-transpose D B, positive-orientation area mapping, and N–mm–MPa consistency. The supplied four tutorial PDFs were opened for inspection; ABAQUS was not executed.
 - Scope remains pre-class only. No shared configuration, previous weeks, assessment, recording metadata or original source files were modified. No commit, push, merge or publication performed.
 
-The lesson is complete as a pre-class guide. Recording content is established from captions and source notes; the unresolved symmetry-tutorial geometry discrepancy is a source-material issue to resolve before student release.
+At that review the pre-class guide was complete and recording content had been established from captions/source notes. The symmetry discrepancy was subsequently resolved in the canonical tutorial conversion; the preserved original sources still contain it.
 
 ## Targeted pre-class review — 26 November 2026
 
@@ -186,7 +192,9 @@ The seven questions retain their conceptual focus and one correct answer each. D
 
 Source validation confirmed one correct option and two distractors per video, unchanged section order, matching recording/tutorial links and individual durations, and a byte-equivalent completion checklist after newline normalisation. A fresh browser rendering check could not be completed because the local preview connection timed out; the earlier preview validation above predates these targeted edits.
 
-## In-class development — 26 November 2026
+## Historical in-class development — 26 November 2026
+
+This earlier iteration preserves technical reasoning and validation. The 2 December model-and-run activity supersedes the proposal-only timings below, and its Gaussian tool supersedes the planned-companion statement. Do not treat older solution settings or publication claims as current.
 
 The following sequence extends the pre-class guide. Its existing student-facing body, outcomes, recordings, questions and tutorial links are preserved. Only local solution-release definitions are added to the metadata. No shared templates or other weeks are edited.
 
@@ -277,7 +285,7 @@ The one-point quadratic result underestimates by 2/12=16.7%. Points and weights 
 
 Let students calculate before working through the comparison in OneNote. The six numerical checkers accept an absolute error of 0.001; the full calculations are post-class solutions.
 
-**Gaussian interactive location:** after the exact/one-point/two-point exercise. The planned companion demonstration should use the same source functions and integration rules, continuing the geometry → integrand → quadrature explanation. This revision does not create or change a Gaussian tool.
+**Historical Gaussian interactive plan:** a companion demonstration was proposed after the exact/one-point/two-point exercise, continuing geometry → integrand → quadrature. The 2 December implementation above fulfils this plan with the tracked Gaussian tool.
 
 ### Element discussion: technical boundaries
 
@@ -327,7 +335,7 @@ Source comparison confirms the complete pre-class section and all content from �
 
 ### Pre-class release layout — 27 November 2026
 
-The four ABAQUS tutorial introductions and unchanged PDF links are consolidated on one page, with brief focus guidance and the original material-unit correction. The working `week10.md` remains pre-class only. The full snapshot is retained at ignored `tmp/week10-release-backup/week10.md`; when resuming in-class development, restore the in-class section and its release definitions rather than overwriting subsequent pre-class edits with the old snapshot.
+On 27 November the tutorial introductions and original PDF links were consolidated on one page for a pre-class-only release; an ignored snapshot retained the earlier in-class draft. Later work replaced those links with canonical tutorials and tracked the complete in-class sequence. This is historical layout rationale, not an instruction to restore the snapshot.
 
 ## Week 10 ABAQUS tutorial conversion — 27 November 2026
 
