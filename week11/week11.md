@@ -280,6 +280,7 @@ Complete these tutorials in order and save your models as you go.
 
 ## Before-Class Completion Check
 
+<br>
 - [ ] I can calculate thin-wall membrane stresses and check whether the thin-wall approximation applies.
 - [ ] I can distinguish membrane deformation from bending and explain how changing thickness affects both stiffnesses.
 - [ ] I can explain the shell reference surface, the main kinematic assumptions and the six nodal DOFs.
