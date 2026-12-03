@@ -1,8 +1,12 @@
 # Week 10 — Teaching notes and source checks
 
-## Current draft and handoff — 2 December 2026
+## Release status — 3 December 2026
 
-The complete in-class first draft is now in tracked `week10.md` on `develop`, following the approved pre-class section. The module leader reported the pre-class release on 29 November. Its complete body, all seven recordings, four canonical tutorial links and checklist are preserved; version remains **0.0.1**. The ignored old snapshot was used only to recover in-class work, not to overwrite later pre-class changes. This record supersedes the earlier pre-class-only state and proposal-only plate activity below. No commit, push or publication is part of this task.
+The module leader confirmed the Week 10 release. The locally available `main` and `origin/main` refs show version **1.0.0** with worked solutions hidden. The locally available `develop` and `origin/develop` refs show version **1.0.1** with worked solutions visible.
+
+## In-class draft and handoff — 2 December 2026
+
+The complete in-class first draft was added to `week10.md` on `develop` after the approved pre-class material. The module leader reported the pre-class release on 29 November. The draft preserved the pre-class material, including all seven recordings, four canonical tutorial links and the checklist. The draft version was **0.0.1**.
 
 ### Proposed pages and 150-minute plan
 

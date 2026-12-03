@@ -61,3 +61,14 @@ Complete the two 1D guides in order, then move on to the 2D truss tutorial.
 2. @[course(Create the model in ABAQUS CAE)](Topic3/PlaneStressCAE/PlaneStressCAE.md)
 3. @[course(Apply symmetry boundary conditions)](Topic3/SymmetryBCs/SymmetryBCs.md)
 4. @[course(Partition a 2D model to aid meshing)](Topic3/Partitioning/Partitioning.md)
+
+## Topic 4: Thin-walled structures and shell elements
+
+**First used in Week 11.** Follow these tutorials in order. Keep the lever model from Tutorial 3 for Tutorial 4.
+
+1. @[course(Use shell elements with an input file)](Topic4/ShellInput/ShellInput.md)
+2. @[course(Use shell elements in ABAQUS CAE)](Topic4/ShellCAE/ShellCAE.md)
+3. @[course(Improve imported CAD for meshing)](Topic4/VirtualTopology/VirtualTopology.md)
+4. @[course(Use MPCs to represent bolts and pins)](Topic4/MPCs/MPCs.md)
+
+@[course(Topic 4 tutorial library)](Topic4/README.md)
