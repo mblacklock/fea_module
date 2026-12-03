@@ -26,14 +26,14 @@
   <path class="plate" d="M595 146L790 146L853 218H658Z"/>
   <path class="force" d="M244 179H348"/><path class="force" d="M244 179L305 239"/><path class="force" d="M244 179V77"/>
   <circle class="point" cx="244" cy="179" r="4"/>
-  <text class="symbol" x="354" y="185">U₁</text>
-  <text class="symbol" x="311" y="253">U₂</text>
-  <text class="symbol" x="250" y="84">U₃</text>
+  <text class="symbol" x="354" y="185">u</text>
+  <text class="symbol" x="311" y="253">v</text>
+  <text class="symbol" x="250" y="84">w</text>
   <path class="axis" d="M722 179H844"/><path class="axis" d="M722 179L795 251"/><path class="axis" d="M722 179V66"/>
   <path class="stress" d="M775 148C751 146 751 211 775 209C795 207 795 145 775 148"/>
   <path class="stress" d="M790 213C807 204 809 248 777 251C752 252 771 223 782 217"/>
   <path class="stress" d="M698 102C681 112 695 122 722 122C763 122 761 99 735 99"/>
   <circle class="point" cx="722" cy="179" r="4"/>
   <text class="symbol" x="849" y="184">x</text><text class="symbol" x="802" y="264">y</text><text class="symbol" x="729" y="73">z</text>
-  <text class="symbol" x="798" y="157">UR₁</text><text class="symbol" x="827" y="241">UR₂</text><text class="symbol" x="650" y="109">UR₃</text>
+  <text class="symbol" x="798" y="157">θ<tspan baseline-shift="sub" font-size="15">x</tspan></text><text class="symbol" x="827" y="241">θ<tspan baseline-shift="sub" font-size="15">y</tspan></text><text class="symbol" x="650" y="109">θ<tspan baseline-shift="sub" font-size="15">z</tspan></text>
 </svg>

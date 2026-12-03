@@ -66,6 +66,10 @@ Use the reference points for the force and supports. In the source illustration 
 
 ![Original lever model showing connections and reference point conditions](images/Shell_MPC_img08_LoadsAndSupports.png)
 
-When checking a model, inspect the deformed shape, support reactions and moment transfer against your intended restraints. A rigidly connected rim can be useful for global load transfer. It suppresses local rim deformation and does not resolve fastener contact, slip or bearing stress. Save your model.
+When checking a model, inspect the deformed shape, support reactions and moment transfer against your intended restraints.
+
+A rigid BEAM MPC can transfer loads through the model, but it restrains how the hole rim deforms. The resulting local stress peaks may differ from those around a real connection. If you need local bolt or pin bearing stresses, use a model that represents how the fastener contacts the hole.
+
+Save your model.
 
 @[course(Back to Week 11)](../../../week11/week11.md)
