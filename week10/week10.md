@@ -1,7 +1,7 @@
 <!--
 author: Matthew Blacklock
 email: matthew.blacklock@northumbria.ac.uk
-version: 1.0.0
+version: 1.0.1
 mode: Presentation
 import: https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md
         https://raw.githubusercontent.com/MINT-the-GAP/lia-annotation/main/README.md
@@ -10,7 +10,7 @@ comment: KB5034 Week 10 - plane stress element formulation and ABAQUS modelling;
 
 @SolutionsHidden: <div class="week10-post-class" style="display: none;" hidden>
 @SolutionsVisible: <div class="week10-post-class">
-@Week10Solution: @SolutionsHidden
+@Week10Solution: @SolutionsVisible
 
 -->
 
