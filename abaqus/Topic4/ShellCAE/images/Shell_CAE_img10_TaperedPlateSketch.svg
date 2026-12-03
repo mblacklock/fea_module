@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img" aria-labelledby="title description">
+  <title id="title">Plan view of the tapered cantilever plate</title>
+  <desc id="description">A flat plate in the xy plane, 200 mm long, with a horizontal top edge and a tapered lower edge. The left clamped edge is 50 mm wide and the right free edge is 20 mm wide.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#536472"/>
+    </marker>
+    <style>
+      text {fill:#274451;font:20px system-ui,sans-serif}
+      .plate {fill:#dcecf0;stroke:#274451;stroke-width:2.5;stroke-linejoin:round}
+      .extension {fill:none;stroke:#8494a0;stroke-width:1.2}
+      .centre {fill:none;stroke:#617984;stroke-width:1.4;stroke-dasharray:6 5}
+      .dimension,.axis {fill:none;stroke:#536472;stroke-width:1.6;marker-end:url(#arrow)}
+      .dimension {marker-start:url(#arrow)}
+      .clamp {fill:none;stroke:#274451;stroke-width:2.3}
+      .symbol {font:italic 22px Cambria,Georgia,serif}
+      .centred {text-anchor:middle}
+    </style>
+  </defs>
+  <path class="plate" d="M185 75H585V115L185 175Z"/>
+
+  <path class="clamp" d="M185 75V175M185 81l-15 9M185 101l-15 9M185 121l-15 9M185 141l-15 9M185 161l-15 9"/>
+  <text class="centred" x="185" y="55">Clamped edge</text>
+  <text class="centred" x="585" y="55">Free edge</text>
+
+  <path class="extension" d="M185 75H107M185 175H107M585 75H670M585 115H670M185 180V238M585 120V238"/>
+  <path class="dimension" d="M116 75V175"/>
+  <path class="dimension" d="M661 75V115"/>
+  <path class="dimension" d="M185 228H585"/>
+  <text x="101" y="132" text-anchor="end">50 mm</text>
+  <text x="675" y="102">20 mm</text>
+  <text class="centred" x="385" y="255">200 mm</text>
+
+  <path class="axis" d="M46 224H82"/><path class="axis" d="M46 224V188"/>
+  <text class="symbol" x="87" y="231">x</text>
+  <text class="symbol" x="41" y="182">y</text>
+</svg>

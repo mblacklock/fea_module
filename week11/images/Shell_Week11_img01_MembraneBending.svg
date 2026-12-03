@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" role="img" aria-labelledby="title">
+  <title id="title">Membrane deformation and bending</title>
+  <defs>
+    <marker id="force" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2166cd"/></marker>
+    <marker id="stress" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#008984"/></marker>
+    <marker id="axis" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#536472"/></marker>
+    <style>
+      .plate {fill:#dcecf0;stroke:#274451;stroke-width:2.2}
+      .ghost {fill:none;stroke:#81939f;stroke-width:1.5;stroke-dasharray:5 5}
+      .force,.stress,.axis,.dim {fill:none;stroke-width:2;marker-end:url(#axis)}
+      .force {stroke:#2166cd;marker-end:url(#force)}
+      .stress {stroke:#008984;marker-end:url(#stress)}
+      .axis,.dim {stroke:#536472}
+      .dim {marker-start:url(#axis)}
+      .outline {fill:none;stroke:#274451;stroke-width:2}
+      .mid {fill:none;stroke:#536472;stroke-width:1.4;stroke-dasharray:6 4}
+      .point {fill:#008984}
+      text {fill:#274451;font:19px system-ui,sans-serif}
+      .heading {font-weight:600;text-anchor:middle}
+      .symbol {font:italic 23px Cambria,Georgia,serif}
+    </style>
+  </defs>
+  <g>
+    <text class="heading" x="110" y="28">Stretching</text>
+    <rect class="plate" x="49" y="64" width="122" height="48"/>
+    <rect class="ghost" x="61" y="56" width="98" height="64"/>
+    <path class="force" d="M49 88H16"/><path class="force" d="M171 88H204"/>
+    <text class="heading" x="334" y="28">Compression</text>
+    <rect class="plate" x="289" y="54" width="90" height="68"/>
+    <rect class="ghost" x="278" y="58" width="112" height="60"/>
+    <path class="force" d="M248 88H289"/><path class="force" d="M420 88H379"/>
+    <text class="heading" x="558" y="28">In-plane shear</text>
+    <path class="plate" d="M522 56H623L594 120H493Z"/>
+    <rect class="ghost" x="508" y="56" width="100" height="64"/>
+    <path class="force" d="M544 46H606"/><path class="force" d="M575 131H511"/>
+    <path class="force" d="M620 113l17-46"/><path class="force" d="M495 62l-17 46"/>
+    <text class="heading" x="785" y="28">Plan view</text>
+    <path class="axis" d="M754 112H818"/><path class="axis" d="M754 112V48"/>
+    <text class="symbol" x="824" y="117">x</text><text class="symbol" x="742" y="44">y</text>
+  </g>
+  <path d="M38 153H922" stroke="#d0dde2"/>
+  <text class="heading" x="262" y="185">Out-of-plane bending</text>
+  <path class="plate" d="M102 225Q262 300 422 225L427 240Q262 319 97 240Z"/>
+  <path class="mid" d="M100 233Q262 310 424 233"/>
+  <path class="force" d="M262 201V253"/>
+  <text class="heading" x="684" y="185">Stretching and bending</text>
+  <path class="plate" d="M514 225Q684 300 854 225L859 240Q684 319 509 240Z"/>
+  <path class="mid" d="M512 233Q684 310 856 233"/>
+  <path class="force" d="M684 201V253"/>
+  <path class="force" d="M513 232L471 213"/><path class="force" d="M855 232L897 213"/>
+  <path class="axis" d="M913 259H949"/><path class="axis" d="M913 259V223"/>
+  <text class="symbol" x="943" y="280">x</text><text class="symbol" x="905" y="217">z</text>
+</svg>

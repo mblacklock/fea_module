@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="title">
+  <title id="title">Cylinder and sphere with thin-wall dimensions and membrane stress directions</title>
+  <defs>
+    <marker id="force" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2166cd"/></marker>
+    <marker id="stress" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#008984"/></marker>
+    <marker id="axis" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#536472"/></marker>
+    <style>
+      .plate {fill:#dcecf0;stroke:#274451;stroke-width:2.2}
+      .force,.stress,.axis,.dim {fill:none;stroke-width:2;marker-end:url(#axis)}
+      .force {stroke:#2166cd;marker-end:url(#force)}
+      .stress {stroke:#008984;marker-end:url(#stress)}
+      .axis,.dim {stroke:#536472}
+      .dim {marker-start:url(#axis)}
+      .mid {fill:none;stroke:#536472;stroke-width:1.4;stroke-dasharray:6 4}
+      text {fill:#274451;font:19px system-ui,sans-serif}
+      .heading {font-weight:600;text-anchor:middle}
+      .symbol {font:italic 23px Cambria,Georgia,serif}
+    </style>
+  </defs>
+  <text class="heading" x="234" y="33">Closed cylinder (section shown)</text>
+  <text class="heading" x="682" y="33">Sphere (section shown)</text>
+
+  <path class="plate" d="M103 80H368A44 110 0 0 1 368 300H103A44 110 0 0 1 103 80Z"/>
+  <ellipse class="plate" cx="368" cy="190" rx="44" ry="110"/>
+  <ellipse cx="368" cy="190" rx="37" ry="95" fill="#fff" stroke="#274451" stroke-width="1.7"/>
+  <path class="mid" d="M64 190H368"/>
+  <circle cx="368" cy="190" r="3" fill="#536472"/>
+  <path class="dim" d="M368 186V95"/>
+  <text class="symbol" x="373" y="172">r</text>
+  <path class="axis" d="M421 64L388 99"/>
+  <text class="symbol" x="427" y="65">t</text>
+  <path class="force" d="M387.6 190.0L405.0 190.0"/>
+  <path class="force" d="M381.9 225.6L394.2 257.2"/>
+  <path class="force" d="M368.0 240.3L368.0 285.0"/>
+  <path class="force" d="M354.1 225.6L341.8 257.2"/>
+  <path class="force" d="M348.4 190.0L331.0 190.0"/>
+  <path class="force" d="M354.1 154.4L341.8 122.8"/>
+  <path class="force" d="M381.9 154.4L394.2 122.8"/>
+  <text class="symbol" x="356" y="222">p</text>
+
+  <rect x="177" y="162" width="64" height="48" fill="#f4fafa" stroke="#008984" stroke-width="1.5"/>
+  <path class="stress" d="M241 186H288"/><path class="stress" d="M177 186H130"/>
+  <path class="stress" d="M209 162V119"/><path class="stress" d="M209 210V253"/>
+  <text class="symbol" x="263" y="175">σ<tspan baseline-shift="sub" font-size="15">l</tspan></text>
+  <text class="symbol" x="218" y="132">σ<tspan baseline-shift="sub" font-size="15">h</tspan></text>
+
+  <circle class="plate" cx="682" cy="190" r="110"/>
+  <circle cx="682" cy="190" r="95" fill="#fff" stroke="#274451" stroke-width="1.7"/>
+  <circle cx="682" cy="190" r="3" fill="#536472"/>
+  <path class="dim" d="M678 188L599.7 142.5"/>
+  <text class="symbol" x="630" y="149">r</text>
+  <path class="axis" d="M590 76L616.1 111.5"/>
+  <text class="symbol" x="575" y="78">t</text>
+  <path class="force" d="M737.1 190.0L777.0 190.0"/>
+  <path class="force" d="M721.0 229.0L749.2 257.2"/>
+  <path class="force" d="M682.0 245.1L682.0 285.0"/>
+  <path class="force" d="M643.0 229.0L614.8 257.2"/>
+  <path class="force" d="M626.9 190.0L587.0 190.0"/>
+  <path class="force" d="M654.4 142.3L634.5 107.7"/>
+  <path class="force" d="M696.3 136.8L706.6 98.2"/>
+  <path class="force" d="M727.1 158.4L759.8 135.5"/>
+  <text class="symbol" x="692" y="241">p</text>
+
+  <path class="stress" d="M682 87.5A102.5 102.5 0 0 0 620.3 108.1"/><path class="stress" d="M682 87.5A102.5 102.5 0 0 1 743.7 108.1"/>
+  <text class="symbol" x="676" y="74">σ</text>
+</svg>

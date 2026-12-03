@@ -1,6 +1,6 @@
 # Week 1 delivery notes
 
-The student lesson is `week01.md`. Keep it with `images/` and `other-files/` so the relative links work. The previous draft and verification files are preserved separately in `../tmp/week01-support/`.
+The student lesson is `week01.md`. Keep it with `images/` and `other-files/` so the relative links work. Earlier work saved drafts and verification files separately under ignored `../tmp/week01-support/`; these are historical local artifacts, not a prerequisite for editing the tracked lesson.
 
 ## Current guidance and historical evidence
 
@@ -14,11 +14,7 @@ Board Mode now supplies the presentation layout and font controls. In Presentati
 
 The lesson imports the community template from https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md. Internet access is required to fetch it and its script when they are not already cached. Save and refresh your preview after this change.
 
-For the current local review, the preview is at:
-
-http://localhost:3010/liascript/index.html?http://localhost:3010/week01/week01.md
-
-This preview depends on the local server remaining running. It is not a published student link. To distribute, host the lesson and its asset folders on an approved web host accessible to the LiaScript reader, then use `https://liascript.github.io/course/?<raw-markdown-url>`. Share that course link in Blackboard. Check video access using a student account before release. No material has been published by this task.
+Use the whole-repository preview workflow in [README.md](../README.md#local-preview-and-checks). The earlier port-3010 review URL was local to that session, not a service to assume is running on another PC. To distribute, host the lesson and its asset folders on an approved web host accessible to the LiaScript reader, then use `https://liascript.github.io/course/?<raw-markdown-url>`. Share that course link in Blackboard. Check video access using a student account before release.
 
 ## Suggested 150-minute session
 
@@ -44,13 +40,13 @@ The source plan lists these four tutorials, but contains no video URLs:
 | Creating and running a job | 10 minutes | Awaiting Blackboard/video URL |
 | Viewing and interpreting results | 10 minutes | Awaiting Blackboard/video URL |
 
-The four Word tutorials have now been converted into standalone lessons under `../abaqus/`, with all their screenshots and the original `intro.inp`. Week 1 links to these lessons. When video links are available, embed each within its corresponding standalone tutorial. LiaScript video syntax is `!?[Descriptive title](VIDEO_URL)`. For authenticated video services that cannot be embedded, provide a normal link and retain the written activity. No separate Week 1 theory-video list was found. Week 2 theory and quiz resources are signposted without invented URLs or deadlines.
+The four Word tutorials have now been converted into standalone lessons under `../abaqus/`, with their screenshots and the adapted shared `intro.inp` described in the authoring guide. Week 1 links to these lessons. When video links are available, embed each within its corresponding standalone tutorial. LiaScript video syntax is `!?[Descriptive title](VIDEO_URL)`. For authenticated video services that cannot be embedded, provide a normal link and retain the written activity. No separate Week 1 theory-video list was found. Week 2 theory and quiz resources are signposted without invented URLs or deadlines.
 
-## Content and verification
+## Historical content and verification record
 
 - Retained the existing lesson's module team, outcomes, illustrations and preparation charts.
 - Used `Sessions/KB5034 Lectorial Plan - Wk1.docx`, the Week 1 introduction slides and `LiaScript/KB5034_Redesign_Reference.md` to organise the lesson. The slide decks contain older dates, software versions and assessment arrangements, so the lesson directs students to the current Blackboard brief for those details.
-- Added a new teaching input file, `other-files/week01_axial_bar.inp`, for the class calculation before the original tutorial files became available. The standalone tutorials now use their original `intro.inp`. This uses the existing slide's bar data and is an introductory ungraded example, not a replacement for the separate assessed analytical and ABAQUS problems.
+- Added a new teaching input file, `other-files/week01_axial_bar.inp`, for the class calculation before the original tutorial files became available. The standalone tutorials use the separately adapted shared `intro.inp`, whose provenance and verification limits are recorded in `abaqus/AUTHORING.md`. This uses the existing slide's bar data and is an introductory ungraded example, not a replacement for the separate assessed analytical and ABAQUS problems.
 - Ran it with Abaqus Learning Edition 2024. The completed analysis reports U1 = 2.5 mm, S11 = 500 MPa, E11 = 0.0025 and RF1 = −5000 N. The run emitted a generic section/contact warning and a scratch-directory cleanup permission warning after solving; the analysis completed and the output database was produced. Test the class computer workflow before teaching.
 - Linear elasticity at 500 MPa is a modelling assumption, not a claim that a specified real material remains elastic at that stress. The lesson explicitly asks students to check yield strength before accepting that assumption.
 - Verified the lesson in the installed LiaScript renderer, including a text-answer check and expandable worked solution. All local image and download references are checked separately. Video playback awaits the missing links.

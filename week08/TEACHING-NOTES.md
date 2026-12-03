@@ -1,6 +1,6 @@
 # Week 8 solution visibility
 
-The four numerical worked solutions and the fourth plane-stress discussion explanation are currently visible as dropdowns on develop. Their contents remain in `week08.md` inside five `post-class-solution` wrappers. Q4's existing checks and all pre-class feedback are unchanged.
+The four numerical worked solutions and the fourth plane-stress discussion explanation use five `post-class-solution` wrappers in `week08.md`. Inspect their opening tags on the branch being reviewed for current visibility; do not infer release state from these instructions. Q4's existing checks and pre-class feedback are independent of the wrappers.
 
 To hide the solutions before class, each of the five opening tags uses the hidden form below rather than the visible form:
 

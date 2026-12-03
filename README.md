@@ -10,7 +10,7 @@ Student lessons and ABAQUS tutorials for **KB5034 Mechanics & Finite Element Ana
 - `docs/interactive/`: standalone HTML tools for GitHub Pages embedding.
 - `course-links.js`: navigation between relative Markdown lessons in the LiaScript reader.
 - [AGENTS.md](AGENTS.md): concise implementation instructions for Codex.
-- [TEACHING-DESIGN.md](TEACHING-DESIGN.md): current module-wide educational principles and known review items.
+- [TEACHING-DESIGN.md](TEACHING-DESIGN.md): enduring module-wide educational principles.
 - Weekly `TEACHING-NOTES.md` (where present): local teaching decisions, solution-release mechanisms and verification evidence.
 - [KB5034_Redesign_Reference.md](KB5034_Redesign_Reference.md): historical rationale and planning context; its progress and open-decision lists are not a current task list.
 - [abaqus/AUTHORING.md](abaqus/AUTHORING.md): tutorial sources, authoring conventions and verification notes.
@@ -54,6 +54,12 @@ Check Presentation mode for click reveals and quiz feedback, and Textbook mode w
 
 There is currently no repository build pipeline or automated test suite. Report which checks were actually performed, including whether an ABAQUS file was executed or only inspected and checked analytically.
 
+## Establishing implementation and release state
+
+After fetching, inspect `git log --oneline origin/main..origin/develop` for development history and `git diff --stat origin/main origin/develop` for the actual tree difference. Selective releases can produce different commit histories with identical lesson content, so compare the affected paths directly. Inspect their lesson metadata, section headings and solution definitions rather than inferring scope from a commit title or metadata comment alone. Local `main` may lag `origin/main`; do not switch branches or alter local work simply to inspect the released files (`git show origin/main:path/to/file` is sufficient).
+
+Keep dated week-specific release evidence and outstanding delivery checks in weekly notes; use Git for the latest branch/version state. Tracked iframe HTML on `main` establishes repository inclusion, not successful Pages deployment or student video access.
+
 ## Publication and review links
 
 The LiaScript reader opens a raw Markdown URL. The branch in that URL selects the published or development version:
@@ -61,6 +67,6 @@ The LiaScript reader opens a raw Markdown URL. The branch in that URL selects th
 - [Published tutorial library (`main`)](https://liascript.github.io/course/?https://raw.githubusercontent.com/mblacklock/fea_module/main/abaqus/README.md)
 - [Development tutorial library (`develop`)](https://liascript.github.io/course/?https://raw.githubusercontent.com/mblacklock/fea_module/develop/abaqus/README.md)
 
-The development link becomes available after `develop` has been pushed. For a weekly lesson, replace `abaqus/README.md` with, for example, `week08/week08.md`. Keep student-facing eLP links on `main`.
+For a weekly lesson, replace `abaqus/README.md` with, for example, `week08/week08.md`. Keep student-facing eLP links on `main`.
 
 Relative lesson links, shared imports and asset paths should stay on the selected source branch without rewriting them for each release. Retain `course-links.js` and the shared folders alongside the lessons. External community imports remain separate dependencies.

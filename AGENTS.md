@@ -8,6 +8,7 @@
 - Treat repository documentation as authoritative shared project context. Inspect the existing implementation and nearby patterns before introducing a new approach. Decisions remembered by one chat are not available to other chats.
 - Record confirmed, durable decisions in the appropriate guidance file during relevant work. Keep week-specific rationale in weekly notes and cross-reference module-wide rules. Distinguish confirmed decisions from suggestions and unresolved questions; do not reconstruct missing conversation history.
 - Follow explicit task instructions, but flag conflicts with existing guidance or implementation rather than silently resolving educational questions or changing unrelated content.
+- Establish implementation and release state from tracked files and Git history, using freshly fetched remote refs where available. A local `main` may lag `origin/main`; report failed fetches rather than assuming cached refs are current. Keep temporary development status in weekly notes, not module-wide guidance.
 - Re-read affected files before editing because the module leader may be editing concurrently.
 
 ## Development and publication
