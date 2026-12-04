@@ -2,7 +2,7 @@
 
 ## Development evidence — 3 December 2026
 
-Commit `430e376` introduces the first pre-class draft (lesson version 0.0.1), five SVG illustrations and four canonical Topic 4 tutorials on `develop`. At this review these paths are absent from fetched remote `main`. The tracked lesson ends with the pre-class completion check; the in-class section below is planning, not implemented teaching material. Determine subsequent publication state from Git.
+Commit `430e376` introduces the first pre-class draft (lesson version 0.0.1), five SVG illustrations and four canonical Topic 4 tutorials on `develop`. At this review these paths are absent from fetched remote `main`. That draft ended with the pre-class completion check. Determine subsequent publication state from Git.
 
 This week deliberately uses illustrated reading and checks instead of the six legacy recordings. This is a week-specific delivery decision, not a requirement to replace recordings elsewhere.
 
@@ -80,6 +80,64 @@ The following comparison table is saved for Week 12 exam preparation. Week 11 pa
 | Conventional shell (S4 / S4R) | Flat or curved reference surface with thickness | Membrane deformation and bending | 3 / 3 | Plate, skin or vessel wall. Limited representation of local through-thickness stress. |
 | 3D solid (C3D8 / C3D8R) | 3D volume | Three-dimensional deformation, including bending | 3 / 0 | Thick components or local 3D stresses. Bending is represented by the displacement field and needs adequate mesh resolution through the thickness. |
 
-## In-class planning only
+## In-class delivery and verified models
 
-Start with a brief retrieval of the pre-class assumptions, shell DOFs and the distinction between surface and thickness integration. For LO 4.4, plan an Abaqus investigation comparing mesh sensitivity for membrane and bending deformation. Keep the result measure, location and shell section point consistent across each mesh series. For LO 4.5, select original PowerPoint cases such as the perforated plate, twisted C-section or bridge and ask students to justify element selection, assumptions, loads, restraints and outputs.
+The 150-minute sequence adds retrieval (10), plate mesh sensitivity (15), I-beam investigation (55), solid demonstration (10), break (10), bridge practice (35) and assessment support (15). The released pre-class lesson is unchanged. LO 4.4 is assessed informally through the plate comparison. The beam, shell and solid comparisons and bridge practice develop LO 4.3 and 4.5.
+
+### Timing and use of the models
+
+- **Plate, 15 minutes.** Extract the three inputs before class or give one mesh per pair. Each job has two named linear static steps. The Bending step uses `CLOAD, OP=NEW` to remove the tension load before applying pressure. Compare the meshes as a class if individual job setup is slow. The three job files are in [Week11_Shell_Plate_Models.zip](files/Week11_Shell_Plate_Models.zip).
+- **I-beam, 55 minutes.** Allow about 12 minutes for the beam, 18 for shell construction and loading, 10 for the plain-model comparison, and 15 for holes and refinement. This is tight if most students build every model from scratch. If the shell is not connected after ten minutes of the shell block, switch to the native CAE geometry. If job setup or local refinement takes too long, use the run-ready inputs for the perforated comparison. Keep time for the modelling discussion. The [fallback archive](files/Week11_IBeam_Fallback_Models.zip) contains two native geometry models and four solver inputs.
+- **Solid demo, 10 minutes.** The [portable input archive](files/Week11_Solid_Demo.zip) includes the beam, plain shell, refined perforated shell and 16-segment perforated solid jobs. A local copy of their verified results is in the repository's ignored `output/Week11_Lectern_Results.zip`. Transfer that archive to the lectern PC before class. The ODB files were generated with 2024 Learning Edition. Check that the lectern version opens them, or rerun the included inputs there. The archives are sufficient to reproduce the runs without the scratch generation scripts.
+- **Bridge, 35 minutes.** Give 20 minutes for an attempt and 15 for discussion. Reveal alternatives in discussion only as needed. Click 1 reveals the self-check and rubric in either solution setting. Set `@Week11Solution: @SolutionsHidden` for class so the next click advances to the next page. For post-class release, set `@Week11Solution: @SolutionsVisible` so click 2 reveals the collapsed worked-answer dropdown. The page 18 contour is available independently.
+- **Assessment support, 15 minutes.** Help students inspect their modelling decisions and diagnose setup issues. Leave assessed results and answer keys in the assessment workflow.
+
+### Rectangular shell plate
+
+Abaqus/Standard 2024 Learning Edition completed all three S4R jobs. Every mesh puts an in-surface integration point at $(60,0)$ mm. Read signed longitudinal stress there and displacement at the common free corner $(120,20,0)$ mm. The fully fixed left edge gives the same restraint in both runs. The nominal resultants are 80 N in tension and 9.6 N downwards in bending. Clamp reactions verified both.
+
+| Mesh | Tension $U_1$ (mm) | Tension $S_{11}$, SPOS / SNEG (MPa) | Bending $U_3$ (mm) | Bending $S_{11}$, SPOS / SNEG (MPa) |
+| --- | ---: | --- | ---: | --- |
+| 3 × 1 | 0.00059993 | 1.0000 / 1.0000 | −0.38574 | +6.000 / −6.000 |
+| 9 × 3 | 0.00059762 | 0.9995 / 0.9995 | −0.37512 | +5.501 / −5.501 |
+| 21 × 7 | 0.00059754 | 0.9999 / 0.9999 | −0.37514 | +5.415 / −5.415 |
+
+Tension reference $\sigma_x=2/2=1\ \mathrm{MPa}$ and $u=\sigma_x L/E=0.000600\ \mathrm{mm}$. For the beam-strip reference, $q=pb=0.08\ \mathrm{N/mm}$ and $I=bt^3/12=26.667\ \mathrm{mm^4}$. Then $w_\mathrm{tip}=-qL^4/(8EI)=-0.3888\ \mathrm{mm}$ and $|\sigma_x|=q(L-x)^2(t/2)/(2I)=5.40\ \mathrm{MPa}$ at mid-length. The clamped plate also restrains transverse contraction and curvature locally. Treat the beam strip as a comparison, with the refined plate serving as the numerical reference for this task.
+
+### I-beam reference, connectivity and load transfer
+
+Page 18 poses the perforated cantilever problem before students choose an idealisation. The solid demonstration follows directly. Keep the [web opening diagram](images/Shell_Week11_img13_IBeamWebHoles.svg) and fallback models available for lecturer support. The [section and reference-surface diagram](images/Shell_Week11_img12_IBeamIdealisations.svg) is available for the subsequent discussion. The reference B31 model uses a 50 mm seed and $\mathbf n_1=(0,1,0)$. The dimensions in the brief work as supplied. The physical I-section has depth $150+8=158$ mm and clear web height $150-8=142$ mm. The area is $2310\ \mathrm{mm^2}$ and the second moment for bending about $y$ is
+
+$$I_y=2\left[\frac{100(8)^3}{12}+(100)(8)(75)^2\right]+\frac{5(142)^3}{12}=10\,201\,570\ \mathrm{mm^4}.$$
+
+Euler–Bernoulli theory gives $|U_3|=0.16337$ mm and nominal outer-fibre root stress $PL(79)/I_y=7.74$ MPa. The B31 model includes transverse shear flexibility, one reason for its larger displacement. The shell web reaches the flange midsurfaces so it can share nodes. Its idealised web spans 150 mm, whereas the physical solid uses 142 mm of clear web. The thin-shell idealisation gives a small difference in sectional properties and junction behaviour.
+
+The CAE geometry check created five connected faces with separate 5 mm web and 8 mm flange sections. Each of the two common junction edges belongs to three faces. A native 25 mm free quad-dominated mesh generated 560 S4R elements for the plain shape. The perforated native geometry with 16 seeds per hole generated 703 elements (S4R and S3). The run-ready perforated decks use mapped all-quad webs for repeatable comparison. Their coarse and fine rims have eight and 24 segments, respectively. Hole diameters are 60 mm, on the neutral-axis centreline at $x=250$, $500$ and $750$ mm. Use the coarse and refined outputs to demonstrate mesh sensitivity. Two meshes alone cannot establish a converged local peak.
+
+The beam carries −1000 N at its centroid. The shell and solid have the same load at a centroidal reference point distributed across the free-end nodes. Those node clouds are symmetric across the section. The restraints and loads are balanced vertically to solver precision and the orthogonal reference-point translations were negligible. The distributing coupling allows relative motion between the coupled nodes. Avoid using stresses at the coupling or fixed edge as the main comparison. [Abaqus I-profile parameters](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEKERRefMap/simaker-c-iprofilepyc.htm) · [Abaqus distributing coupling](https://docs.software.vt.edu/abaqusv2025/English/SIMACAECSTRefMap/simacst-c-coupling.htm)
+
+| Job | Structural nodes¹ | Structural elements | Abaqus equations | Tip $U_3$ (mm) | Web von Mises near hole 1² (MPa) | Solver CPU³ (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B31, plain | 21 | 20 | 126 | −0.17654 | — | 0.10 |
+| S4R, plain | 614 | 560 | 3696 | −0.18206 | — | 0.10 |
+| S4R, holes, coarse | 385 | 336 | 2322 | −0.19139 | 4.01 | 0.00 |
+| S4R, holes, fine | 929 | 840 | 5586 | −0.18653 | 6.25 | 0.20 |
+| C3D8I, holes | 767 | 368 | 2310 | −0.18275 | 6.55 | 0.10 |
+
+¹ Excludes the reference and internally generated coupling nodes. Equation counts are the solver's reported values and include model bookkeeping.
+² Largest unaveraged von Mises value on either saved shell face, or at solid integration points, among web elements with centroids within 65 mm of the first hole centre in the $xz$ projection. This statistic describes the two discretisations and their sampling. It is not a converged stress concentration factor. A fixed surface path or more refinement is needed for quantitative agreement.
+³ One local run each, using the solver stage's rounded `TOTAL CPU TIME`. These times are too small to rank efficiency reliably. The solid has fewer elements than the fine shell because its mesh is much coarser. Compare resolution, equations and the output required before comparing cost.
+
+The C3D8I solid has two elements through each flange and one through the web. The first hole is represented by 16 straight rim segments. Its integration points sample the through-thickness stress field inside those bricks. Demonstrate this using a section cut. This under-1000-node mesh is adequate for a global demonstration and should be refined through the web and around the rim before relying on its local values. The refined shell tip magnitude is about 2.5% above the plain shell result, while the hole-region stress rises by about 56% from the coarse perforated shell to the refined one. The compared jobs completed with no Abaqus input or analysis warnings.
+
+For a signed stress comparison near midspan, the B31 section at $x=525$ mm reports $S_{11}=-3.50$ MPa on the lower flange and $+3.50$ MPa on the upper flange. On the plain shell upper flange at $(512.5,12.5,75)$ mm, the same component is $+3.34$ MPa on SNEG and $+3.71$ MPa on SPOS. The models sample nearby but different positions. The beam reports section-point values from its profile. The shell gives stresses across the flange and on each face.
+
+The page 18 contour was exported from a fresh 2024 Learning Edition run of the refined perforated S4R input. The run completed with zero warnings or errors and reproduced the −0.18653 mm tip deflection. The plot shows SPOS von Mises stress on undeformed geometry, with the Abaqus 75% nodal averaging setting shown in the legend. Page 18 compares whole-model maxima. Abaqus returned an unaveraged peak von Mises stress of 7.18 MPa for B31 and 7.81 MPa for the refined shell when checking all saved section points. The largest nodal vertical deflection magnitudes were 0.17654 and 0.19303 mm respectively. The shell tip reference-point displacement in the table above is an end-section average. The hole-region peak is a separate stress measure.
+
+### Bridge question and photograph
+
+Recovered the annotated figure and question from slide 20 of `KB5034_Week_11_Thin Walled Structures & Shell Elements.pptx`. The supplied screenshots match the teaching slide. The lesson uses the original question text, with the bridge name spelt **Millennium**, and the image is cropped to the original annotated photograph. The photograph is by Mike1024 and was released into the public domain. The component annotations are from the module teaching slide. The bridge page includes a practice version of the Section 2 rubric behind the same click as the self-check. It retains the 30-mark overall judgement and band descriptors, with wording adapted to the bridge. [Original bridge photo and licence](https://commons.wikimedia.org/wiki/File:Gateshead_millennium_bridge_open.jpg)
+
+### Lecturer review
+
+Confirm which version runs on the lectern PC and copy across the prepared result archive. Decide whether the class will do the 55-minute I-beam work as pairs building both models or split responsibilities. Rehearse the comparison using the same contour range on the same web region and section point for the shells. Keep a geometry fallback and the perforated decks already extracted.

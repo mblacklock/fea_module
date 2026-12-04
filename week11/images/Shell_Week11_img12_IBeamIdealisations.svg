@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 345" role="img" aria-labelledby="title desc">
+<title id="title">I-beam geometry and shell reference surfaces</title><desc id="desc">I-beam section dimensions, conventional shell section split at the web, and a common tip load at the free end.</desc>
+<defs>
+  <marker id="dim" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#536472"/></marker>
+  <marker id="load" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2166cd"/></marker>
+  <style>
+    text {fill:#274451;font:19px system-ui,sans-serif}
+    .label {text-anchor:middle}
+    .title {font-weight:600}
+    .part {fill:#dcecf0;stroke:#274451;stroke-width:2;stroke-linejoin:round}
+    .side {fill:#c1dce4}
+    .edge {fill:none;stroke:#274451;stroke-width:2}
+    .reference {fill:none;stroke:#008984;stroke-width:3}
+    .load {fill:none;stroke:#2166cd;stroke-width:2;marker-end:url(#load)}
+    .guide {fill:none;stroke:#8799a4;stroke-width:1.2}
+    .centre {fill:none;stroke:#8799a4;stroke-width:1.2;stroke-dasharray:5 4}
+    .dimension {fill:none;stroke:#536472;stroke-width:1.3;marker-start:url(#dim);marker-end:url(#dim)}
+    .axis {fill:none;stroke:#536472;stroke-width:1.5;marker-end:url(#dim)}
+    .math {font:italic 21px Cambria,Georgia,serif}
+  </style>
+</defs>
+
+<text class="label title" x="229" y="25">Physical I-section</text>
+<text class="label title" x="510" y="25">Shell reference lines in section</text>
+<text class="label title" x="799" y="25">Cantilever load</text>
+
+<path class="part" d="M154 68H304V80H232.75V293H304V305H154V293H225.25V80H154Z"/>
+<path class="centre" d="M142 74H316M142 299H316"/>
+<path class="guide" d="M154 65V42M304 65V42M147 74H102M147 299H102"/>
+<path class="dimension" d="M154 45H304M112 74V299"/>
+<text class="label" x="229" y="64">100 mm</text>
+<text x="102" y="180" text-anchor="end">150 mm</text>
+<path class="guide" d="M303 80l24 20h21M233 191h61"/>
+<text x="323" y="122">8 mm</text>
+<text x="300" y="198">5 mm</text>
+
+<path class="reference" d="M435 74H585M510 74V299M435 299H585"/>
+<circle cx="510" cy="74" r="4" fill="#274451"/><circle cx="510" cy="299" r="4" fill="#274451"/>
+<text class="label" x="510" y="61">8 mm flange</text>
+<text class="label" x="510" y="325">8 mm flange</text>
+<text x="523" y="193">5 mm web</text>
+
+<path class="edge" d="M664 157V215M664 162l-11 7M664 175l-11 7M664 188l-11 7M664 201l-11 7"/>
+<path class="part" d="M664 160H917V172H664ZM664 198H917V210H664Z"/>
+<path class="centre" d="M664 185H917"/>
+<circle cx="917" cy="185" r="4" fill="#274451"/>
+<path class="load" d="M917 185V236"/>
+<text x="901" y="237" text-anchor="end">1000 N</text>
+<path class="guide" d="M664 218V269M917 240V269"/>
+<path class="dimension" d="M664 260H917"/>
+<text class="label" x="790" y="284">1000 mm</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 0 705 337" role="img" aria-labelledby="title desc">
+<title id="title">Rectangular plate load cases</title><desc id="desc">Top view for in-plane tension and side view for pressure. The left edge is clamped in both cases.</desc>
+<defs>
+  <marker id="dim" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#536472"/></marker>
+  <marker id="load" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2166cd"/></marker>
+  <style>
+    text {fill:#274451;font:19px system-ui,sans-serif}
+    .label {text-anchor:middle}
+    .title {font-weight:600}
+    .part {fill:#dcecf0;stroke:#274451;stroke-width:2;stroke-linejoin:round}
+    .side {fill:#c1dce4}
+    .edge {fill:none;stroke:#274451;stroke-width:2}
+    .reference {fill:none;stroke:#008984;stroke-width:3}
+    .load {fill:none;stroke:#2166cd;stroke-width:2;marker-end:url(#load)}
+    .guide {fill:none;stroke:#8799a4;stroke-width:1.2}
+    .centre {fill:none;stroke:#8799a4;stroke-width:1.2;stroke-dasharray:5 4}
+    .dimension {fill:none;stroke:#536472;stroke-width:1.3;marker-start:url(#dim);marker-end:url(#dim)}
+    .axis {fill:none;stroke:#536472;stroke-width:1.5;marker-end:url(#dim)}
+    .math {font:italic 21px Cambria,Georgia,serif}
+  </style>
+</defs>
+
+<text class="label title" x="480" y="25">Tension · plan view</text>
+<rect class="part" x="320" y="52" width="320" height="107"/>
+<path class="edge" d="M320 56l-11 7M320 69l-11 7M320 82l-11 7M320 95l-11 7M320 108l-11 7M320 121l-11 7M320 134l-11 7M320 147l-11 7"/>
+<path class="centre" d="M320 105.5H640"/>
+<circle cx="480" cy="105.5" r="4" fill="#008984"/>
+<text x="490" y="99">Stress sample</text>
+<path class="load" d="M640 68H681"/><path class="load" d="M640 94H681"/><path class="load" d="M640 120H681"/><path class="load" d="M640 146H681"/>
+<text x="697" y="108">2 N/mm</text>
+<path class="guide" d="M320 164V190M640 164V190M313 52H278M313 159H278"/>
+<path class="dimension" d="M320 182H640"/><path class="dimension" d="M291 52V159"/>
+<text class="label" x="480" y="204">120 mm</text>
+<text x="265" y="111" text-anchor="end">40 mm</text>
+<path class="axis" d="M155 143H192"/><path class="axis" d="M155 143V106"/>
+<text class="math" x="200" y="150">x</text><text class="math" x="149" y="99">y</text>
+
+<text class="label title" x="480" y="246">Bending · side view</text>
+<text x="660" y="277">0.002 MPa</text>
+<rect class="part" x="320" y="302" width="320" height="7"/>
+<path class="load" d="M344 266V302"/><path class="load" d="M398 266V302"/><path class="load" d="M452 266V302"/><path class="load" d="M506 266V302"/><path class="load" d="M560 266V302"/><path class="load" d="M614 266V302"/>
+<path class="edge" d="M320 287V322M320 292l-11 7M320 305l-11 7M320 318l-11 7"/>
+<path class="axis" d="M155 316H192"/><path class="axis" d="M155 316V279"/>
+<text class="math" x="200" y="323">x</text><text class="math" x="150" y="273">z</text>
+</svg>
