@@ -19,6 +19,7 @@ comment: KB5034 Week 11 pre-class preparation on thin-walled structures and shel
 
 @Week11Solution: @SolutionsVisible
 
+
 -->
 
 # Week 11: Thin-Walled Structures & Shell Elements
@@ -350,21 +351,55 @@ A solid model can resolve the through-thickness stress near the contact. The oth
 
 ![Clamped rectangular plate, with in-plane free-edge tension and a separate out-of-plane pressure case](images/Shell_Week11_img11_ShellMeshPlate.svg)<!-- style="display: block; width: 100%; max-width: 54rem; margin: auto;" -->
 
-The steel plate is **120 × 40 × 2 mm**, with $E=200\,000\ \mathrm{MPa}$ and $\nu=0.30$. The left edge is clamped in both cases. For **tension**, apply **2 N/mm** uniformly along the free edge in the positive $x$ direction. For **bending**, apply **0.002 MPa** pressure on the top face.
+The steel plate is **120 × 40 × 2 mm**, with $E=200\,000\ \mathrm{MPa}$ and $\nu=0.30$. Use the midpoint of the clamped edge as the origin. The shell midsurface extends from $x=0$ to $120$ mm and from $y=-20$ to $+20$ mm at $z=0$. The edge at $x=0$ is clamped in both cases. For **tension**, apply **2 N/mm** uniformly along the free edge in the positive $x$ direction. For **bending**, apply **0.002 MPa** pressure on the top face.
 
 1. Build the rectangular plate in **ABAQUS CAE** as a conventional shell. Assign the steel section and clamp the left edge. Run a static **tension** case first. Then run the **bending** case with the same geometry and clamp, and with the tension load removed.
-2. Start with one S4R element, then refine to $3\times1$ and $9\times3$. Compare with the $21\times7$ class reference. Split the meshes between pairs if needed. Record the signed displacement at the free corner $(120,20,0)$ mm and the longitudinal stress $S_{11}$ on **SPOS** at the centre element's integration point $(60,0)$ mm. Check that the shell normal points in the positive $z$ direction.
+2. Run both load cases for all four S4R meshes: $1\times1$, $3\times1$, $9\times3$ and $21\times7$. Record the signed displacement at the corner on the free edge where $y=+20$ mm, $(120,20,0)$ mm and the longitudinal stress $S_{11}$ on **SPOS** at the centre element's integration point $(60,0)$ mm. Check that the shell normal points in the positive $z$ direction.
 3. For one mesh, use **Result → Section Points** to compare SPOS and SNEG for both load cases. What does the comparison tell you about membrane and bending stresses?
 4. Which meshes would you trust for displacement and for stress, in each load case? Compare your reasoning with a partner.
 
-| Mesh | Tension $U_1$ (mm) | Tension $S_{11}$ (MPa) | Bending $U_3$ (mm) | Bending $S_{11}$ (MPa) |
-| --- | --- | --- | --- | --- |
-| $1\times1$ | — | — | — | — |
-| $3\times1$ | — | — | — | — |
-| $9\times3$ | — | — | — | — |
-| $21\times7$ (class reference) | 0.000598 | 1.000 | −0.3751 | +5.415 |
+Enter the signed results for all four meshes, including your $21\times7$ run (147 elements). Select **Plot curves** to see each result’s absolute percentage difference from your corresponding finest-mesh value. A curve needs a nonzero finest-mesh result to calculate percentages.
 
-[Prepared plate input files (fallback)](files/Week11_Shell_Plate_Models.zip)
+<!-- data-type="none" data-sortable="false" -->
+| Elements | Tension $U_1$ (mm) | Tension $S_{11}$ (MPa) | Bending $U_3$ (mm) | Bending $S_{11}$ (MPa) |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | <span contenteditable="true" role="textbox" aria-label="Tension displacement, 1 element" data-week11-mesh-result="1-0" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Tension stress, 1 element" data-week11-mesh-result="1-1" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending displacement, 1 element" data-week11-mesh-result="1-2" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending stress, 1 element" data-week11-mesh-result="1-3" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> |
+| 3 | <span contenteditable="true" role="textbox" aria-label="Tension displacement, 3 elements" data-week11-mesh-result="3-0" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Tension stress, 3 elements" data-week11-mesh-result="3-1" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending displacement, 3 elements" data-week11-mesh-result="3-2" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending stress, 3 elements" data-week11-mesh-result="3-3" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> |
+| 27 | <span contenteditable="true" role="textbox" aria-label="Tension displacement, 27 elements" data-week11-mesh-result="27-0" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Tension stress, 27 elements" data-week11-mesh-result="27-1" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending displacement, 27 elements" data-week11-mesh-result="27-2" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending stress, 27 elements" data-week11-mesh-result="27-3" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> |
+| 147 | <span contenteditable="true" role="textbox" aria-label="Tension displacement, 147 elements" data-week11-mesh-result="147-0" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Tension stress, 147 elements" data-week11-mesh-result="147-1" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending displacement, 147 elements" data-week11-mesh-result="147-2" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> | <span contenteditable="true" role="textbox" aria-label="Bending stress, 147 elements" data-week11-mesh-result="147-3" style="display:inline-block; min-width:6em; min-height:1.4em;"></span> |
+
+<script input="submit" default="Plot curves" modify="false">
+const counts = [1, 3, 27];
+const read = (count, column) => {
+  const cell = document.querySelector('[data-week11-mesh-result="' + count + '-' + column + '"]');
+  const text = cell ? cell.textContent.trim().replace("−", "-") : "";
+  return text !== "" && Number.isFinite(Number(text)) ? Number(text) : null;
+};
+const rows = counts.map(count => [count, ...[0, 1, 2, 3].map(column => read(count, column))]);
+const reference = [0, 1, 2, 3].map(column => read(147, column));
+const percentDifference = (value, target) => value === null || target === null || target === 0 ? null :
+  Number((100 * Math.abs((value - target) / target)).toPrecision(6));
+const differences = rows.map(([count, ...values]) => [
+  count, ...values.map((value, column) => percentDifference(value, reference[column]))
+]);
+const chart = [
+  "<!-- data-type='line' data-show data-title='Shell mesh sensitivity' data-xlabel='Number of elements' data-ylabel='Absolute difference from reference (%)' -->",
+  "| Elements | Tension displacement | Tension stress | Bending displacement | Bending stress |",
+  "| ---: | ---: | ---: | ---: | ---: |",
+  ...differences.map(row => "| " + row.map(value => value ?? "").join(" | ") + " |"),
+  "| 147 | " + reference.map(value => value === null || value === 0 ? "" : "0").join(" | ") + " |"
+].join("\n");
+const hasComparison = differences.some(row => row.slice(1).some(value => value !== null));
+const content = hasComparison ? chart :
+  "Enter a result for a coarser mesh and the corresponding nonzero 147-element result, then select Plot curves.";
+send.dispatch("week11-shell-mesh-plots", content);
+"Plot curves"
+</script>
+
+<script style="display:block" modify="false">
+send.register("week11-shell-mesh-plots", content => send.liascript(content));
+""
+</script>
 
 {{1}}
 ********************
@@ -383,15 +418,23 @@ The steel cantilever is **1000 mm** long and is clamped at the left end. A **100
 
 1. Model the perforated I-beam using **shell elements**.
 2. Determine the maximum von Mises stress across the saved section points and the maximum vertical deflection magnitude, $|U_3|$.
-3. Model the equivalent unperforated I-beam with **beam elements** and record the same results.
+3. Model the unperforated I-section with **B33 beam elements**. Record the same results and compare the tip deflection with your hand calculation.
 4. Compare your results with a partner. How well do the two models agree? What can each idealisation tell you about the global response and the local stresses around the holes?
+
+<div style="background-color: rgba(0, 126, 144, 0.14); border-left: 0.3em solid #007e90; border-radius: 0.3em; padding: 0.6em 1em; margin: 0.8em 0;">
+
+**Quick hand check.** Before modelling, estimate the tip deflection magnitude for the unperforated cantilever. Use the supplied Euler–Bernoulli equation and second moment of area about the bending axis.
+
+$|U_3| = \frac{PL^3}{3EI_y}, \qquad I_y = 10\,201\,570\ \mathrm{mm^4}.$
+
+Use $P$ in N, $L$ in mm and $E$ in $\mathrm{N/mm^2}$. Keep your estimate to check the B33 tip deflection.
+
+</div>
 
 | Model | Maximum von Mises stress (MPa) | Maximum vertical deflection magnitude (mm) |
 | --- | --- | --- |
-| Perforated shell model | <span contenteditable="true" role="textbox" aria-label="Shell maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Shell maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
-| Unperforated beam model | <span contenteditable="true" role="textbox" aria-label="Beam maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Beam maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
-
-[Prepared I-beam models (fallback)](files/Week11_IBeam_Fallback_Models.zip)
+| Shell model | <span contenteditable="true" role="textbox" aria-label="Shell maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Shell maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
+| Beam model | <span contenteditable="true" role="textbox" aria-label="Beam maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Beam maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
 
 <details>
 <summary><strong>Reveal the reference results and Abaqus stress contour</strong></summary>
@@ -402,16 +445,16 @@ Von Mises stress in MPa on the SPOS face, plotted on the undeformed geometry.
 
 | Reference model | Maximum unaveraged von Mises stress (MPa) | Maximum vertical deflection magnitude (mm) |
 | --- | ---: | ---: |
-| Perforated shell | 7.81 | 0.193 |
-| Unperforated beam | 7.18 | 0.177 |
+| Shell model | 7.81 | 0.193 |
+| B33 beam model | — | — |
 
-The beam gives a quick check of the global deflection. The shell can resolve stress variations around the holes. The maximum over the whole model does not tell you how large the stress is at a particular hole.
+The hand calculation gives **0.163 mm**. B33 uses the same Euler–Bernoulli theory, so its tip deflection should be close to this value. The shell can resolve stress variations around the holes. To assess an individual hole, inspect the stresses around its rim.
 
 </details>
 
 ## Demonstration: The Same Perforated Beam as a 3D Solid
 
-Compare the unperforated B31 beam, the shell results and the perforated solid on the lectern PC. The shell follows the web and flange midsurfaces. The solid meshes the full volume, including the flange and web thicknesses.
+Compare the shell results and the perforated solid on the lectern PC. The prepared demonstration also includes a shear-flexible B31 beam for comparison with the B33 beam from the preceding exercise. The shell follows the web and flange midsurfaces. The solid meshes the full volume, including the flange and web thicknesses.
 
 Open the prepared results in Abaqus/CAE **Visualization**. The [demonstration input files](files/Week11_Solid_Demo.zip) can be rerun in Abaqus/Standard.
 
