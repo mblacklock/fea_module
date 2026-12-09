@@ -350,17 +350,21 @@ A solid model can resolve the through-thickness stress near the contact. The oth
 
 ![Clamped rectangular plate, with in-plane free-edge tension and a separate out-of-plane pressure case](images/Shell_Week11_img11_ShellMeshPlate.svg)<!-- style="display: block; width: 100%; max-width: 54rem; margin: auto;" -->
 
-The steel plate is **120 × 40 × 2 mm**, with $E=200\,000\ \mathrm{MPa}$ and $\nu=0.30$. The left edge is clamped in both cases. The **Tension** step applies a uniform free-edge load of **2 N/mm**. The **Bending** step removes that load and applies **0.002 MPa** pressure on the top face.
+The steel plate is **120 × 40 × 2 mm**, with $E=200\,000\ \mathrm{MPa}$ and $\nu=0.30$. The left edge is clamped in both cases. For **tension**, apply **2 N/mm** uniformly along the free edge in the positive $x$ direction. For **bending**, apply **0.002 MPa** pressure on the top face.
 
-1. [Download the three plate input files](files/Week11_Shell_Plate_Models.zip). Extract them and submit them as input-file jobs.
-2. Read $U_1$ for tension and $U_3$ for bending at the same free corner $(120,20,0)$ mm in every mesh. At the centre element's integration point $(60,0)$ mm, read the longitudinal stress $S_{11}$ on **SPOS** and **SNEG**. Use **Result → Section Points** and select one face at a time.
-3. Compare the results with a partner. Which output changes most as you refine? What explains the difference between the face stresses in the two load cases?
+1. Build the rectangular plate in **ABAQUS CAE** as a conventional shell. Assign the steel section and clamp the left edge. Run a static **tension** case first. Then run the **bending** case with the same geometry and clamp, and with the tension load removed.
+2. Start with one S4R element, then refine to $3\times1$ and $9\times3$. Compare with the $21\times7$ class reference. Split the meshes between pairs if needed. Record the signed displacement at the free corner $(120,20,0)$ mm and the longitudinal stress $S_{11}$ on **SPOS** at the centre element's integration point $(60,0)$ mm. Check that the shell normal points in the positive $z$ direction.
+3. For one mesh, use **Result → Section Points** to compare SPOS and SNEG for both load cases. What does the comparison tell you about membrane and bending stresses?
+4. Which meshes would you trust for displacement and for stress, in each load case? Compare your reasoning with a partner.
 
-| Mesh | Tension $U_1$ (mm) | Tension $S_{11}$, SPOS / SNEG (MPa) | Bending $U_3$ (mm) | Bending $S_{11}$, SPOS / SNEG (MPa) |
+| Mesh | Tension $U_1$ (mm) | Tension $S_{11}$ (MPa) | Bending $U_3$ (mm) | Bending $S_{11}$ (MPa) |
 | --- | --- | --- | --- | --- |
+| $1\times1$ | — | — | — | — |
 | $3\times1$ | — | — | — | — |
 | $9\times3$ | — | — | — | — |
-| $21\times7$ | — | — | — | — |
+| $21\times7$ (class reference) | 0.000598 | 1.000 | −0.3751 | +5.415 |
+
+[Prepared plate input files (fallback)](files/Week11_Shell_Plate_Models.zip)
 
 {{1}}
 ********************
@@ -377,23 +381,31 @@ Treating the plate as a cantilever beam strip gives $w_\mathrm{tip}=-0.3888\ \ma
 
 The steel cantilever is **1000 mm** long and is clamped at the left end. A **1000 N** vertical load acts downwards at the centre of the free-end section. The material has $E=200\,000\ \mathrm{MPa}$ and $\nu=0.30$.
 
-Model the cantilever with **beam elements** using the full I-section and the support and load shown. Compare your results with the perforated shell model in the reveal below. Enter the maximum von Mises stress across the saved section points and the magnitude of the largest vertical deflection, $|U_3|$.
+1. Model the perforated I-beam using **shell elements**.
+2. Determine the maximum von Mises stress across the saved section points and the maximum vertical deflection magnitude, $|U_3|$.
+3. Model the equivalent unperforated I-beam with **beam elements** and record the same results.
+4. Compare your results with a partner. How well do the two models agree? What can each idealisation tell you about the global response and the local stresses around the holes?
 
 | Model | Maximum von Mises stress (MPa) | Maximum vertical deflection magnitude (mm) |
 | --- | --- | --- |
-| Beam element model | <span contenteditable="true" role="textbox" aria-label="Beam maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Beam maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
 | Perforated shell model | <span contenteditable="true" role="textbox" aria-label="Shell maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Shell maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
+| Unperforated beam model | <span contenteditable="true" role="textbox" aria-label="Beam maximum von Mises stress in MPa" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> | <span contenteditable="true" role="textbox" aria-label="Beam maximum vertical deflection in mm" style="display: inline-block; min-width: 7em; min-height: 1.5em; border-bottom: 1px solid #899aa3;"></span> |
 
-Compare with a partner. How closely do the two models agree? Discuss what the beam idealisation can tell you about the stress around the holes.
+[Prepared I-beam models (fallback)](files/Week11_IBeam_Fallback_Models.zip)
 
 <details>
-<summary><strong>Reveal the Abaqus stress contour</strong></summary>
+<summary><strong>Reveal the reference results and Abaqus stress contour</strong></summary>
 
 ![Abaqus von Mises stress contour on SPOS for the perforated I-beam](images/Shell_Week11_img16_PerforatedIBeamMises.png)
 
 Von Mises stress in MPa on the SPOS face, plotted on the undeformed geometry.
 
-**Shell results:** the maximum unaveraged von Mises stress across the saved section points is **7.81 MPa**. The largest vertical deflection magnitude is **0.193 mm**.
+| Reference model | Maximum unaveraged von Mises stress (MPa) | Maximum vertical deflection magnitude (mm) |
+| --- | ---: | ---: |
+| Perforated shell | 7.81 | 0.193 |
+| Unperforated beam | 7.18 | 0.177 |
+
+The beam gives a quick check of the global deflection. The shell can resolve stress variations around the holes. The maximum over the whole model does not tell you how large the stress is at a particular hole.
 
 </details>
 
@@ -555,11 +567,23 @@ If modelling components separately, transfer consistent interface forces or disp
 </details>
 </div>
 
-## Assessment Support: Topic 4 ABAQUS
+## Assessed ABAQUS Problem: Control Lever
 
-Any questions about shell setup, virtual topology, reference points and MPCs. Bring a sketch or show the part of the modelling workflow you are working on.
+Model the aluminium control lever using **shell elements**. [Download the control lever IGES](../abaqus/Topic4/VirtualTopology/files/aft%20lever.igs).
 
-@[course(Topic 4 tutorial library)](../abaqus/Topic4/README.md)
+![Control lever with a 150 N upward force at A, a pin at B and a clamp at C. The material is aluminium with Young's modulus 69 GPa and Poisson's ratio 0.33.](images/Shell_Week11_img18_AssessedControlLever.png)
+
+- **Material.** Aluminium with $E=69\ \mathrm{GPa}$ and $\nu=0.33$.
+- **Point A.** Apply the 150 N force in the direction shown.
+- **Point B.** Fix all translations and leave all rotations free.
+- **Point C.** Fix all degrees of freedom.
+
+1. **Optimised thickness (5 marks).** Use your assigned yield strength $\sigma_\mathrm{yield}=[A]\ \mathrm{MPa}$ from the eLP. Optimise the thickness using the maximum stress at the clamped edge. Ignore the high stresses at the loaded end. Ensure the mesh has converged in the area of interest. Report the optimised thickness in **mm to two decimal places**.
+2. **Modelling justification (5 marks).** Explain your model setup and describe and justify the element type you used. Sketch, explain and justify your meshing strategy for each component, referring to the underlying element formulation.
+
+Follow the current eLP instructions for marking, submission and deadlines.
+
+@[course(Virtual topology tutorial)](../abaqus/Topic4/VirtualTopology/VirtualTopology.md) · @[course(MPC tutorial)](../abaqus/Topic4/MPCs/MPCs.md)
 
 ## Further reading
 

@@ -82,25 +82,28 @@ The following comparison table is saved for Week 12 exam preparation. Week 11 pa
 
 ## In-class delivery and verified models
 
-The 150-minute sequence adds retrieval (10), plate mesh sensitivity (15), I-beam investigation (55), solid demonstration (10), break (10), bridge practice (35) and assessment support (15). The released pre-class lesson is unchanged. LO 4.4 is assessed informally through the plate comparison. The beam, shell and solid comparisons and bridge practice develop LO 4.3 and 4.5.
+The 150-minute sequence adds retrieval (10), plate mesh sensitivity (15), I-beam investigation (55), solid demonstration (10), break (10), bridge practice (35) and assessed control lever briefing (15). The released pre-class lesson is unchanged. LO 4.4 is assessed informally through the plate comparison. The beam, shell and solid comparisons and bridge practice develop LO 4.3 and 4.5.
 
 ### Timing and use of the models
 
-- **Plate, 15 minutes.** Extract the three inputs before class or give one mesh per pair. Each job has two named linear static steps. The Bending step uses `CLOAD, OP=NEW` to remove the tension load before applying pressure. Compare the meshes as a class if individual job setup is slow. The three job files are in [Week11_Shell_Plate_Models.zip](files/Week11_Shell_Plate_Models.zip).
-- **I-beam, 55 minutes.** Allow about 12 minutes for the beam, 18 for shell construction and loading, 10 for the plain-model comparison, and 15 for holes and refinement. This is tight if most students build every model from scratch. If the shell is not connected after ten minutes of the shell block, switch to the native CAE geometry. If job setup or local refinement takes too long, use the run-ready inputs for the perforated comparison. Keep time for the modelling discussion. The [fallback archive](files/Week11_IBeam_Fallback_Models.zip) contains two native geometry models and four solver inputs.
+- **Plate, 15 minutes.** Build the rectangular shell in CAE and run tension before bending. Allow about five minutes for setup, then share the mesh runs across pairs and compare results. The $21\times7$ values are supplied for the class comparison. If setup overruns, use the four [prepared plate inputs](files/Week11_Shell_Plate_Models.zip). Each has two named static steps. The Bending step uses `CLOAD, OP=NEW` to remove the tension load before applying pressure.
+- **I-beam, 55 minutes.** Allow about 35 minutes for the perforated shell, 10 minutes for the equivalent unperforated beam and 10 minutes for comparison. Give students time to decide how to build and mesh the shell before offering support. If the shell geometry or job setup overruns, use the [fallback archive](files/Week11_IBeam_Fallback_Models.zip), which contains two native geometry models and four solver inputs. Keep time for the modelling discussion and subsequent solid demonstration.
 - **Solid demo, 10 minutes.** The [portable input archive](files/Week11_Solid_Demo.zip) includes the beam, plain shell, refined perforated shell and 16-segment perforated solid jobs. A local copy of their verified results is in the repository's ignored `output/Week11_Lectern_Results.zip`. Transfer that archive to the lectern PC before class. The ODB files were generated with 2024 Learning Edition. Check that the lectern version opens them, or rerun the included inputs there. The archives are sufficient to reproduce the runs without the scratch generation scripts.
 - **Bridge, 35 minutes.** Give 20 minutes for an attempt and 15 for discussion. Reveal alternatives in discussion only as needed. Click 1 reveals the self-check and rubric in either solution setting. Set `@Week11Solution: @SolutionsHidden` for class so the next click advances to the next page. For post-class release, set `@Week11Solution: @SolutionsVisible` so click 2 reveals the collapsed worked-answer dropdown. The page 18 contour is available independently.
-- **Assessment support, 15 minutes.** Help students inspect their modelling decisions and diagnose setup issues. Leave assessed results and answer keys in the assessment workflow.
+- **Assessed control lever, 15 minutes.** Introduce the Topic 4 problem, confirm the current eLP instructions and help students identify the geometry, load, supports and stress region of interest. Use the virtual topology and MPC tutorials for setup practice.
 
 ### Rectangular shell plate
 
-Abaqus/Standard 2024 Learning Edition completed all three S4R jobs. Every mesh puts an in-surface integration point at $(60,0)$ mm. Read signed longitudinal stress there and displacement at the common free corner $(120,20,0)$ mm. The fully fixed left edge gives the same restraint in both runs. The nominal resultants are 80 N in tension and 9.6 N downwards in bending. Clamp reactions verified both.
+Abaqus/Standard 2024 Learning Edition completed all four S4R jobs. Every mesh puts an in-surface integration point at $(60,0)$ mm. Read signed longitudinal stress there and displacement at the common free corner $(120,20,0)$ mm. The fully fixed left edge gives the same restraint in both runs. The nominal resultants are 80 N in tension and 9.6 N downwards in bending. Clamp reactions verified both.
 
 | Mesh | Tension $U_1$ (mm) | Tension $S_{11}$, SPOS / SNEG (MPa) | Bending $U_3$ (mm) | Bending $S_{11}$, SPOS / SNEG (MPa) |
 | --- | ---: | --- | ---: | --- |
+| 1 × 1 | 0.00059997 | 1.0000 / 1.0000 | −0.38826 | +10.800 / −10.800 |
 | 3 × 1 | 0.00059993 | 1.0000 / 1.0000 | −0.38574 | +6.000 / −6.000 |
 | 9 × 3 | 0.00059762 | 0.9995 / 0.9995 | −0.37512 | +5.501 / −5.501 |
 | 21 × 7 | 0.00059754 | 0.9999 / 0.9999 | −0.37514 | +5.415 / −5.415 |
+
+The new $1\times1$ S4R run completed both load steps with zero analysis warnings or errors. Its ODB confirmed the reactions and centre stress values. Abaqus reported a filesystem cleanup error after the solve and the ODB was readable. Relative to the $21\times7$ reference, the single element's tension displacement differed by about 0.4% and the tension stress by about 0.01%. In bending, the tip deflection magnitude differed by about 3.5% and the sampled stress by about 99%. Keep the $1\times1$ mesh as a deliberately coarse starting point. Use one mesh to compare both faces for both load cases, then track SPOS only during refinement. The matched locations make it possible to discuss why the mesh can be adequate for one output and inadequate for another.
 
 Tension reference $\sigma_x=2/2=1\ \mathrm{MPa}$ and $u=\sigma_x L/E=0.000600\ \mathrm{mm}$. For the beam-strip reference, $q=pb=0.08\ \mathrm{N/mm}$ and $I=bt^3/12=26.667\ \mathrm{mm^4}$. Then $w_\mathrm{tip}=-qL^4/(8EI)=-0.3888\ \mathrm{mm}$ and $|\sigma_x|=q(L-x)^2(t/2)/(2I)=5.40\ \mathrm{MPa}$ at mid-length. The clamped plate also restrains transverse contraction and curvature locally. Treat the beam strip as a comparison, with the refined plate serving as the numerical reference for this task.
 
@@ -137,6 +140,12 @@ The page 18 contour was exported from a fresh 2024 Learning Edition run of the r
 ### Bridge question and photograph
 
 Recovered the annotated figure and question from slide 20 of `KB5034_Week_11_Thin Walled Structures & Shell Elements.pptx`. The supplied screenshots match the teaching slide. The lesson uses the original question text, with the bridge name spelt **Millennium**, and the image is cropped to the original annotated photograph. The photograph is by Mike1024 and was released into the public domain. The component annotations are from the module teaching slide. The bridge page includes a practice version of the Section 2 rubric behind the same click as the self-check. It retains the 30-mark overall judgement and band descriptors, with wording adapted to the bridge. [Original bridge photo and licence](https://commons.wikimedia.org/wiki/File:Gateshead_millennium_bridge_open.jpg)
+
+### Topic 4 assessment source and checks
+
+The control lever specification and original annotated figure come from page 5 of `Assessment/2026-27/001/Quiz PDFs/ABAQUS Problems.pdf`. The figure crop includes the material, force and restraints and excludes the answer annotation. The canonical IGES in the virtual topology tutorial matches both original tutorial copies after normalising line endings. The virtual topology and MPC tutorials cover the geometry and connection setup. The assessment asks students to select and justify their element and mesh, establish convergence near the clamp and optimise thickness for the assigned yield strength.
+
+Confirm the current eLP marking and submission arrangements before release. The problem sheet gives five marks for thickness and five for modelling justification, while the general coursework brief describes ten marks for a correct numerical answer. The problem sheet does not specify the stress invariant, section point, averaging method or convergence tolerance. The lesson preserves the source wording for the stress check and directs students to the current eLP instructions. It includes the problem data and requirements only.
 
 ### Lecturer review
 
