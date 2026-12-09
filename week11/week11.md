@@ -1,7 +1,7 @@
 <!--
 author: Matthew Blacklock
 email: matthew.blacklock@northumbria.ac.uk
-version: 1.0.0
+version: 1.0.1
 language: en
 mode: Presentation
 import: https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md
@@ -17,7 +17,7 @@ comment: KB5034 Week 11 pre-class preparation on thin-walled structures and shel
 <div class="week11-post-class">
 @end
 
-@Week11Solution: @SolutionsHidden
+@Week11Solution: @SolutionsVisible
 
 
 -->
