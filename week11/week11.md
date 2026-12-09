@@ -567,7 +567,7 @@ If modelling components separately, transfer consistent interface forces or disp
 </details>
 </div>
 
-## Assessed ABAQUS Problem: Control Lever
+## ABAQUS Problem: Control Lever
 
 Model the aluminium control lever using **shell elements**. [Download the control lever IGES](../abaqus/Topic4/VirtualTopology/files/aft%20lever.igs).
 
