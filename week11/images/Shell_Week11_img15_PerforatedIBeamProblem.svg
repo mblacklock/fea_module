@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc"><title id="title">Perforated cantilever I-beam</title><desc id="desc">I-section with 100 mm wide flanges, 8 mm flange thickness, 150 mm between flange centres and a 5 mm web. The 1000 mm cantilever has three 60 mm diameter web holes spaced 250 mm apart. A 1000 N load acts vertically down at the free end.</desc><defs>
+  <marker id="dim" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#536472"/></marker>
+  <marker id="load" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2166cd"/></marker>
+  <style>
+    text {fill:#274451;font:19px system-ui,sans-serif}
+    .label {text-anchor:middle}
+    .title {font-weight:600}
+    .part {fill:#dcecf0;stroke:#274451;stroke-width:2;stroke-linejoin:round}
+    .side {fill:#c1dce4}
+    .edge {fill:none;stroke:#274451;stroke-width:2}
+    .reference {fill:none;stroke:#008984;stroke-width:3}
+    .load {fill:none;stroke:#2166cd;stroke-width:2;marker-end:url(#load)}
+    .guide {fill:none;stroke:#8799a4;stroke-width:1.2}
+    .centre {fill:none;stroke:#8799a4;stroke-width:1.2;stroke-dasharray:5 4}
+    .dimension {fill:none;stroke:#536472;stroke-width:1.3;marker-start:url(#dim);marker-end:url(#dim)}
+    .axis {fill:none;stroke:#536472;stroke-width:1.5;marker-end:url(#dim)}
+    .math {font:italic 21px Cambria,Georgia,serif}
+  </style>
+</defs><text class="label title" x="155" y="23">Cross-section</text>
+<path class="part" d="M104 72H204V80H156.5V222H204V230H104V222H151.5V80H104Z"/>
+<path class="centre" d="M91 76H218M91 226H218"/>
+<path class="guide" d="M104 68V41M204 68V41M98 76H80M98 226H80"/>
+<path class="dimension" d="M104 48H204M89 76V226"/>
+<text class="label" x="154" y="66">100 mm</text>
+<text x="79" y="156" text-anchor="end">150 mm</text>
+<path class="guide" d="M203 80l25 19h21M157 143h79"/>
+<text x="228" y="122">8 mm</text>
+<text x="243" y="150">5 mm</text>
+<path class="axis" d="M89 265H118"/><path class="axis" d="M89 265V243"/>
+<text class="math" x="124" y="271">y</text><text class="math" x="83" y="239">z</text>
+
+<text class="label title" x="617" y="23">Side view</text>
+<rect class="part" x="342" y="102" width="550" height="87"/>
+<path class="edge" d="M342 107H892M342 184H892M342 96V195M342 102l-12 8M342 115l-12 8M342 128l-12 8M342 141l-12 8M342 154l-12 8M342 167l-12 8M342 180l-12 8"/>
+<path class="centre" d="M342 145.5H892"/>
+<g fill="white" stroke="#274451" stroke-width="2">
+  <circle cx="479.5" cy="145.5" r="16.5"/>
+  <circle cx="617" cy="145.5" r="16.5"/>
+  <circle cx="754.5" cy="145.5" r="16.5"/>
+</g>
+<path class="guide" d="M342 98V64M479.5 126V64M617 126V64M754.5 126V64M892 98V64"/>
+<path class="dimension" d="M342 71H479.5M479.5 71H617M617 71H754.5M754.5 71H892"/>
+<text class="label" x="411" y="60">250 mm</text><text class="label" x="548" y="60">250 mm</text><text class="label" x="686" y="60">250 mm</text><text class="label" x="823" y="60">250 mm</text>
+<path class="guide" d="M625 161l23 17h49"/>
+<text x="706" y="180">3 × Ø60 mm</text>
+<circle cx="892" cy="145.5" r="4" fill="#274451"/>
+<path class="load" d="M892 145.5V216"/>
+<text x="908" y="206">1000 N</text>
+<path class="guide" d="M342 199V253M892 224V253"/>
+<path class="dimension" d="M342 245H892"/>
+<text class="label" x="617" y="271">1000 mm</text>
+<path class="axis" d="M304 235H331"/><path class="axis" d="M304 235V208"/>
+<text class="math" x="332" y="242">x</text><text class="math" x="298" y="202">z</text></svg>

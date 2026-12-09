@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 485" role="img" aria-labelledby="title desc">
+<title id="title">Typical meshes for the bridge components</title>
+<desc id="desc">A beam mesh follows the supporting arch with shorter elements near a support. An axial truss cable is segmented where sag matters. A shell deck has regular quadrilaterals with smaller fully integrated elements near a cable anchor. A bearing face uses a fine ring of quadrilaterals around the opening for a swept solid mesh.</desc>
+<style>
+  text {font:18px system-ui,sans-serif;fill:#274451}
+  .heading {font-size:22px;font-weight:600}
+  .sub {font-size:16px}
+  .mesh {fill:none;stroke:#274451;stroke-width:1.35}
+  .edge {fill:none;stroke:#274451;stroke-width:2.4}
+  .node {fill:#274451}
+  .attach {fill:#007e78}
+  .panel {fill:#f5f9fa;stroke:#d0dde2}
+  .base {fill:#dcecf0;stroke:#274451;stroke-width:2}
+  .fine {fill:#9ed7ca}
+</style>
+
+<rect class="panel" x="20" y="12" width="470" height="210" rx="8"/>
+<rect class="panel" x="510" y="12" width="470" height="210" rx="8"/>
+<rect class="panel" x="20" y="240" width="470" height="225" rx="8"/>
+<rect class="panel" x="510" y="240" width="470" height="225" rx="8"/>
+
+<text class="heading" x="40" y="43">Supporting arch · beams</text>
+<polyline class="edge" points="60.00,167.00 98.00,130.42 142.00,97.92 190.00,74.56 241.00,63.54 290.00,66.35 334.00,80.07 370.00,99.17 395.00,116.61 416.00,133.90 434.00,150.63 450.00,167.00"/><circle class="node" cx="60.00" cy="167.00" r="3.5"/><circle class="node" cx="98.00" cy="130.42" r="3.5"/><circle class="node" cx="142.00" cy="97.92" r="3.5"/><circle class="node" cx="190.00" cy="74.56" r="3.5"/><circle class="node" cx="241.00" cy="63.54" r="3.5"/><circle class="node" cx="290.00" cy="66.35" r="3.5"/><circle class="node" cx="334.00" cy="80.07" r="3.5"/><circle class="node" cx="370.00" cy="99.17" r="3.5"/><circle class="node" cx="395.00" cy="116.61" r="3.5"/><circle class="node" cx="416.00" cy="133.90" r="3.5"/><circle class="node" cx="434.00" cy="150.63" r="3.5"/><circle class="node" cx="450.00" cy="167.00" r="3.5"/>
+<path class="mesh" d="M48 174h24m366 0h24"/>
+<path class="mesh" d="M60 167v7m390-7v7"/>
+<path class="mesh" d="M367 187l44-40"/>
+<text class="sub" x="320" y="208">Shorter near support</text>
+
+<text class="heading" x="530" y="43">Suspension cables · trusses</text>
+<path class="edge" d="M550 81H930"/>
+<circle class="node" cx="550.00" cy="81.00" r="3.5"/><circle class="node" cx="930.00" cy="81.00" r="3.5"/>
+<text class="sub" x="740" y="72" text-anchor="middle">Straight, taut cable</text>
+<polyline class="edge" points="550.00,122.00 597.50,138.63 645.00,150.50 692.50,157.63 740.00,160.00 787.50,157.63 835.00,150.50 882.50,138.63 930.00,122.00"/><circle class="node" cx="550.00" cy="122.00" r="3.5"/><circle class="node" cx="597.50" cy="138.63" r="3.5"/><circle class="node" cx="645.00" cy="150.50" r="3.5"/><circle class="node" cx="692.50" cy="157.63" r="3.5"/><circle class="node" cx="740.00" cy="160.00" r="3.5"/><circle class="node" cx="787.50" cy="157.63" r="3.5"/><circle class="node" cx="835.00" cy="150.50" r="3.5"/><circle class="node" cx="882.50" cy="138.63" r="3.5"/><circle class="node" cx="930.00" cy="122.00" r="3.5"/>
+<text class="sub" x="740" y="198" text-anchor="middle">More segments where sag matters</text>
+
+<text class="heading" x="40" y="271">Walkway · quadrilateral shells</text>
+<rect class="base" x="60" y="292" width="385" height="100"/>
+<rect class="fine" x="357" y="293" width="87" height="98"/>
+<path class="mesh" d="M118 292v100"/><path class="mesh" d="M176 292v100"/><path class="mesh" d="M234 292v100"/><path class="mesh" d="M286 292v100"/><path class="mesh" d="M326 292v100"/><path class="mesh" d="M357 292v100"/><path class="mesh" d="M380 292v100"/><path class="mesh" d="M401 292v100"/><path class="mesh" d="M423 292v100"/>
+<path class="mesh" d="M60 317H445"/><path class="mesh" d="M60 342H445"/><path class="mesh" d="M60 367H445"/>
+<circle class="attach" cx="423" cy="342" r="5"/>
+<path class="mesh" d="M423 347l34 54"/>
+<text class="sub" x="453" y="418" text-anchor="end">Cable anchor</text>
+<rect x="60" y="433" width="13" height="13" fill="#dcecf0" stroke="#274451"/>
+<text class="sub" x="80" y="445">S4R elsewhere</text>
+<rect x="260" y="433" width="13" height="13" fill="#9ed7ca" stroke="#274451"/>
+<text class="sub" x="280" y="445">S4 near attachment</text>
+
+<text class="heading" x="530" y="271">Pivot · solid mesh at the bearing face</text>
+<g transform="translate(223.8 120.6) scale(.70)">
+  <rect class="base" x="654" y="250" width="184" height="184"/>
+  <polyline class="mesh" points="793.48,342.00 792.36,354.42 789.09,366.88 783.88,379.88 770.88,385.09 758.42,388.36 746.00,389.48 733.58,388.36 721.12,385.09 708.12,379.88 702.91,366.88 699.64,354.42 698.52,342.00 699.64,329.58 702.91,317.12 708.12,304.12 721.12,298.91 733.58,295.64 746.00,294.52 758.42,295.64 770.88,298.91 783.88,304.12 789.09,317.12 792.36,329.58 793.48,342.00"/><polyline class="mesh" points="804.08,342.00 803.23,357.33 800.74,373.60 796.77,392.77 777.60,396.74 761.33,399.23 746.00,400.08 730.67,399.23 714.40,396.74 695.23,392.77 691.26,373.60 688.77,357.33 687.92,342.00 688.77,326.67 691.26,310.40 695.23,291.23 714.40,287.26 730.67,284.77 746.00,283.92 761.33,284.77 777.60,287.26 796.77,291.23 800.74,310.40 803.23,326.67 804.08,342.00"/><polyline class="mesh" points="818.92,342.00 818.44,361.41 817.04,383.01 814.81,410.81 787.01,413.04 765.41,414.44 746.00,414.92 726.59,414.44 704.99,413.04 677.19,410.81 674.96,383.01 673.56,361.41 673.08,342.00 673.56,322.59 674.96,300.99 677.19,273.19 704.99,270.96 726.59,269.56 746.00,269.08 765.41,269.56 787.01,270.96 814.81,273.19 817.04,300.99 818.44,322.59 818.92,342.00"/>
+  <polyline class="mesh" points="785.00,342.00 838.00,342.00"/><polyline class="mesh" points="783.67,352.09 838.00,366.65"/><polyline class="mesh" points="779.77,361.50 838.00,395.12"/><polyline class="mesh" points="773.58,369.58 838.00,434.00"/><polyline class="mesh" points="765.50,375.77 799.12,434.00"/><polyline class="mesh" points="756.09,379.67 770.65,434.00"/><polyline class="mesh" points="746.00,381.00 746.00,434.00"/><polyline class="mesh" points="735.91,379.67 721.35,434.00"/><polyline class="mesh" points="726.50,375.77 692.88,434.00"/><polyline class="mesh" points="718.42,369.58 654.00,434.00"/><polyline class="mesh" points="712.23,361.50 654.00,395.12"/><polyline class="mesh" points="708.33,352.09 654.00,366.65"/><polyline class="mesh" points="707.00,342.00 654.00,342.00"/><polyline class="mesh" points="708.33,331.91 654.00,317.35"/><polyline class="mesh" points="712.23,322.50 654.00,288.88"/><polyline class="mesh" points="718.42,314.42 654.00,250.00"/><polyline class="mesh" points="726.50,308.23 692.88,250.00"/><polyline class="mesh" points="735.91,304.33 721.35,250.00"/><polyline class="mesh" points="746.00,303.00 746.00,250.00"/><polyline class="mesh" points="756.09,304.33 770.65,250.00"/><polyline class="mesh" points="765.50,308.23 799.12,250.00"/><polyline class="mesh" points="773.58,314.42 838.00,250.00"/><polyline class="mesh" points="779.77,322.50 838.00,288.88"/><polyline class="mesh" points="783.67,331.91 838.00,317.35"/>
+  <circle cx="746" cy="342" r="39" fill="#fff" stroke="#274451" stroke-width="2"/>
+</g>
+<text class="sub" x="746" y="452" text-anchor="middle">Finer at the bearing opening</text>
+</svg>

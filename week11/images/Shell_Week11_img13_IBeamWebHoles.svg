@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+<title id="title">Three circular openings in the I-beam web</title><desc id="desc">Web elevation with three diameter 60 mm circles on the web centreline, at x equals 250, 500 and 750 mm from the clamp.</desc>
+<defs>
+  <marker id="dim" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="10" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#536472"/></marker>
+  <marker id="load" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2166cd"/></marker>
+  <style>
+    text {fill:#274451;font:19px system-ui,sans-serif}
+    .label {text-anchor:middle}
+    .title {font-weight:600}
+    .part {fill:#dcecf0;stroke:#274451;stroke-width:2;stroke-linejoin:round}
+    .side {fill:#c1dce4}
+    .edge {fill:none;stroke:#274451;stroke-width:2}
+    .reference {fill:none;stroke:#008984;stroke-width:3}
+    .load {fill:none;stroke:#2166cd;stroke-width:2;marker-end:url(#load)}
+    .guide {fill:none;stroke:#8799a4;stroke-width:1.2}
+    .centre {fill:none;stroke:#8799a4;stroke-width:1.2;stroke-dasharray:5 4}
+    .dimension {fill:none;stroke:#536472;stroke-width:1.3;marker-start:url(#dim);marker-end:url(#dim)}
+    .axis {fill:none;stroke:#536472;stroke-width:1.5;marker-end:url(#dim)}
+    .math {font:italic 21px Cambria,Georgia,serif}
+  </style>
+</defs>
+
+<rect class="part" x="80" y="75" width="800" height="120"/>
+<path class="reference" d="M80 75H880M80 195H880"/>
+<path class="edge" d="M80 79l-11 7M80 92l-11 7M80 105l-11 7M80 118l-11 7M80 131l-11 7M80 144l-11 7M80 157l-11 7M80 170l-11 7M80 183l-11 7"/>
+<path class="centre" d="M80 135H880"/>
+<circle cx="280" cy="135" r="24" fill="white" stroke="#274451" stroke-width="2"/><path class="guide" d="M272 135h16M280 127v16M280 109V53"/><circle cx="480" cy="135" r="24" fill="white" stroke="#274451" stroke-width="2"/><path class="guide" d="M472 135h16M480 127v16M480 109V53"/><circle cx="680" cy="135" r="24" fill="white" stroke="#274451" stroke-width="2"/><path class="guide" d="M672 135h16M680 127v16M680 109V53"/>
+<path class="guide" d="M80 71V43M880 71V43"/>
+<path class="dimension" d="M80 53H280M280 53H480M480 53H680M680 53H880"/>
+<text class="label" x="180" y="42">250 mm</text><text class="label" x="380" y="42">250 mm</text><text class="label" x="580" y="42">250 mm</text><text class="label" x="780" y="42">250 mm</text>
+<path class="guide" d="M497 151l46 38h61"/>
+<text x="610" y="192">3 × Ø60 mm</text>
+<text class="label" x="480" y="226">Web centreline at z = 0</text>
+</svg>
