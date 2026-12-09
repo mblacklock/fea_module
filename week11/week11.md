@@ -446,9 +446,9 @@ Von Mises stress in MPa on the SPOS face, plotted on the undeformed geometry.
 | Reference model | Maximum unaveraged von Mises stress (MPa) | Maximum vertical deflection magnitude (mm) |
 | --- | ---: | ---: |
 | Shell model | 7.81 | 0.193 |
-| B33 beam model | — | — |
+| B33 beam model (20 elements) | 7.32 | 0.164 |
 
-The hand calculation gives **0.163 mm**. B33 uses the same Euler–Bernoulli theory, so its tip deflection should be close to this value. The shell can resolve stress variations around the holes. To assess an individual hole, inspect the stresses around its rim.
+The B33 tip deflection magnitude is **0.164 mm** and is equal to the hand calculation. The B33 stress is the largest value at the saved integration and section points. It can change with refinement as those points move closer to the clamp. The shell can resolve stress variations around the holes. To assess an individual hole, inspect the stresses around its rim.
 
 </details>
 
