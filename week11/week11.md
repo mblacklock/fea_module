@@ -1,7 +1,7 @@
 <!--
 author: Matthew Blacklock
 email: matthew.blacklock@northumbria.ac.uk
-version: 1.0.1
+version: 1.0.2
 language: en
 mode: Presentation
 import: https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md
@@ -17,7 +17,7 @@ comment: KB5034 Week 11 pre-class preparation on thin-walled structures and shel
 <div class="week11-post-class">
 @end
 
-@Week11Solution: @SolutionsVisible
+@Week11Solution: @SolutionsHidden
 
 
 -->
@@ -401,15 +401,6 @@ send.register("week11-shell-mesh-plots", content => send.liascript(content));
 ""
 </script>
 
-{{1}}
-********************
-**Reference values**
-
-The uniform tension reference is $\sigma_x=1.00\ \mathrm{MPa}$ and $u_\mathrm{tip}=0.000600\ \mathrm{mm}$. The fully clamped edge restrains lateral contraction locally.
-
-Treating the plate as a cantilever beam strip gives $w_\mathrm{tip}=-0.3888\ \mathrm{mm}$ and mid-length stresses of $+5.40$ and $-5.40\ \mathrm{MPa}$ on SPOS and SNEG. The strip result is a reference for comparison with the plate model.
-********************
-
 ## Problem: Perforated I-Beam
 
 ![Cross-section and side view of a perforated I-beam. Three 60 mm holes are centred on the web at 250, 500 and 750 mm from the clamp.](images/Shell_Week11_img15_PerforatedIBeamProblem.svg)
@@ -456,7 +447,7 @@ The B33 tip deflection magnitude is **0.164 mm** and is equal to the hand calcul
 
 Compare the shell results and the perforated solid on the lectern PC. The prepared demonstration also includes a shear-flexible B31 beam for comparison with the B33 beam from the preceding exercise. The shell follows the web and flange midsurfaces. The solid meshes the full volume, including the flange and web thicknesses.
 
-Open the prepared results in Abaqus/CAE **Visualization**. The [demonstration input files](files/Week11_Solid_Demo.zip) can be rerun in Abaqus/Standard.
+Open the prepared results in Abaqus/CAE **Visualization**. You can rerun the [perforated 3D solid demonstration input file](files/IBeam_Solid_Holes_16.inp) in Abaqus/Standard.
 
 {{1}}
 ********************
