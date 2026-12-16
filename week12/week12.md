@@ -80,6 +80,66 @@ Convergence addresses numerical error in the chosen model. The loads, restraints
 ***
 ********
 
+## Examination preparation
+
+**Examination format**
+
+- Check your timetable for the examination date, time and room.
+- Duration: 3 hours + 15 minutes upload time.
+- Partially open book: four sides of A4 notes, either typed or handwritten.
+- You will have access to:
+  - The module eLP site,including weekly content (headphones are not permitted; you will not be able to play the sound of the videos)
+  - ABAQUS
+  - MS Word
+- Electronic calculators are permitted.
+- Internet access outside Blackboard and personal electronic devices, including headphones, are prohibited.
+- The examination accounts for 70% of your overall module mark.
+
+<!-- data-type="none" data-sortable="false" -->
+| Section | Marks | Suggested time |
+| --- | ---: | ---: |
+| 1 – Short-form questions | 30 | 30 mins |
+| 2 – Model setup for a real structure | 30 | 30 mins |
+| 3 – ABAQUS modelling and analysis | 40 | 90 mins |
+
+{{1}}
+********
+**Answering and submitting your examination**
+
+<!-- data-type="none" data-sortable="false" -->
+| Section | Questions | Answer method |
+| --- | --- | --- |
+| 1 | 1–15 | Blackboard test |
+| 2 | 16 | Pink answer booklet |
+| 3 | 17 | ABAQUS: MS Word document uploaded to Blackboard, Analytical Calc: Pink booklet |
+
+- Answer all questions.
+- Clearly label your answer booklet pages with the relevant question number.
+- Use MS Word to present your ABAQUS results and answer Question 17.
+- Non-ABAQUS parts of Question 17 may also be answered in the pink answer booklet.
+- Name your uploaded file `KB5034_Q17_1234`, replacing `1234` with the last four digits of your student number.
+- Ensure all files have uploaded correctly before submitting the Blackboard test.
+
+********
+
+{{2}}
+********
+**Examination advice**
+
+- If you cannot immediately answer a question, move on and return to it later.
+- Be concise, but provide enough detail to justify your answers.
+- Use clear and precise technical report-style writing.
+- Explain your modelling assumptions.
+- Use sketches to support your explanations and clarify modelling decisions.
+- Draw coordinate systems when discussing boundary conditions.
+- Justify your choice of elements, loads, restraints and meshing strategy.
+- Interpret your results rather than simply reporting numerical values.
+- You do not need to memorise ABAQUS command syntax, but you should understand the keywords (e.g. `*BOUNDARY`, `*CLOAD`) and what they do.
+- Revisit the weekly material, lectorial problems and quizzes.
+- Attempt the sample examination paper on the module eLP.
+
+********
+
 ## Discussion: Element choices in engineering models
 
 {{0-1}}
@@ -112,7 +172,7 @@ Can you determine which element types are used for the fuselage, landing gear an
 
 Which mesh can resolve the stress around a web opening? When would you also need the stress variation through the thickness?
 
-See @[course(Week 11 I-beam comparison)](../week11/week11.md).
+See @[course(Week 11 I-beam comparison)](../week11/week11.md#18).
 ********
 
 ## Section 2 practice: Accelerator pedal
@@ -265,10 +325,11 @@ Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa. The allowable v
 
 Sketch the deflected shape. Which regions need the most detail for stress? Where might the idealised boundary conditions affect the result?
 
-## Bracket: Engineering investigation
-
-{{0-1}}
+{{1}}
 ********
+
+**Engineering investigation**
+
 **1. How would you determine critical regions of interest?**
 
 <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_CoarseMesh.png" alt="Abaqus coarse bracket mesh" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Coarse mesh · CPS4R</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_CoarseStress.png" alt="Abaqus coarse von Mises stress contour on the undeformed bracket" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Coarse von Mises stress (MPa)</figcaption></figure>
@@ -276,7 +337,7 @@ Sketch the deflected shape. Which regions need the most detail for stress? Where
 Where does the coarse result suggest you should look more closely?
 ********
 
-{{1-2}}
+{{2}}
 ********
 **2. How would you partition the structure?**
 
@@ -285,7 +346,7 @@ Where does the coarse result suggest you should look more closely?
 Use the partitions to concentrate smaller elements around the fillet. CPS4R uses one integration point per element. What could change if you used four-point CPS4 on the same mesh?
 ********
 
-{{2-3}}
+{{3}}
 ********
 **3. Which outputs would you analyse?**
 
@@ -303,7 +364,7 @@ Check von Mises stress at the fillet and near the fixed edge. Read vertical disp
 </details>
 ********
 
-{{3}}
+{{4}}
 ********
 **4. Does the structure meet the design requirements? What are your recommendations?**
 
@@ -340,72 +401,106 @@ The reported corner stresses are maximum saved integration-point values in the s
 </details>
 ********
 
+## What can you model now?
+
+You can use the modelling techniques from this module to analyse structures like these.
+
+<figure style="margin:0; display:grid; grid-template-columns:1.25fr .8fr 1.6fr; gap:.4em; align-items:center;">
+  <img src="images/Week12_Applications_Bridge.jpeg" alt="Finite element model of a truss bridge, credited to SimScale" style="display:block; width:100%; max-height:56vh; object-fit:contain;">
+  <img src="images/Week12_Applications_Tower.png" alt="Finite element results for a tower with diagonal bracing" style="display:block; width:100%; max-height:56vh; object-fit:contain;">
+  <div style="display:grid; gap:.4em;">
+    <img src="images/Week12_Applications_Crack.png" alt="Finite element meshes of a cracked specimen with close-ups of the crack tip" style="display:block; width:100%; max-height:28vh; object-fit:contain;">
+    <img src="images/Week12_Applications_Aircraft.png" alt="Aircraft stress contours near the wing root, credited to expertfea.com" style="display:block; width:100%; max-height:28vh; object-fit:contain;">
+  </div>
+</figure>
+
 ## Where next?
 
-You’ve learnt how to choose elements, build finite element models and check the results. Here’s where those skills can take you next.
+Build on the finite element modelling skills you developed in KB5034.
 
-{{1-2}}
+{{1}}
 ********
 
-**Airbus A380 · Structural optimisation**
+**Level 5 – Apply FEA to your own designs**
 
-The global wing model supplies loads to a refined rib model. Engineers use it to reduce mass while meeting strength and stiffness requirements.
+**KB5029 Integrative Engineering Approaches** · Design, analyse, manufacture and test a wing structure.
 
-<figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_A380_Local1_Figure.png" alt="Global wing-box model with magnified locally refined wing-box mesh" style="display:block; margin:auto; max-width:100%; max-height:45vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Global wing-box model and local refinement</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_A380_Local2_Figure.png" alt="Two optimised wing-box rib designs calculated under multiple loads" style="display:block; margin:auto; max-width:100%; max-height:43vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Optimised local rib designs</figcaption></figure>
+<figure style="margin:0; text-align:center;"><img src="images/Week12_KB5029_Wing.png" alt="Abaqus simulation of a wing structure above a photograph of the manufactured wing" style="display:block; margin:auto; max-width:100%; max-height:56vh; width:auto; height:auto; object-fit:contain;"></figure>
 
-<p style="text-align:center; font-size:.8em; margin:.3em 0 .6em;">Airbus and Altair, case study Figures 3 and 8, as used in the original deck.</p>
+********
+
+{{2}}
+********
+
+**Level 6 – Analyse more complex engineering systems**
+
+- **KB6056 Mechanics of Continuous Systems** · 3D elements, multiple parts and buckling.
+- **KB6055 Vibration and Control / KB6061 Vehicle Dynamics and Control** · Vibration and dynamic behaviour.
+
+<figure style="margin:0;">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:.4em; align-items:center;">
+    <div style="display:grid; gap:.4em;">
+      <img src="images/Week12_Student_SuspensionBridge.png" alt="Student finite element mesh of a suspension bridge" style="display:block; width:100%; max-height:23vh; object-fit:contain;">
+      <img src="images/Week12_Student_Component.png" alt="Student von Mises stress results for a component with lugs, including a close-up" style="display:block; width:100%; max-height:23vh; object-fit:contain;">
+    </div>
+    <img src="images/Week12_Student_Fuselage.png" alt="Student von Mises stress results around an opening in a meshed fuselage" style="display:block; width:100%; max-height:36vh; object-fit:contain;">
+  </div>
+</figure>
+
+********
+
+{{3}}
+********
+
+**Level 7 – Advanced analysis and design**
+
+<details open>
+<summary><strong>KB7059 Advanced Stress and Structural Analysis</strong> · Plasticity, fracture and fatigue</summary>
+
+The axial behaviour you modelled with trusses can represent Z-pins bridging a crack in a composite laminate.
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_ZPinned_Model.png" alt="Double-cantilever test geometry and model of pins bridging the open crack" style="display:block; margin:auto; max-width:100%; max-height:30vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Double-cantilever beam model</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><video controls playsinline preload="metadata" aria-label="Original ABAQUS simulation" src="videos/Week12_ZPinned_Simulation.mp4" poster="images/Week12_ZPinned_Poster.png" style="display:block; margin:auto; max-width:100%; max-height:30vh;"></video><figcaption style="font-size:.82em;">Original ABAQUS simulation</figcaption></figure>
+[Blacklock et al., 2016 · Mode I delamination resistance](https://doi.org/10.1016/j.compositesa.2016.10.008)
+
+</details>
 
 <details>
-<summary><strong>See the rib hardware and optimised designs</strong></summary>
+<summary><strong>KB7062 Engineering Optimisation and Design</strong> · Structural optimisation and generative design</summary>
+
+**Rib hardware and optimised designs**
 
 <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_A380_Rib.jpeg" alt="Manufactured rib from the original A380 slide" style="display:block; margin:auto; max-width:100%; max-height:38vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Rib hardware</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_A380_Optimisation_Figure.png" alt="Set of topology-, size- and shape-optimised A380 leading-edge ribs" style="display:block; margin:auto; max-width:100%; max-height:43vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Optimised leading-edge ribs</figcaption></figure>
 
-<p style="text-align:center; font-size:.8em; margin:.3em 0 .6em;">Airbus and Altair, original slide and case study Figure 1.</p>
 
+In the Airbus A380 case study, the global wing model supplies loads to a refined rib model. Engineers use it to reduce mass while meeting strength and stiffness requirements.
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_A380_Local1_Figure.png" alt="Global wing-box model with magnified locally refined wing-box mesh" style="display:block; margin:auto; max-width:100%; max-height:45vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Global wing-box model and local refinement</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_A380_Local2_Figure.png" alt="Two optimised wing-box rib designs calculated under multiple loads" style="display:block; margin:auto; max-width:100%; max-height:43vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Optimised local rib designs</figcaption></figure>
 </details>
 
-[Airbus and Altair case study](https://altair.co.kr/docs/default-source/resource-library/airbus-application-of-topology-sizing-and-shape-optimization-methods.pdf#page=4)
-********
-
-{{2-3}}
-********
-
-**Z-pinned laminates · Modelling crack growth**
-
-The same axial behaviour you modelled with trusses can represent individual Z-pins bridging a crack in a composite laminate.
-
-<figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_ZPinned_Model.png" alt="Double-cantilever test geometry and model of pins bridging the open crack" style="display:block; margin:auto; max-width:100%; max-height:43vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Double-cantilever beam model</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><video controls playsinline preload="metadata" aria-label="Original ABAQUS simulation" src="videos/Week12_ZPinned_Simulation.mp4" poster="images/Week12_ZPinned_Poster.png" style="display:block; margin:auto; max-width:100%; max-height:39vh;"></video><figcaption style="font-size:.82em;">Original ABAQUS simulation</figcaption></figure>
-
-<p style="text-align:center; font-size:.8em; margin:.3em 0 .6em;">Blacklock, Joosten, Pingkarawat and Mouritz, Composites Part A (2016).</p>
-
-[Blacklock et al., 2016 · Mode I delamination resistance](https://doi.org/10.1016/j.compositesa.2016.10.008)
-********
-
-{{3-4}}
-********
-
-**Woven composites · Virtual testing**
-
-Turn measured fibre-bundle geometry into a virtual specimen to investigate local strains and damage.
-
-<figure style="margin:0; display:inline-block; width:100%; vertical-align:middle; text-align:center;"><img src="images/Week12_Woven_Geometry.png" alt="Experimental micro-computed tomography, one-dimensional fibre bundle representation, and 3D woven specimen mesh" style="display:block; margin:auto; max-width:100%; max-height:51vh; width:auto; height:auto; object-fit:contain;"></figure>
-
-<p style="text-align:center; font-size:.8em; margin:.3em 0 .6em;">Blacklock, Bale, Rinaldi, Begley, Zok, Yang, Ritchie, Marshall and Cox.</p>
-
-<details>
-<summary><strong>See the damage simulations</strong></summary>
-
-<figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_Woven_Pro.png" alt="Discrete-element simulation of damage in a textile composite" style="display:block; margin:auto; max-width:100%; max-height:39vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Discrete element modelling · Pro et al.</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_Woven_Yang.png" alt="Measured textile geometry and augmented finite element simulation fields" style="display:block; margin:auto; max-width:100%; max-height:49vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Augmented finite element method · Yang et al.</figcaption></figure>
-
-</details>
-
-[Cox et al., 2013 · Virtual testing pipeline](https://researchportal.northumbria.ac.uk/en/publications/a-pipeline-approach-to-developing-virtual-tests-for-composite-mat/) · [Blacklock et al., 2016 · Virtual specimens](https://researchportal.northumbria.ac.uk/en/publications/virtual-specimens-for-analyzing-strain-distributions-in-textile-c/)
 ********
 
 {{4}}
 ********
 
-**Composite column · Nonlinear crushing**
+**PhD – Developing new modelling capabilities**
+
+Damage modelling and advanced FE methods.
+
+<details open>
+<summary><strong>Woven composites · Virtual testing</strong></summary>
+
+Turn measured fibre-bundle geometry into a virtual specimen to investigate local strains and damage.
+
+<figure style="margin:0; display:inline-block; width:100%; vertical-align:middle; text-align:center;"><img src="images/Week12_Woven_Geometry.png" alt="Experimental micro-computed tomography, one-dimensional fibre bundle representation, and 3D woven specimen mesh" style="display:block; margin:auto; max-width:100%; max-height:40vh; width:auto; height:auto; object-fit:contain;"></figure>
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_Woven_Pro.png" alt="Discrete-element simulation of damage in a textile composite" style="display:block; margin:auto; max-width:100%; max-height:39vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Discrete element modelling · Pro et al.</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:middle; text-align:center;"><img src="images/Week12_Woven_Yang.png" alt="Measured textile geometry and augmented finite element simulation fields" style="display:block; margin:auto; max-width:100%; max-height:49vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.82em;">Augmented finite element method · Yang et al.</figcaption></figure>
+
+[Cox et al., 2013 · Virtual testing pipeline](https://researchportal.northumbria.ac.uk/en/publications/a-pipeline-approach-to-developing-virtual-tests-for-composite-mat/) · [Blacklock et al., 2016 · Virtual specimens](https://researchportal.northumbria.ac.uk/en/publications/virtual-specimens-for-analyzing-strain-distributions-in-textile-c/)
+
+</details>
+
+<details>
+<summary><strong>Composite column · Compare nonlinear crushing with a physical test</strong></summary>
 
 Layered shells capture the folding walls. Large changes in shape, contact and material damage affect the response. Compare the simulation with the compression test.
 
@@ -413,17 +508,6 @@ Layered shells capture the folding walls. Large changes in shape, contact and ma
 
 <p style="text-align:center; font-size:.8em; margin:.3em 0 .6em;">Original experimental video courtesy of CRC-ACS.</p>
 
-[Related composite tube modelling study](https://journals.sagepub.com/doi/full/10.1177/07316844231209103)
+</details>
+
 ********
-
-## Examination preparation
-
-The vessel needed the right loads and symmetry to reproduce the expected membrane behaviour. The bracket needed separate verification for displacement and stress. In both cases, the required output determined what the model had to resolve.
-
-| Section | How to practise |
-| --- | --- |
-| 1 · Concepts | Explain what each formulation can represent. Use quizzes and retrieval checks to identify gaps. |
-| 2 · How would you model this structure? | Plan and justify a model. Sketch the load path and explain the elements, loads, restraints and mesh you would use. Practise with the **Formula Student car, Boeing 737 and accelerator pedal**. |
-| 3 · Build and analyse a model | Build and run a model in ABAQUS, check the results and explain what they show. Practise with the **pressure vessel and plane stress bracket**. |
-
-Use the **approved specimen paper and current exam instructions on the module eLP** for the format and arrangements. Revisit your previous lectorials and the @[course(ABAQUS tutorial library)](../abaqus/README.md).
