@@ -140,63 +140,94 @@ Explain how you would set up a finite element model to efficiently analyse this 
 
 Finite element models are commonly used to optimise geometric features within a structure. Explain the process you would use to efficiently optimise the thickness of the foot pedal based on the element you have chosen.
 
-## Section 3 practice: Closed-ended pressure vessel
+## Pressure vessel · Engineering problem
 
-![Closed cylindrical pressure vessel, 500 mm internal diameter, 1000 mm long, 4 mm wall and 2 MPa internal pressure](images/Week12_VesselProblem.svg)<!-- style="display:block; margin:auto; max-height:47vh; width:auto;" -->
+![Closed cylindrical vessel with a 500 mm bore, 1000 mm wall length, 4 mm initial thickness and 2 MPa internal pressure](images/Week12_VesselProblem.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:46vh; width:auto; object-fit:contain;" -->
 
-Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa. The required factor of safety is 2.
+**Objective.** Minimise the cylindrical wall thickness whilst maintaining a factor of safety of at least **2** against yielding.
 
-Which direction has the greater membrane stress? What is different about the load path when the vessel is closed-ended?
+Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa.
 
+## Pressure vessel · Model idealisation
+
+![The closed vessel becomes an open cylinder, then a 252 mm radius shell midsurface, then a 90-degree sector over the 500 mm half-length](images/Week12_VesselIdealisation.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+
+Assign the **4 mm** thickness to the shell section. How does the thrust from the removed cap reach the wall?
+
+## Pressure vessel · Loads and boundary conditions
+
+{{0-1}}
+********
+![Unannotated one-eighth shell sector for marking up the three symmetry edges and the loads](images/Week12_VesselSector.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+
+**OneNote discussion.** Mark the symmetry edges, wall pressure and load transferred by the end cap.
+********
 
 {{1}}
 ********
-![Unannotated quarter-cylinder sector for marking symmetry planes and applied loads](images/Week12_VesselSector.svg)<!-- style="display:block; margin:auto; max-height:52vh; width:auto;" -->
+![Global axes and the XSYMM, YSYMM and ZSYMM edges, with radial pressure and an axial edge traction representing one quarter of the cap thrust](images/Week12_VesselLoads.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:47vh; width:auto; object-fit:contain;" -->
 
-Locate the three symmetry planes. What surface should we use for the shell geometry?
+On each symmetry edge, restrain normal translation and the two rotations about axes in the plane. Radial expansion and axial extension at the loaded rim are free.
+
+**Live Abaqus build.** Build the 4 mm S4R sector before advancing to the prepared results.
 ********
 
-{{2}}
-********
-Use a **90° sector over half the length**, a one-eighth model. Build the shell on the **252 mm midsurface radius** and assign the wall thickness to its section. The open rim stands in for the end-cap connection.
+## Pressure vessel · Results and verification
 
-Identify the wall pressure, the load that replaces the cap, and which motions should remain free.
+{{0-1}}
 ********
+**Refined 4 mm reference · $24\times24$ S4R mesh**
 
-{{3}}
-********
-- Apply pressure to the inner side of the shell. It acts radially outward.
-- Apply axial edge traction at the loaded rim. The end force on the model is $p\pi r_i^2/4$ because it includes one quarter of one cap.
-- On each symmetry edge restrain the translation normal to the plane and the two rotations about axes in the plane. The wall can expand radially and the loaded rim can extend axially.
-********
-
-## Pressure vessel: Results and thickness
-
-{{0-2}}
-********
-Watch the S4R model being built and run in ABAQUS. Identify the hoop and longitudinal directions from the material axes, then compare SPOS and SNEG at the same point.
+![Native Abaqus view of the refined one-eighth shell mesh](images/Week12_Vessel_Abaqus_Mesh.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
 ********
 
 {{1-2}}
 ********
+**Deformed shape · displacements magnified 500×**
+
+![Abaqus overlay of the magnified deformed shell outline in green and the undeformed outline in black](images/Week12_Vessel_Abaqus_Deformed.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:47vh; width:auto; object-fit:contain;" -->
+
+Green shows the deformed shape. Radial expansion **0.134 mm** · full-length extension **0.123 mm**.
+********
+
+{{2-3}}
+********
+**Hoop stress · local $S_{11}$ (MPa)**
+
+![Abaqus S11 hoop stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Hoop.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+********
+
+{{3-4}}
+********
+**Longitudinal stress · local $S_{22}$ (MPa)**
+
+![Abaqus S22 longitudinal stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Longitudinal.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+********
+
+{{4-5}}
+********
+**Von Mises stress (MPa)**
+
+![Abaqus von Mises stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Mises.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+********
+
+{{5}}
+********
 <!-- data-type="none" data-sortable="false" -->
-| Result | Week 11 thin-wall estimate | Refined Abaqus model |
+| Stress (MPa) | Week 11 thin-wall estimate | Refined Abaqus |
 | --- | ---: | ---: |
-| Hoop stress (MPa) | 125.00 | 124.93 |
-| Longitudinal stress (MPa) | 62.50 | 62.02 |
-| Peak von Mises stress (MPa) | 108.25 | 108.20 |
-| Radial expansion (mm) | — | 0.134 |
-| Full-length extension (mm) | — | 0.123 |
+| Hoop | 125.00 | 124.93 |
+| Longitudinal | 62.50 | 62.02 |
+| Peak von Mises | 108.25 | 108.20 |
 
-SPOS and SNEG stresses agree to the precision shown. The **12 × 16** verification mesh gives hoop stress within **0.16%** of the **24 × 24** mesh with matched loads. The live job uses the nominal pressure and smooth-edge approximation, so its raw results differ slightly. Even a uniform stress field needs a mesh that represents the curvature.
+The results agree within **1%**. Hoop stress is about twice the longitudinal stress, and the nearly uniform contours are consistent with membrane behaviour.
 ********
 
-{{2}}
-********
-The allowable von Mises stress is $250/2=125$ MPa. Compare **4.0 mm**, **3.5 mm** and **3.0 mm** walls. Which do you expect to meet the requirement, and what would you check before choosing one?
-********
+## Pressure vessel · Design optimisation
 
-{{3}}
+The allowable von Mises stress is **125 MPa**. Of the **4.0 mm**, **3.5 mm** and **3.0 mm** walls, which would you take forward?
+
+{{1}}
 ********
 <!-- data-type="none" data-sortable="false" -->
 | Wall thickness | Peak von Mises (MPa) | Factor of safety | Wall mass change |
@@ -205,7 +236,9 @@ The allowable von Mises stress is $250/2=125$ MPa. Compare **4.0 mm**, **3.5 mm*
 | 3.5 mm | 123.78 | 2.020 | −12.5% |
 | 3.0 mm | 144.55 | 1.729 | −25.0% |
 
-**3.5 mm** is the lightest tested wall that passes this membrane check. Its margin to the allowable stress is about **1.2 MPa**. These values hold the midsurface fixed. Holding the bore fixed gave the same pass/fail outcomes in the verified comparison.
+**Efficient comparison.** With the midsurface fixed, reuse the mesh and edit the shell section thickness. Update the equivalent loads for the changed bore.
+
+**Decision.** **3.5 mm** is the lightest tested wall that passes. It saves **12.5%** of the wall mass, with only **1.2 MPa** to spare. Take it forward as a candidate. Check minimum as-built thickness and local stresses at the cap junction before recommending it for service.
 ********
 
 ## Section 3 practice: Plane stress bracket
