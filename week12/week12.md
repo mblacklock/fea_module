@@ -1,7 +1,7 @@
 <!--
 author: Matthew Blacklock
 email: matthew.blacklock@northumbria.ac.uk
-version: 0.0.1
+version: 1.0.0
 language: en
 mode: Presentation
 import: https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md
@@ -17,7 +17,7 @@ comment: KB5034 optional Week 12 online session on modelling decisions and engin
 <div class="week12-post-class">
 @end
 
-@Week12Solutions: @SolutionsVisible
+@Week12Solutions: @SolutionsHidden
 
 
 -->
