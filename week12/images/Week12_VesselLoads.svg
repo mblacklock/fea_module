@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="985" height="550" viewBox="0 0 985 550" role="img" aria-labelledby="title desc">
   <title id="title">Pressure and symmetry on the one-eighth shell sector</title>
-  <desc id="desc">XSYMM on the x=0 axial edge, YSYMM on the y=0 axial edge, and ZSYMM at mid-length. Pressure is radial and outward from the inner face. The open rim carries positive z edge traction equivalent to one quarter of the pressure force on one cap.</desc>
+  <desc id="desc">XSYMM on the x=0 axial edge, YSYMM on the y=0 axial edge, and ZSYMM at mid-length. Blue pressure arrows point from the bore radially outward through the curved wall, marked with a dashed arc. The open rim carries positive z edge traction equivalent to one quarter of the pressure force on one cap.</desc>
   <rect width="985" height="550" fill="#fff"/>
   <defs>
     <marker id="pressure" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -24,10 +24,13 @@
     <path d="M35 239H166"/>
     <path d="M230 459H296L332 419"/>
   </g>
+  <!-- The dashed arc follows the wall at one axial station. Each arrow crosses it along a radius from the bore side. -->
+  <path d="M464.2 132.1 C388.1 199.6 346.4 305.3 359.7 417.2"
+        fill="none" stroke="#548ca3" stroke-width="2" stroke-dasharray="6 6"/>
   <g fill="none" stroke="#0069a8" stroke-width="4" marker-end="url(#pressure)">
-    <path d="M368.4 222.9L323.1 183.8"/>
-    <path d="M420.9 294.4L363.8 284.2"/>
-    <path d="M483.2 367.7L420.7 387.4"/>
+    <path d="M439.9 211.7L397.9 153.2"/>
+    <path d="M408.6 273.3L348.1 251.3"/>
+    <path d="M393.0 340.7L323.2 358.4"/>
   </g>
   <g fill="none" stroke="#a14813" stroke-width="4" marker-end="url(#end-load)">
     <path d="M626.16 230.07l105 38"/>

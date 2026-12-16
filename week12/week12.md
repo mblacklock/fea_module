@@ -140,10 +140,8 @@ Explain how you would set up a finite element model to efficiently analyse this 
 
 Finite element models are commonly used to optimise geometric features within a structure. Explain the process you would use to efficiently optimise the thickness of the foot pedal based on the element you have chosen.
 
-## Pressure vessel
+## Section 3 Practice: Pressure vessel
 
-{{0-1}}
-********
 **Engineering problem**
 
 ![Closed cylindrical vessel with a 500 mm bore, 1000 mm wall length, 4 mm initial thickness and 2 MPa internal pressure](images/Week12_VesselProblem.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:42vh; width:auto; object-fit:contain;" -->
@@ -151,9 +149,8 @@ Finite element models are commonly used to optimise geometric features within a 
 **Objective.** Minimise the cylindrical wall thickness whilst maintaining a factor of safety of at least **2** against yielding.
 
 Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa.
-********
 
-{{1-2}}
+{{1}}
 ********
 **Model idealisation**
 
@@ -162,31 +159,25 @@ Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa.
 Assign the **4 mm** thickness to the shell section. How does the thrust from the removed cap reach the wall?
 ********
 
-{{2-3}}
+{{2}}
 ********
 **Loads and boundary conditions**
-
-![Unannotated one-eighth shell sector for marking up the three symmetry edges and the loads](images/Week12_VesselSector.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:49vh; width:auto; object-fit:contain;" -->
-
-**OneNote discussion.** Mark the symmetry edges, wall pressure and load transferred by the end cap.
-********
-
-{{3-4}}
-********
-**Annotated solution**
 
 ![Global axes and the XSYMM, YSYMM and ZSYMM edges, with radial pressure and an axial edge traction representing one quarter of the cap thrust](images/Week12_VesselLoads.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:37vh; width:auto; object-fit:contain;" -->
 
 On each symmetry edge, restrain normal translation and the two rotations about axes in the plane. Radial expansion and axial extension at the loaded rim are free.
 
-**Quarter-cap thrust.** $F_z=p\pi r_i^2/4=(2.0\,\mathrm{N/mm^2})\pi(250\,\mathrm{mm})^2/4\approx\mathbf{98.2\,\mathrm{kN}}$.
+The internal pressure acting on the end cap generates an axial force. This force is transferred into the cylindrical wall through the cap-to-wall connection. By replacing the end cap with an equivalent distributed edge load, we preserve the axial load path without explicitly modelling the cap.
 
-**Rim traction.** $q_z=F_z/(\pi R_m/2)=98{,}175\,\mathrm{N}/[\pi(252\,\mathrm{mm})/2]\approx\mathbf{248.0\,\mathrm{N/mm}}$ in $+z$, using the smooth midsurface rim.
+**Equivalent axial force on the quarter model.** $F_z=p\pi r_i^2/4=(2.0\,\mathrm{N/mm^2})\pi(250\,\mathrm{mm})^2/4\approx\mathbf{98.2\,\mathrm{kN}}$.
 
-**Live Abaqus build.** Build the 4 mm S4R sector before advancing to the prepared results.
+**Equivalent distributed edge load.** $q_z=F_z/(\pi R_m/2)=98{,}175\,\mathrm{N}/[\pi(252\,\mathrm{mm})/2]\approx\mathbf{248.0\,\mathrm{N/mm}}$ in $+z$, using the smooth midsurface rim.
+
+Apply an internal pressure of 2 MPa to the shell face and a distributed edge load of 248 N/mm in the positive \(z\) direction to the end rim.
+
 ********
 
-{{4-5}}
+{{4}}
 ********
 **Mesh and deformed shape · refined 4 mm Abaqus reference**
 
@@ -195,37 +186,38 @@ On each symmetry edge, restrain normal translation and the two rotations about a
 Radial expansion **0.134 mm** · full-length extension **0.123 mm**.
 ********
 
-{{5-6}}
+{{5}}
 ********
-**Hoop stress · local $S_{11}$ follows the circumference (MPa)**
+<div style="display:flex; justify-content:center; align-items:flex-start; gap:1%;">
 
-![Abaqus S11 hoop stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Hoop.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+  <figure style="width:33%; margin:0; text-align:center;">
+    <img src="images/Week12_Vessel_Abaqus_Hoop.png" style="width:100%; height:250px; object-fit:contain;">
+    <figcaption>Hoop stress, S11 (MPa)</figcaption>
+  </figure>
+
+  <figure style="width:33%; margin:0; text-align:center;">
+    <img src="images/Week12_Vessel_Abaqus_Longitudinal.png" style="width:100%; height:250px; object-fit:contain;">
+    <figcaption>Longitudinal stress, S22 (MPa)</figcaption>
+  </figure>
+
+  <figure style="width:33%; margin:0; text-align:center;">
+    <img src="images/Week12_Vessel_Abaqus_Mises.png" style="width:100%; height:250px; object-fit:contain;">
+    <figcaption>von Mises stress (MPa)</figcaption>
+  </figure>
+
+</div>
 ********
 
-{{6-7}}
-********
-**Longitudinal stress · local $S_{22}$ runs parallel to the vessel axis (MPa)**
-
-![Abaqus S22 longitudinal stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Longitudinal.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
-********
-
-{{7-8}}
-********
-**Von Mises stress (MPa)**
-
-![Abaqus von Mises stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Mises.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
-********
-
-{{8-9}}
+{{6}}
 ********
 **Stress verification**
 
 <!-- data-type="none" data-sortable="false" -->
 | Stress (MPa) | Week 11 thin-wall estimate | Refined Abaqus |
 | --- | ---: | ---: |
-| Hoop | 125.00 | 124.93 |
-| Longitudinal | 62.50 | 62.02 |
-| Peak von Mises | 108.25 | 108.20 |
+| Hoop | $\sigma_\theta = \frac{pr}{t} = \frac{pD}{2t} = $ 125.00 | 124.93 |
+| Longitudinal | $\sigma_z = \frac{pr}{2t} = \frac{pD}{4t} = $ 62.50 | 62.02 |
+| Peak von Mises | $\sigma_{\mathrm{VM}} = \sqrt{\sigma_\theta^2 + \sigma_z^2 - \sigma_\theta\sigma_z} = \frac{\sqrt{3}\,pr}{2t} = $ 108.25 | 108.20 |
 
 The Abaqus stresses agree with thin-wall theory within **1%**. Hoop stress is about twice the longitudinal stress.
 
@@ -234,14 +226,17 @@ The **SPOS** and **SNEG** stresses agree to the precision shown. The similar str
 With matched loads, the $12\times16$ mesh gives a hoop stress **0.16%** below the $24\times24$ result.
 ********
 
-{{9-10}}
+{{7}}
 ********
 **Thickness optimisation**
 
-The allowable von Mises stress is **125 MPa**. Of the **4.0 mm**, **3.5 mm** and **3.0 mm** walls, which would you take forward?
+The initial analysis shows that the 4 mm wall satisfies the required factor of safety of 2. Can we reduce the wall thickness to save mass?
+- How would you investigate this efficiently using the existing shell model?
+- What effect would reducing the thickness have on the stresses?
+- Investigate wall thicknesses of 3.5 mm and 3.0 mm against the allowable von Mises stress of 125 MPa.
 ********
 
-{{10}}
+{{8}}
 ********
 **Thickness comparison**
 
@@ -255,6 +250,11 @@ The allowable von Mises stress is **125 MPa**. Of the **4.0 mm**, **3.5 mm** and
 **Efficient comparison.** With the midsurface fixed, reuse the mesh and edit the shell section thickness. Update the equivalent loads for the changed bore.
 
 **Decision.** **3.5 mm** is the lightest tested wall that passes. It saves **12.5%** of the wall mass, with only **1.2 MPa** to spare. Take it forward as a candidate. Check minimum as-built thickness and local stresses at the cap junction before recommending it for service.
+********
+
+{{9}}
+********
+Having completed the finite element analysis, was FEA necessary for this problem? Under what circumstances would it become necessary?
 ********
 
 ## Section 3 practice: Plane stress bracket
