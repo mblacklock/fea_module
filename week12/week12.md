@@ -216,35 +216,65 @@ Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa. The allowable v
 
 Sketch the deflected shape. Which regions need the most detail for stress? Where might the idealised boundary conditions affect the result?
 
-{{1}}
-********
-The arms bend in their plane. The **radiused internal corner** creates a physical stress concentration. The termination of the fixed edge can produce a local peak driven by the support idealisation. Check these regions separately.
-********
-
-## Bracket: Mesh convergence and recommendation
+## Bracket: Engineering investigation
 
 {{0-1}}
 ********
-First look at downward displacement at the loaded-edge midpoint $(150,15)$ mm.
-![Separate displacement-convergence plot for the bracket](images/Week12_Bracket_Displacement_Convergence.png)<!-- style="display:block; margin:auto; max-height:50vh; width:auto;" -->
+**1. How would you determine critical regions of interest?**
 
-A, B and C give **0.516**, **0.476** and **0.467 mm**. Would you accept the fine uniform mesh for deflection? Would you accept it for the yield check?
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_CoarseMesh.png" alt="Abaqus coarse bracket mesh" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Coarse mesh · CPS4R</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_CoarseStress.png" alt="Abaqus coarse von Mises stress contour on the undeformed bracket" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Coarse von Mises stress (MPa)</figcaption></figure>
+
+Where does the coarse result suggest you should look more closely?
 ********
 
 {{1-2}}
 ********
-![Separate corner-stress convergence plot including the 125 MPa limit line](images/Week12_Bracket_Corner_Stress_Convergence.png)<!-- style="display:block; margin:auto; max-height:50vh; width:auto;" -->
+**2. How would you partition the structure?**
 
-A, B and C give **70.14**, **88.35** and **104.71 MPa** in the corner region. The local verification meshes approach **140 MPa**. The displacement had largely settled while the sampled corner stress was still low.
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_RefinedMesh.png" alt="Abaqus mesh graded towards the bracket fillet" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Locally refined mesh · CPS4R</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_FilletMesh.png" alt="Magnified Abaqus mesh at the internal fillet" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Refined mesh at the fillet</figcaption></figure>
+
+Use the partitions to concentrate smaller elements around the fillet. CPS4R uses one integration point per element. What could change if you used four-point CPS4 on the same mesh?
 ********
 
 {{2-3}}
 ********
-![Five comparable bracket meshes. C is fine uniform, and D and E share a locally refined mesh.](images/Week12_Bracket_Meshes_A_to_E.png)<!-- style="display:block; margin:auto; max-height:42vh; width:auto;" -->
+**3. Which outputs would you analyse?**
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_RefinedStress.png" alt="Abaqus refined von Mises stress contour on the undeformed bracket" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Refined von Mises stress (MPa)</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_VerticalDisplacement.png" alt="Abaqus refined vertical displacement contour, U2" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Refined vertical displacement (mm)</figcaption></figure>
+
+Check von Mises stress at the fillet and near the fixed edge. Read vertical displacement at the midpoint of the loaded edge.
+
+<details>
+<summary><strong>Enlarged views of the fillet, fixed edge and loaded end</strong></summary>
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_FilletStress.png" alt="Abaqus close-up of von Mises stress at the internal fillet" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Fillet · von Mises stress (MPa)</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_SupportStress.png" alt="Abaqus close-up of von Mises stress near the fixed edge" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Fixed edge · von Mises stress (MPa)</figcaption></figure>
+
+<figure style="margin:0; display:inline-block; width:100%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_LoadedEndDisplacement.png" alt="Abaqus close-up of vertical displacement at the loaded end" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Loaded end · vertical displacement (mm)</figcaption></figure>
+
+</details>
 ********
 
-{{3-4}}
+{{3}}
 ********
+**4. Does the structure meet the design requirements? What are your recommendations?**
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_CoarseStress.png" alt="Abaqus coarse von Mises stress contour on the undeformed bracket" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Coarse von Mises stress (MPa)</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_RefinedStress.png" alt="Abaqus refined von Mises stress contour on the undeformed bracket" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Refined von Mises stress (MPa)</figcaption></figure>
+
+**Peak stress at the fillet:** coarse **70.14 MPa**, locally refined **131.71 MPa**, allowable **125 MPa**.
+
+The locally refined result exceeds the allowable stress for the specified factor of safety. Consider a larger fillet radius, wider arms or a thicker plate. Check the fillet, support and deflection again after a design change.
+
+<details>
+<summary><strong>Supplementary: Convergence and the five-model comparison</strong></summary>
+
+<figure style="margin:0; display:inline-block; width:100%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_DisplacementConvergence.png" alt="Abaqus XY plot comparing midpoint displacement for the meshes" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Downward displacement at the loaded-edge midpoint $(150,15)$ mm</figcaption></figure>
+
+A, B and C give **0.516**, **0.476** and **0.467 mm**. The displacement had largely settled by C. The green points are separate local mesh checks. They use different distributions of elements near the fillet and along the arms.
+
+<figure style="margin:0; display:inline-block; width:100%; vertical-align:top; text-align:center;"><img src="images/Week12_Bracket_Abaqus_StressConvergence.png" alt="Abaqus XY plot comparing corner stresses against the 125 MPa allowable value" style="display:block; margin:auto; max-width:100%; max-height:52vh; width:auto; height:auto; object-fit:contain;"><figcaption style="font-size:.85em;">Corner stress convergence</figcaption></figure>
+
+A, B and C give **70.14**, **88.35** and **104.71 MPa** in the corner region. The finer local checks approach **140 MPa**. Mesh adequacy depends on which result you need.
+
 <!-- data-type="none" data-sortable="false" -->
 | Model | Elements | Downward midpoint deflection (mm) | Corner von Mises (MPa) | Global factor of safety |
 | --- | ---: | ---: | ---: | ---: |
@@ -255,17 +285,10 @@ A, B and C give **70.14**, **88.35** and **104.71 MPa** in the corner region. Th
 | E · Same mesh, CPS4 | 480 | 0.451 | 136.83 | 1.83 |
 
 D uses **42% fewer elements** than C and changes the displacement by **less than 1%**. Their stress-based decisions differ. On the shared D/E mesh, CPS4 gives the closer corner stress and the less accurate deflection.
-********
 
-{{4}}
-********
-![Bracket stress contours on a common scale using the maximum saved integration-point stress per element](images/Week12_Bracket_Mises_Contours_A_to_E.png)<!-- style="display:block; margin:auto; max-height:45vh; width:auto;" -->
+The reported corner stresses are maximum saved integration-point values in the same corner region. Model A’s global peak is **71.72 MPa** and occurs in the vertical arm. The clamp stress also changes with local refinement. Check the physical support before relying on its local peak.
 
-The resolved corner stress exceeds **125 MPa**, so this bracket fails the specified factor-of-safety requirement. Clamp stresses also changed with local refinement. Assess the physical support before relying on its local peak.
-
-Which revision would you test first: a larger internal radius, wider arms or a thicker plate?
-
-[Compare the displacement contours on a common scale](images/Week12_Bracket_U2_Contours_A_to_E.png)
+</details>
 ********
 
 ## Where next?

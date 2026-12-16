@@ -11,12 +11,12 @@ Version 0.0.1 is a draft for review and rehearsal. This is an optional online Te
 | Accelerator pedal | 25 min | Show the specimen assembly and question on page 5. Collect a foot pedal justification, then sketch loads and compare modelling options. |
 | Break | 10 min | Prepare ABAQUS and the sector sketch. |
 | Pressure vessel | 30 min | Build the reduced S4R model live, then compare it with the hand estimate and prepared thickness results. |
-| Plane stress bracket | 25 min | Use prepared models and reveal displacement before stress. |
+| Plane stress bracket | 25 min | Use the existing Abaqus views to move from the coarse result to a refined mesh and a design decision. |
 | Where next? | 15 min | Show how the module’s methods extend to optimisation, composites and nonlinear modelling. Use the four examples as a short showcase. |
 | Conclusion and examination guidance | 10 min | Return to the workflow and direct students to the approved examination information. |
 | Total | 140 min | The 150-minute allocation leaves 10 minutes for overruns or questions. |
 
-If time is short, show just one or two examples on the Where next? page. The rib hardware and textile damage figures are available in optional dropdowns. Use the prepared pressure vessel ODB if the live build overruns. Preserve the C–D bracket comparison, since it links a mesh decision to an engineering outcome.
+If time is short, show just one or two examples on the Where next? page. The rib hardware and textile damage figures are available in optional dropdowns. Use the prepared pressure vessel ODB if the live build overruns. Keep the coarse-versus-refined bracket decision. The convergence detail is optional.
 
 ## Synthesis and research prompts
 
@@ -40,7 +40,7 @@ Source: `Sessions/KB5034_Week_12_3D Modelling & Exam Preparation.pptx`.
 | 7–8 | Tomography-to-mesh workflow, discrete-element model and augmented FE results | Page 10 reveals the workflow, including the virtual specimen geometry, and the Pro et al. and Yang et al. figures. The two institutional logos on slide 7 are omitted. The workflow EMF was rasterised for browser use. |
 | 9 | Layered shell crushing model and experiment | Page 10 includes the two original stills as video posters. The deck contains stills. The matching simulation AVI and CRC-ACS test WMV were found beside it in `Sessions/` and converted locally to MP4 for browser playback. |
 | 11–13, 24 | Element illustrations and I-beam comparison | Page 2 starts with the existing element map. Click 1 opens the shell retrieval question. The completed comparison appears in a collapsed dropdown when `@Week12Solutions` is set to `@SolutionsVisible`. Page 4 shows rendered connectivity from the actual Week 11 B33, S4R and C3D8I meshes side by side. The legacy case-setting diagram and equations are omitted. |
-| 14–19 | Legacy bracket problem and solver results | Pages 8–9 retain the agreed verified Week 12 bracket case and its meshes, plots and contours. |
+| 14–19 | Legacy bracket problem and solver results | Pages 8–9 use the original sequence of engineering questions with Abaqus exports from the verified Week 12 bracket models. |
 | 20 | Boeing 737 airframe and component models | Page 4 includes the ASIDI image as an optional comparison. |
 | 21 | Formula Student meshed vehicle | Page 4 includes the original GRM Consulting UK image. The generic car photograph is no longer used on a page. |
 | 22–23 | Rib hardware, optimised leading-edge ribs, wing-box assembly, global model and refined local designs | Page 10 shows the global and local case-study figures, with the hardware photograph and optimised ribs in a dropdown. Screenshots are cropped around the engineering figures. The deck does not identify the hardware photograph as a pre-optimisation baseline. The general wing-box component illustration remains in the local extracts. The separate A400M example from the same slide is omitted. |
@@ -76,15 +76,16 @@ The supplied specimen question and labelled assembly are on page 5. The question
 
 For OneNote, insert `images/Week12_AcceleratorPedal_Assembly.png` for the load and constraint sketch, and `images/Week12_AcceleratorPedal_FootPedal.png` for the mesh sketch. Mark the applied force, the single free rotation at the base bolt, the translation restraints at the hydraulic pivot, and load transfer into the fixed base. On the enlarged pedal, distinguish the stress concentrations around holes and changes in profile from local effects at idealised loads and restraints.
 
-## Bracket results sequence
+## Bracket engineering investigation
 
-The final model uses **500 N** and the finite 10 mm internal fillet. The 1500 N original proposal produced stresses beyond yield in preliminary verification, so the final study makes the safety-factor comparison in the elastic range. See `output/week12-plane-stress-bracket/LECTURER-REFERENCE.md`, `solver_results.csv` and `models/Week12_PlaneStressBracket.cae` in that folder. Open C, D and E results before class. No model build is needed here.
+Use the verified **500 N**, **10 mm fillet** case. The teaching views are native Abaqus/Viewer exports from the solved `A_Coarse.odb` and `D_Local.odb`. Keep those two ODBs open for the live session. The images use undeformed geometry, a common **0–150 MPa** stress scale with nodal averaging disabled, and a common **−0.55 to +0.05 mm** scale for the vertical displacement views.
 
-1. Ask students to predict the deformed shape and high stress regions. Contrast the smooth internal fillet with the idealised clamp.
-2. Show only the displacement plot and ask what students would trust from the uniform mesh. Then reveal the corner curve and the allowable line.
-3. Compare C and D. Displacement differs by 0.77% using C as denominator, D has 42% fewer elements, and C suggests a pass while D finds a fail. Neither result should be described as a universal mesh rule.
-4. Compare D and E. They share connectivity and coordinates. E's peak is closer to the working reference, but its displacement is further from the refined CPS4R reference. Sampling and displacement accuracy are different issues. No runtime ranking is justified by these small jobs.
-5. The reference checks give about 140 MPa at the corner, above the allowable 125 MPa. The clamp probe increased the nearby sampled peak from about 95 to 111 MPa. It illustrates sensitivity, without establishing a converged support peak. Ask what each proposed design change would affect.
+1. Identify candidate regions in the coarse output. The fillet is a physical stress concentration. The fixed-edge transition is a separate place to check because its peak depends on how the support is represented.
+2. Show how the existing partitions allow local seeding at the fillet. Both A and D use CPS4R. Use the same-mesh D–E comparison in the supplement to discuss one versus four integration points.
+3. Compare the refined stress and vertical displacement contours. Open the enlarged fillet, fixed edge and loaded-end views as needed. Read the design stress from the saved integration-point values and the displacement at the loaded-edge midpoint.
+4. Compare the **70.14 MPa** coarse fillet result and **131.71 MPa** locally refined fillet result against **125 MPa**. The refined model fails the specified factor of safety. Ask which design change they would test and what else they would check.
+
+The supplement retains both convergence plots, the A–E results and the quantitative comparison. The graphs were plotted in Abaqus/Viewer from the verified ODB-derived CSV. See `output/week12-plane-stress-bracket/LECTURER-REFERENCE.md` and `solver_results.csv` for the full verification record.
 
 ## Rehearsal and confidentiality
 
@@ -97,7 +98,7 @@ The final model uses **500 N** and the finite 10 mm internal fillet. The 1500 N 
 
 - `Week12_ModellingWorkflow.svg` shows the iterative workflow. `Week12_ElementMap.svg` is a local copy of the Week 11 element map.
 - `Week12_IBeam_FE_Meshes.png` shows the actual Week 11 input-deck meshes at a common viewing angle. The beam model is unperforated. The shell and solid models resolve the web holes.
-- `Week12_VesselProblem.svg` and `Week12_VesselSector.svg` are the verified vessel study diagrams. `Week12_BracketProblem.svg` and the five `Week12_Bracket_*.png` exhibits come from the verified bracket study. The OneNote blank bracket is in the local bracket output folder if needed.
+- `Week12_VesselProblem.svg` and `Week12_VesselSector.svg` are the verified vessel study diagrams. `Week12_BracketProblem.svg` documents the verified bracket geometry. The `Week12_Bracket_Abaqus_*.png` files are native Viewer exports. The OneNote blank bracket is in the local bracket output folder if needed.
 - Version 0.0.1 is directly previewable at `week12/week12.md`. Outbound course links reuse the shared navigation macro. Previous weeks and production navigation have not been edited.
 
 
