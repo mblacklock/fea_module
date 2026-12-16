@@ -6,8 +6,9 @@
       const source = new URL(link.getAttribute('href'), location.href);
       if (!/\.md$/i.test(source.pathname)) continue;
       const reader = new URL(location.href);
+      reader.hash = source.hash;
+      source.hash = '';
       reader.search = '?' + source.href;
-      reader.hash = '';
       link.href = reader.href;
     }
   };
