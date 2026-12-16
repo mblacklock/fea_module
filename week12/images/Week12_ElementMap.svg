@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" role="img" aria-labelledby="title description">
+  <title id="title">Line, surface and volume idealisations</title>
+  <desc id="description">Truss and beam are line elements. Plane stress and shell are surface elements. A solid is a volume element. The truss-to-beam arrow shows their shared axial behaviour. The other arrows show the in-plane behaviour a shell shares with plane stress and the bending behaviour it shares with a beam.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#008984"/>
+    </marker>
+    <style>
+      text {fill:#274451;font:19px system-ui,sans-serif}
+      .row {font-weight:600}
+      .label {text-anchor:middle}
+      .shape {fill:#dcecf0;stroke:#274451;stroke-width:2.2;stroke-linejoin:round}
+      .side {fill:#c4dce3}
+      .edge {fill:none;stroke:#274451;stroke-width:3}
+      .hidden-edge {fill:none;stroke:#78919d;stroke-width:1.5;stroke-dasharray:5 4}
+      .node {fill:#274451}
+      .divider {stroke:#d0dde2}
+      .link {fill:none;stroke:#008984;stroke-width:2.2;marker-end:url(#arrow)}
+      .link-label {fill:#007d79;font-size:17px}
+    </style>
+  </defs>
+
+  <path class="divider" d="M18 137H942M18 271H942"/>
+  <text class="row" x="28" y="76">Volume</text>
+  <text class="row" x="28" y="215">Surface</text>
+  <text class="row" x="28" y="350">Line</text>
+
+  <g aria-label="Solid element">
+    <path class="shape" d="M235 45L298 22L351 43L289 67Z"/>
+    <path class="shape" d="M235 45L289 67V110L235 89Z"/>
+    <path class="shape side" d="M289 67L351 43V86L289 110Z"/>
+    <path class="hidden-edge" d="M235 89L298 65L351 86M298 22V65"/>
+    <g class="node">
+      <circle cx="235" cy="45" r="4"/><circle cx="298" cy="22" r="4"/>
+      <circle cx="351" cy="43" r="4"/><circle cx="289" cy="67" r="4"/>
+      <circle cx="235" cy="89" r="4"/><circle cx="298" cy="65" r="4"/>
+      <circle cx="351" cy="86" r="4"/><circle cx="289" cy="110" r="4"/>
+    </g>
+    <text class="label" x="293" y="129">3D solid</text>
+  </g>
+
+  <g aria-label="Plane stress element">
+    <path class="shape" d="M201 213L259 170L383 195L325 239Z"/>
+    <g class="node">
+      <circle cx="201" cy="213" r="4"/><circle cx="259" cy="170" r="4"/>
+      <circle cx="383" cy="195" r="4"/><circle cx="325" cy="239" r="4"/>
+    </g>
+    <text class="label" x="292" y="259">Plane stress</text>
+  </g>
+  <g aria-label="Shell element">
+    <path class="shape" d="M653 222Q711 172 785 225L841 191Q767 138 709 188Z"/>
+    <g class="node">
+      <circle cx="653" cy="222" r="4"/><circle cx="785" cy="225" r="4"/>
+      <circle cx="841" cy="191" r="4"/><circle cx="709" cy="188" r="4"/>
+    </g>
+    <text class="label" x="747" y="259">Shell</text>
+  </g>
+  <path class="link" d="M417 210H621"/>
+  <text class="label link-label" x="519" y="195">In-plane behaviour</text>
+
+  <g aria-label="Truss element">
+    <path class="edge" d="M217 352L365 326"/>
+    <circle class="node" cx="217" cy="352" r="5"/><circle class="node" cx="365" cy="326" r="5"/>
+    <text class="label" x="292" y="390">Truss</text>
+  </g>
+  <g aria-label="Beam element">
+    <path class="hidden-edge" d="M660 340H834"/>
+    <path class="edge" d="M660 340Q747 387 834 340"/>
+    <circle class="node" cx="660" cy="340" r="5"/><circle class="node" cx="834" cy="340" r="5"/>
+    <text class="label" x="747" y="390">Beam</text>
+  </g>
+  <path class="link" d="M417 340H621"/>
+  <text class="label link-label" x="519" y="325">Axial behaviour</text>
+  <path class="link" d="M747 323V280"/>
+  <text class="link-label" x="760" y="307">Bending</text>
+</svg>

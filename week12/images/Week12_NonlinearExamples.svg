@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="215" viewBox="0 0 1080 215" role="img" aria-labelledby="title">
+  <title id="title">Geometric, material and contact nonlinearity</title>
+  <rect width="1080" height="215" fill="white"/>
+  <path d="M360 12V203M720 12V203" stroke="#d3e1e4"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2b7180"/></marker></defs>
+  <g font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#233e4c">
+    <text x="180" y="27">Large displacement</text>
+    <text x="540" y="27">Changing stiffness</text>
+    <text x="900" y="27">Surfaces meet</text>
+  </g>
+  <g fill="none" stroke="#2b7180" stroke-width="3.5" stroke-linecap="round">
+    <path d="M80 74H285" stroke-dasharray="7 6" stroke="#9ba8ae"/>
+    <path d="M80 74Q160 75 204 118Q240 158 277 173"/>
+    <path d="M80 51V99m0-46-12 12m12 0-12 12m12 0-12 12m12 0-12 12" stroke="#365562" stroke-width="2"/>
+    <path d="M278 106v47" marker-end="url(#arr)"/>
+    <path d="M444 170H648m-196 9V61" stroke="#365562" stroke-width="2"/>
+    <path d="M452 170L516 88Q552 63 618 60"/>
+    <path d="M452 170L539 58" stroke="#9ba8ae" stroke-dasharray="7 6" stroke-width="2"/>
+    <path d="M882 104v36" marker-end="url(#arr)"/>
+  </g>
+  <g fill="#dcecf0" stroke="#365562" stroke-width="2">
+    <rect x="810" y="151" width="182" height="23" rx="2"/>
+    <rect x="830" y="62" width="108" height="20" rx="2"/>
+    <rect x="830" y="131" width="108" height="20" rx="2" opacity=".38"/>
+  </g>
+</svg>

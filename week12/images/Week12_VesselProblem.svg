@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460" role="img" aria-labelledby="title desc">
+  <title id="title">Closed-ended cylindrical pressure vessel</title>
+  <desc id="desc">Longitudinal and transverse sections showing a 1000 mm cylindrical wall length, a 500 mm internal diameter, 4 mm steel wall thickness and 2 MPa internal pressure. Wall thickness is exaggerated.</desc>
+  <defs>
+    <marker id="dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L9 5L0 9Z" fill="#3f5662"/>
+    </marker>
+    <marker id="load" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2568b3"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="460" fill="white"/>
+  <g fill="#213d4a" font-family="system-ui,sans-serif" font-size="21" text-anchor="middle">
+    <text x="331" y="42">Longitudinal section</text>
+    <text x="850" y="42">Transverse section</text>
+  </g>
+  <g stroke="#294854" stroke-width="2.5">
+    <rect x="82" y="112" width="498" height="248" fill="#c8e1eb"/>
+    <rect x="95" y="125" width="472" height="222" fill="white"/>
+    <circle cx="850" cy="236" r="124" fill="#c8e1eb"/>
+    <circle cx="850" cy="236" r="111" fill="white"/>
+  </g>
+  <g fill="none" stroke="#71818a" stroke-width="1.4" stroke-dasharray="8 5">
+    <path d="M61 236H601M713 236H988M850 99V373"/>
+  </g>
+  <g fill="none" stroke="#2568b3" stroke-width="2.5" marker-end="url(#load)">
+    <path d="M169 171V130"/><path d="M276 171V130"/><path d="M386 171V130"/><path d="M493 171V130"/>
+    <path d="M169 301V342"/><path d="M276 301V342"/><path d="M386 301V342"/><path d="M493 301V342"/>
+    <path d="M137 192H101"/><path d="M137 280H101"/><path d="M525 192H561"/><path d="M525 280H561"/>
+  </g>
+  <rect x="267" y="217" width="128" height="37" rx="4" fill="white"/>
+  <text x="331" y="242" text-anchor="middle" fill="#2568b3" font-family="system-ui,sans-serif" font-size="22">p = 2 MPa</text>
+  <g fill="none" stroke="#3f5662" stroke-width="1.6">
+    <path d="M82 367V406M580 367V406"/>
+    <path d="M82 396H580" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <path d="M739 236H961" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <path d="M977 99l-32 24-17 18" marker-end="url(#dim)"/>
+  </g>
+  <g text-anchor="middle" fill="#213d4a" font-family="system-ui,sans-serif" font-size="20">
+    <rect x="265" y="379" width="132" height="29" rx="3" fill="white"/>
+    <text x="331" y="401">1000 mm</text>
+    <rect x="780" y="219" width="140" height="32" rx="3" fill="white"/>
+    <text x="850" y="242">Ø 500 mm ID</text>
+    <text x="981" y="86">t = 4 mm</text>
+    <text x="850" y="408" font-size="16">Wall thickness exaggerated</text>
+  </g>
+</svg>

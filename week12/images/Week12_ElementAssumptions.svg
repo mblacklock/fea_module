@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 624" role="img" aria-labelledby="title description">
+  <title id="title">Element assumptions and analyses</title>
+  <desc id="description">Three-dimensional solid elements model thick or complex parts and can resolve through-thickness stress. Two-dimensional plane stress and shell models both represent in-plane action in thin structures. Shells also represent out-of-plane bending. One-dimensional truss and beam models suit slender members. Trusses carry axial force, while beams also represent bending and can recover section stresses. Solid and truss nodes translate, plane stress nodes translate in the plane, and conventional shell and beam nodes translate and rotate.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #274451; }
+    .dimension { font-size: 32px; font-weight: 750; fill: #007a76; }
+    .idealisation { font-size: 19px; font-weight: 600; }
+    .element { font-size: 27px; font-weight: 720; }
+    .detail { font-size: 21px; }
+    .motion { font-size: 17px; text-anchor: middle; }
+    .use { fill: #006862; font-weight: 720; }
+    .card { fill: #f4f9fa; stroke: #cbdde3; stroke-width: 1.5; }
+    .shape { fill: #dcecf0; stroke: #274451; stroke-width: 2.2; stroke-linejoin: round; }
+    .side { fill: #c4dce3; }
+    .edge { fill: none; stroke: #274451; stroke-width: 3; }
+    .hidden { fill: none; stroke: #78919d; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .node { fill: #274451; }
+  </style>
+  <rect width="1220" height="624" rx="12" fill="#fff"/>
+  <g aria-label="3D volume">
+    <text x="22" y="79" class="dimension">3D</text>
+    <text x="22" y="108" class="idealisation">Volume</text>
+    <rect class="card" x="120" y="13" width="1082" height="187" rx="9"/>
+    <g transform="translate(163 59)">
+      <path class="shape" d="M0 23L63 0L116 21L54 45Z"/>
+      <path class="shape" d="M0 23L54 45V88L0 67Z"/>
+      <path class="shape side" d="M54 45L116 21V64L54 88Z"/>
+      <path class="hidden" d="M0 67L63 43L116 64M63 0V43"/>
+      <g class="node">
+        <circle cx="0" cy="23" r="4"/><circle cx="63" cy="0" r="4"/>
+        <circle cx="116" cy="21" r="4"/><circle cx="54" cy="45" r="4"/>
+        <circle cx="0" cy="67" r="4"/><circle cx="116" cy="64" r="4"/>
+        <circle cx="54" cy="88" r="4"/>
+      </g>
+    </g>
+    <text x="221" y="176" class="motion">3 translations</text>
+    <text x="322" y="57" class="element">Solid</text>
+    <text class="detail" x="322" y="91">
+      <tspan x="322">The mesh represents the full volume and must resolve bending and local gradients.</tspan>
+      <tspan x="322" dy="30">The formulation can capture stress and strain through the thickness.</tspan>
+      <tspan x="322" dy="38" class="use">Use when</tspan><tspan> modelling thick parts, complex joints or local 3D stresses.</tspan>
+    </text>
+  </g>
+  <g aria-label="2D surface">
+    <text x="22" y="286" class="dimension">2D</text>
+    <text x="22" y="315" class="idealisation">Surface</text>
+    <rect class="card" x="120" y="219" width="532" height="187" rx="9"/>
+    <rect class="card" x="670" y="219" width="532" height="187" rx="9"/>
+    <g transform="translate(142 259)">
+      <path class="shape" d="M0 34L34 9L113 25L79 50Z"/>
+      <circle class="node" cx="0" cy="34" r="3"/><circle class="node" cx="34" cy="9" r="3"/>
+      <circle class="node" cx="113" cy="25" r="3"/><circle class="node" cx="79" cy="50" r="3"/>
+    </g>
+    <g transform="translate(690 255)">
+      <path class="shape" d="M0 45Q36 10 80 47L117 24Q70-14 37 20Z"/>
+      <circle class="node" cx="0" cy="45" r="3"/><circle class="node" cx="80" cy="47" r="3"/>
+      <circle class="node" cx="117" cy="24" r="3"/><circle class="node" cx="37" cy="20" r="3"/>
+    </g>
+    <text x="198" y="334" class="motion">2 in-plane<tspan x="198" dy="19">translations</tspan></text>
+    <text x="280" y="257" class="element">Plane stress</text>
+    <text class="detail" x="280" y="287">
+      <tspan x="280">Thin, flat parts loaded in their plane.</tspan>
+      <tspan x="280" dy="28">In-plane stretching and bending.</tspan>
+      <tspan x="280" dy="28">Through-thickness stress neglected.</tspan>
+    </text>
+    <text x="142" y="383" class="detail"><tspan class="use">Use when</tspan><tspan> finding in-plane stress or displacement.</tspan></text>
+    <text x="748" y="334" class="motion">Translations<tspan x="748" dy="19">and rotations</tspan></text>
+    <text x="830" y="257" class="element">Shell</text>
+    <text class="detail" x="830" y="287">
+      <tspan x="830">Thin, flat or curved walls.</tspan>
+      <tspan x="830" dy="28">Membrane action and bending.</tspan>
+      <tspan x="830" dy="28">Wall-normal stress neglected.</tspan>
+    </text>
+    <text x="690" y="383" class="detail"><tspan class="use">Use when</tspan><tspan> thin walls bend or carry membrane loads.</tspan></text>
+  </g>
+  <g aria-label="1D line">
+    <text x="22" y="492" class="dimension">1D</text>
+    <text x="22" y="521" class="idealisation">Line</text>
+    <rect class="card" x="120" y="425" width="532" height="187" rx="9"/>
+    <rect class="card" x="670" y="425" width="532" height="187" rx="9"/>
+    <g transform="translate(141 486)">
+      <path class="edge" d="M3 34L111 8"/>
+      <circle class="node" cx="3" cy="34" r="4"/><circle class="node" cx="111" cy="8" r="4"/>
+    </g>
+    <g transform="translate(689 480)">
+      <path class="hidden" d="M3 18H115"/>
+      <path class="edge" d="M3 18Q58 70 115 18"/>
+      <circle class="node" cx="3" cy="18" r="4"/><circle class="node" cx="115" cy="18" r="4"/>
+    </g>
+    <text x="198" y="552" class="motion">Translations</text>
+    <text x="280" y="463" class="element">Truss</text>
+    <text class="detail" x="280" y="493">
+      <tspan x="280">Slender members carrying axial load.</tspan>
+      <tspan x="280" dy="28">Axial force and average section stress.</tspan>
+    </text>
+    <text x="142" y="589" class="detail"><tspan class="use">Use when</tspan><tspan> finding axial forces and displacements.</tspan></text>
+    <text x="748" y="542" class="motion">Translations<tspan x="748" dy="19">and rotations</tspan></text>
+    <text x="830" y="463" class="element">Beam</text>
+    <text class="detail" x="830" y="493">
+      <tspan x="830">Slender members with a section.</tspan>
+      <tspan x="830" dy="28">Axial action and bending stresses.</tspan>
+      <tspan x="830" dy="28">Torsion depends on the formulation.</tspan>
+    </text>
+    <text x="690" y="589" class="detail"><tspan class="use">Use when</tspan><tspan> finding global deflection or section forces.</tspan></text>
+  </g>
+</svg>
