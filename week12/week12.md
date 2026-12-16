@@ -140,79 +140,86 @@ Explain how you would set up a finite element model to efficiently analyse this 
 
 Finite element models are commonly used to optimise geometric features within a structure. Explain the process you would use to efficiently optimise the thickness of the foot pedal based on the element you have chosen.
 
-## Pressure vessel · Engineering problem
+## Pressure vessel
 
-![Closed cylindrical vessel with a 500 mm bore, 1000 mm wall length, 4 mm initial thickness and 2 MPa internal pressure](images/Week12_VesselProblem.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:46vh; width:auto; object-fit:contain;" -->
+{{0-1}}
+********
+**Engineering problem**
+
+![Closed cylindrical vessel with a 500 mm bore, 1000 mm wall length, 4 mm initial thickness and 2 MPa internal pressure](images/Week12_VesselProblem.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:42vh; width:auto; object-fit:contain;" -->
 
 **Objective.** Minimise the cylindrical wall thickness whilst maintaining a factor of safety of at least **2** against yielding.
 
 Steel with $E=200$ GPa, $\nu=0.30$ and yield strength $250$ MPa.
-
-## Pressure vessel · Model idealisation
-
-![The closed vessel becomes an open cylinder, then a 252 mm radius shell midsurface, then a 90-degree sector over the 500 mm half-length](images/Week12_VesselIdealisation.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
-
-Assign the **4 mm** thickness to the shell section. How does the thrust from the removed cap reach the wall?
-
-## Pressure vessel · Loads and boundary conditions
-
-{{0-1}}
-********
-![Unannotated one-eighth shell sector for marking up the three symmetry edges and the loads](images/Week12_VesselSector.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
-
-**OneNote discussion.** Mark the symmetry edges, wall pressure and load transferred by the end cap.
-********
-
-{{1}}
-********
-![Global axes and the XSYMM, YSYMM and ZSYMM edges, with radial pressure and an axial edge traction representing one quarter of the cap thrust](images/Week12_VesselLoads.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:47vh; width:auto; object-fit:contain;" -->
-
-On each symmetry edge, restrain normal translation and the two rotations about axes in the plane. Radial expansion and axial extension at the loaded rim are free.
-
-**Live Abaqus build.** Build the 4 mm S4R sector before advancing to the prepared results.
-********
-
-## Pressure vessel · Results and verification
-
-{{0-1}}
-********
-**Refined 4 mm reference · $24\times24$ S4R mesh**
-
-![Native Abaqus view of the refined one-eighth shell mesh](images/Week12_Vessel_Abaqus_Mesh.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
 ********
 
 {{1-2}}
 ********
-**Deformed shape · displacements magnified 500×**
+**Model idealisation**
 
-![Abaqus overlay of the magnified deformed shell outline in green and the undeformed outline in black](images/Week12_Vessel_Abaqus_Deformed.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:47vh; width:auto; object-fit:contain;" -->
+![The closed vessel becomes an open cylinder, then a 252 mm radius shell midsurface, then a 90-degree sector over the 500 mm half-length](images/Week12_VesselIdealisation.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
 
-Green shows the deformed shape. Radial expansion **0.134 mm** · full-length extension **0.123 mm**.
+Assign the **4 mm** thickness to the shell section. How does the thrust from the removed cap reach the wall?
 ********
 
 {{2-3}}
 ********
-**Hoop stress · local $S_{11}$ (MPa)**
+**Loads and boundary conditions**
 
-![Abaqus S11 hoop stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Hoop.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+![Unannotated one-eighth shell sector for marking up the three symmetry edges and the loads](images/Week12_VesselSector.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:49vh; width:auto; object-fit:contain;" -->
+
+**OneNote discussion.** Mark the symmetry edges, wall pressure and load transferred by the end cap.
 ********
 
 {{3-4}}
 ********
-**Longitudinal stress · local $S_{22}$ (MPa)**
+**Annotated solution**
+
+![Global axes and the XSYMM, YSYMM and ZSYMM edges, with radial pressure and an axial edge traction representing one quarter of the cap thrust](images/Week12_VesselLoads.svg)<!-- style="display:block; margin:auto; max-width:100%; max-height:37vh; width:auto; object-fit:contain;" -->
+
+On each symmetry edge, restrain normal translation and the two rotations about axes in the plane. Radial expansion and axial extension at the loaded rim are free.
+
+**Quarter-cap thrust.** $F_z=p\pi r_i^2/4=(2.0\,\mathrm{N/mm^2})\pi(250\,\mathrm{mm})^2/4\approx\mathbf{98.2\,\mathrm{kN}}$.
+
+**Rim traction.** $q_z=F_z/(\pi R_m/2)=98{,}175\,\mathrm{N}/[\pi(252\,\mathrm{mm})/2]\approx\mathbf{248.0\,\mathrm{N/mm}}$ in $+z$, using the smooth midsurface rim.
+
+**Live Abaqus build.** Build the 4 mm S4R sector before advancing to the prepared results.
+********
+
+{{4-5}}
+********
+**Mesh and deformed shape · refined 4 mm Abaqus reference**
+
+<figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Vessel_Abaqus_Mesh.png" alt="Native Abaqus view of the refined one-eighth shell mesh" style="display:block; margin:auto; width:100%; max-height:42vh; object-fit:contain;"><figcaption>24 × 24 S4R mesh</figcaption></figure> <figure style="margin:0; display:inline-block; width:48%; vertical-align:top; text-align:center;"><img src="images/Week12_Vessel_Abaqus_Deformed.png" alt="Abaqus overlay of the magnified deformed shell outline in green and the undeformed outline in black" style="display:block; margin:auto; width:100%; max-height:42vh; object-fit:contain;"><figcaption>Deformed outline in green · displacements magnified 500×</figcaption></figure>
+
+Radial expansion **0.134 mm** · full-length extension **0.123 mm**.
+********
+
+{{5-6}}
+********
+**Hoop stress · local $S_{11}$ follows the circumference (MPa)**
+
+![Abaqus S11 hoop stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Hoop.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
+********
+
+{{6-7}}
+********
+**Longitudinal stress · local $S_{22}$ runs parallel to the vessel axis (MPa)**
 
 ![Abaqus S22 longitudinal stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Longitudinal.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
 ********
 
-{{4-5}}
+{{7-8}}
 ********
 **Von Mises stress (MPa)**
 
 ![Abaqus von Mises stress on the inner shell face, in MPa](images/Week12_Vessel_Abaqus_Mises.png)<!-- style="display:block; margin:auto; max-width:100%; max-height:54vh; width:auto; object-fit:contain;" -->
 ********
 
-{{5}}
+{{8-9}}
 ********
+**Stress verification**
+
 <!-- data-type="none" data-sortable="false" -->
 | Stress (MPa) | Week 11 thin-wall estimate | Refined Abaqus |
 | --- | ---: | ---: |
@@ -220,15 +227,24 @@ Green shows the deformed shape. Radial expansion **0.134 mm** · full-length ext
 | Longitudinal | 62.50 | 62.02 |
 | Peak von Mises | 108.25 | 108.20 |
 
-The results agree within **1%**. Hoop stress is about twice the longitudinal stress, and the nearly uniform contours are consistent with membrane behaviour.
+The Abaqus stresses agree with thin-wall theory within **1%**. Hoop stress is about twice the longitudinal stress.
+
+The **SPOS** and **SNEG** stresses agree to the precision shown. The similar stresses on both faces and the nearly uniform contours indicate membrane behaviour with negligible bending.
+
+With matched loads, the $12\times16$ mesh gives a hoop stress **0.16%** below the $24\times24$ result.
 ********
 
-## Pressure vessel · Design optimisation
+{{9-10}}
+********
+**Thickness optimisation**
 
 The allowable von Mises stress is **125 MPa**. Of the **4.0 mm**, **3.5 mm** and **3.0 mm** walls, which would you take forward?
-
-{{1}}
 ********
+
+{{10}}
+********
+**Thickness comparison**
+
 <!-- data-type="none" data-sortable="false" -->
 | Wall thickness | Peak von Mises (MPa) | Factor of safety | Wall mass change |
 | --- | ---: | ---: | ---: |
