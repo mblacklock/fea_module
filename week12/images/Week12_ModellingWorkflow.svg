@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="350" viewBox="0 0 1100 350" role="img" aria-labelledby="title">
+<title id="title">Engineering modelling workflow with feedback to mesh and idealisation</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#337b88"/></marker></defs>
+<rect width="1100" height="350" fill="white"/>
+<g stroke="#337b88" stroke-width="2.6" fill="none" marker-end="url(#arrow)">
+<path d="M269 69H286"/>
+<path d="M534 69H551"/>
+<path d="M799 69H816"/>
+<path d="M943 113V148"/>
+<path d="M822 199H805"/>
+<path d="M557 199H540"/>
+<path d="M292 199H275"/>
+<path d="M413 243V300H943V251" stroke-dasharray="7 5"/><path d="M413 155V124H678V121" stroke-dasharray="7 5"/></g>
+<rect x="27" y="25" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="148" y="61" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Engineering</text>
+<text x="148" y="88" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">problem</text>
+<rect x="292" y="25" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="413" y="61" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Required</text>
+<text x="413" y="88" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">results</text>
+<rect x="557" y="25" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="678" y="75" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Idealisation</text>
+<rect x="822" y="25" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="943" y="61" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Elements, loads</text>
+<text x="943" y="88" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">and restraints</text>
+<rect x="822" y="155" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="943" y="205" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Discretisation</text>
+<rect x="557" y="155" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="678" y="205" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Solution</text>
+<rect x="292" y="155" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="413" y="191" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Verification and</text>
+<text x="413" y="218" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">interpretation</text>
+<rect x="27" y="155" width="242" height="88" rx="9" fill="#e2f0f3" stroke="#337b88" stroke-width="1.6"/>
+<text x="148" y="191" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Engineering</text>
+<text x="148" y="218" fill="#233e4c" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">decision</text>
+<text x="662" y="330" fill="#337b88" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">Refine the mesh or revisit the idealisation when the evidence calls for it</text></svg>
