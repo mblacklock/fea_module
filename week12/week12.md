@@ -1,7 +1,7 @@
 <!--
 author: Matthew Blacklock
 email: matthew.blacklock@northumbria.ac.uk
-version: 1.0.0
+version: 1.0.1
 language: en
 mode: Presentation
 import: https://raw.githubusercontent.com/MINT-the-GAP/lia-board-mode/main/README.md
@@ -17,7 +17,7 @@ comment: KB5034 optional Week 12 online session on modelling decisions and engin
 <div class="week12-post-class">
 @end
 
-@Week12Solutions: @SolutionsHidden
+@Week12Solutions: @SolutionsVisible
 
 
 -->
@@ -423,7 +423,7 @@ Build on the finite element modelling skills you developed in KB5034.
 
 **Level 5 – Apply FEA to your own designs**
 
-**KB5029 Integrative Engineering Approaches** · Design, analyse, manufacture and test a wing structure.
+**KB5039 Integrative Engineering Approaches** · Design, analyse, manufacture and test a wing structure.
 
 <figure style="margin:0; text-align:center;"><img src="images/Week12_KB5029_Wing.png" alt="Abaqus simulation of a wing structure above a photograph of the manufactured wing" style="display:block; margin:auto; max-width:100%; max-height:56vh; width:auto; height:auto; object-fit:contain;"></figure>
 
